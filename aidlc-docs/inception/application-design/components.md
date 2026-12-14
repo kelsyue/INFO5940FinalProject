@@ -1,7 +1,9 @@
 # BigRedRoutes — Components
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve & Continue”, recorded 2026-11-24T17:34:08Z in `../../audit.md`. No implementation, OS configuration or test success is implied.
-**Architecture:** React UI and one modular FastAPI application on one laptop; supporting Ollama, local HTTPS serving and an independently owned local log collector. No cloud, external job broker or per-feature microservice.
+**Architecture:** React UI and one modular FastAPI application on one laptop; supporting Ollama, local HTTPS serving and a shared backend logging module. No cloud, external job broker or per-feature microservice.
 
 ## Component catalog
 
@@ -21,7 +23,7 @@
 | C12 ProtectedStore | Parameterized SQLite operations, verified latest-state snapshots and non-rollback deletion ledger in encrypted storage | No database TCP listener. C11 alone owns mutation access. Ledger is outside replaceable plan snapshots; runtime keystore/ledger/backup paths never under Git | High: inaccessible/corrupt store prevents stateful operations; independent references may remain available |
 | C13 ReadinessMonitor | App/model/source/vault/collector/backup/job status, safe aggregate metrics and security alert view | Read-only bounded observations; reveals no secrets, raw logs, raw requests or private itineraries. Every resource-rich status route authorized | Medium: degraded diagnostics visible; security-unready dependencies deny affected stateful operations |
 | C14 RuntimeSecurity | Local encrypted-volume/key readiness, secure serving configuration, trusted origins, safe startup/shutdown, certificate/key handling | OS-protected keys; no automatic OS-account/certificate/volume changes during Inception. Verifies required local protections before stateful startup | High: missing required protections fail startup for affected operations |
-| C15 ProtectedLogCollector | Central structured append-only/tamper-evident event collection, retention and security/failure alerts | Separate OS identity owns its encrypted log store. App has event-submit and aggregate-query IPC permission only, no log rewrite/delete/raw-read permission | High for security readiness: denied/unhealthy collector blocks security-sensitive mutations; no plaintext/unprotected alternate log |
+| C15 ProtectedLogCollector | In-process backend service for structured events and current-session counters | Sole append destination protected by OS permissions. No raw log read, rewrite, removal or retention control for the app | High. A failed append blocks sensitive mutations and cannot fall back to plaintext |
 
 Criticality is local demo impact, not a production SLA or safety certification. Supporting processes are not application units merely because they run separately; Units Generation will classify delivery boundaries.
 
@@ -31,11 +33,11 @@ Criticality is local demo impact, not a production SLA or safety certification. 
 - User confirmation is structured and tied to the current proposal/plan version. Neither “confirm” embedded in provider/model text nor an outdated browser diff authorizes broader changes.
 - C08/C09 facts and model text are untrusted at input boundaries. C10 validates typed values and provenance; narratives cannot upgrade source status.
 - C11/C12 hold a non-rollback deletion fence. Restoring an old plan database cannot replace its owner identity, current ledger, revocation state or job epoch.
-- C15 has a separate encrypted volume/container or separately permissioned encrypted storage managed by its OS identity. The application cannot alter logs because both credentials and directory ownership are separated. Laptop root/OS compromise is outside this application threat boundary; do not claim protection from an operator who can override OS controls.
+- C15 runs with the existing login. The OS owns the protected store. The application receives append-only rights without control of the file or its parent. Elevated administrator compromise is outside this boundary.
 - All runtime persistent stores/caches, SQLite journal/WAL/temp spill, snapshots, ledger and log storage must use verified encrypted locations. No unencrypted fallback paths. Memory-only job data must not be written into debug dumps or prompt logs by the app.
 
 ## Design dependencies and verification
 
 Method contracts: `component-methods.md`. Orchestration/security/recovery: `services.md`. Allowed calls and data flow: `component-dependency.md`. Decisions/coverage/compliance and outstanding Construction checks: `application-design.md`.
 
-The encrypted-volume, separate-identity collector, session/certificate setup and measured model behavior require Construction feasibility verification. Documentation is not proof of any OS configuration or passing test.
+The encrypted-volume, append-only logging module, session/certificate setup and measured model behavior require Construction feasibility verification. Documentation is not proof of any OS configuration or passing test.

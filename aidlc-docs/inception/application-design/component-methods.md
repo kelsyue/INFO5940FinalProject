@@ -1,7 +1,11 @@
 # BigRedRoutes — Component Methods and Contracts
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve & Continue”, recorded 2026-11-24T17:34:08Z in `../../audit.md`. No implementation, OS configuration or test success is implied.
 **Notation:** Signatures describe typed interfaces only. Detailed algorithms, schema validators and failure/transaction implementation belong to per-unit Functional Design/Construction.
+
+**Construction update for review.** Local list, structured preference, verified paths and exact proposal handling reflect the [U01 clarifications](../../construction/plans/u01-functional-design-clarifications.md). These changes postdate Inception approval.
 
 ## Shared records
 
@@ -10,7 +14,7 @@
 | Principal | Stable owner ID, session ID, permitted capabilities, server-derived expiry; never trusted from browser payload |
 | RequestContext | Correlation ID, accepted instant, deadline, owner/session, job ID if applicable, cancellation/revocation guard |
 | SourceStamp | Source URL, captured instant, applicable dates, source version/hash where available, status published-schedule/reference-link/user-provided/estimate/unavailable |
-| TripRequest | Mode, city, dates, 1–4 adults, $25–$300/person/day budget, food allowance, interests, pace, campus area only for Cornell, confirmed day windows/anchors and venue constraints |
+| TripRequest | Mode, city, dates, 1–4 adults, $25–$300/person/day budget, food allowance, interests, ranking (interests by default or travel), pace, campus area only for Cornell, confirmed day windows/anchors and venue constraints |
 | EvidenceBundle | Typed academic/provider/catalog/GTFS results with source stamps; missing values explicit, never zero/free/confirmed by default |
 | PlanDraft | Plan ID if saved, expected/current version, structured days/visits/constraints, costs with completeness flag, warnings, provenance, unscheduled requests |
 | PlanResult | Completeness complete/partial/pending-confirmation; execution normal/fallback; candidate plan, diff, unmet constraints, confirmation proposal, warnings/provenance; no persistence success implied |
@@ -39,10 +43,11 @@ Every route has schema, owner/capability checks unless explicitly public, bounde
 | GET `/api/v1/transport-options` | Cornell context/date → stamped options/issues | No live inventory; invalid unsupported corridor explicit |
 | GET `/api/v1/attractions` | City/interests → stamped catalog | No invented IDs/hours |
 | POST `/api/v1/planning-jobs` | TripRequest plus optional transient natural language → 202 JobTicket | Queue admission and deadline established at acceptance |
-| POST `/api/v1/itineraries/{id}/revision-jobs` | Expected version, target, transient instruction → 202 JobTicket | Ownership and current version checked at submit and any eventual save |
+| POST `/api/v1/itineraries/{id}/revision-jobs` | Expected version, target, transient instruction or structured change, optional exact proposal reply → 202 JobTicket | Ownership and current version checked at submit and any eventual save |
 | GET `/api/v1/jobs/{id}` | Auth + epoch → JobView | Owner/session guard; status/result polling |
 | DELETE `/api/v1/jobs/{id}` | Auth + mutation guard → cancellation outcome | Cannot claim rollback of an already completed commit |
 | POST `/api/v1/itineraries` | Candidate reference + Confirmation/validated structured plan → SaveReceipt | Explicit save, revalidate candidate ownership/version/expiry and all invariants |
+| GET `/api/v1/itineraries` | Auth + optional opaque cursor → up to 20 owner summaries and next cursor | C11.list_owned applies current ledger and owner filter before pagination |
 | GET `/api/v1/itineraries/{id}` | Auth → saved PlanDraft | Read applies current deletion ledger |
 | DELETE `/api/v1/itineraries/{id}` | Expected version + auth → DeleteReceipt | Cancel affected jobs and purge/fence recoverable copies |
 | POST `/api/v1/local-plans/reset` | Current reset confirmation + auth → DeleteReceipt | Explicit reset-all confirmation, owner-scoped data only |
@@ -72,10 +77,10 @@ Safe status mapping: 202 accepted job; 200 result/read or successful mutation; 4
 | C08 | `provider_links(cornell_context) -> SourceResult[ProviderOption]` | Reference links, unknown fares/seats/times |
 | C08 | `attractions(city, filters) -> SourceResult[Attraction]` | Known/unknown fees/hours, stable IDs |
 | C09 TcatAdapter | `import_feed(archive_handle, source_review, operator_context) -> ImportReceipt` | Validated local import, preserve last good source on failure |
-| C09 | `connections(stops, service_date, constraints) -> SourceResult[TransitLeg]` | Valid service/path and aware instants or unavailable |
+| C09 | `connections(stops, service_date, constraints) -> SourceResult[TransitPath]` | Valid service/path and aware instants or unavailable |
 | C10 DomainPlanner | `validate_input(request) -> ValidInput or Issues` | Field and cross-field contract |
 | C10 | `activity_windows(request, evidence) -> Windows or Pending` | Confirmed bounds and buffers, one-day intersection |
-| C10 | `transfer(leg, confirmed_departure, margin) -> Feasible/Infeasible/Unknown` | Source-valid boundary check |
+| C10 | `transfer(path, confirmed_departure, margin) -> Feasible/Infeasible/Unknown` | Source-valid boundary check |
 | C10 | `plan(input, evidence, windows) -> PlanDraft` | Deterministic bounded candidate assembly |
 | C10 | `validate_plan(draft, evidence) -> ValidationReport` | Schedule/city/hours/budget/provenance invariants |
 | C11 PlanLifecycle | `read(principal, plan_id) -> PlanDraft or SafeError` | Authorized ledger-aware current state |
@@ -84,11 +89,12 @@ Safe status mapping: 202 accepted job; 200 result/read or successful mutation; 4
 | C11 | `delete(principal, plan_id, version) -> DeleteReceipt` | Durable deletion fence, job invalidation and copy purge |
 | C11 | `reset(principal, confirmation) -> DeleteReceipt` | Confirmed owner-scoped reset and recovery-copy cleanup |
 | C11 | `restore(operator_context, snapshot_handle) -> RestoreReceipt` | Maintenance-mode restore obeying current owner/ledger, never restore secrets/sessions |
+| C11 | `list_owned(principal, cursor?) -> PlanSummaryPage` | Owner-scoped current list, newest first, no raw prompts |
 | C12 ProtectedStore | `load/save_transaction/snapshot/purge/restore_candidate(...) -> TypedStorageResult` | Repository port used only through lifecycle; no browser/model calls |
 | C13 ReadinessMonitor | `status(principal) -> ReadinessView` | Safe aggregate app/model/feed/vault/backup/collector state |
-| C14 RuntimeSecurity | `verify_runtime(operator_context) -> RuntimeReady or Denied` | Encrypted paths, keys, secure origin and collector isolation checks |
-| C15 ProtectedLogCollector | `submit(safe_event) -> EventReceipt` | Peer-authorized protected append; sensitive fields excluded |
-| C15 | `aggregate_status(peer) -> SafeMetrics` | Read-only counters/alerts, no raw event/plan contents |
+| C14 RuntimeSecurity | `verify_runtime(operator_context) -> RuntimeReady or Denied` | Encrypted paths, keys, secure origin and append-only access enforcement checks |
+| C15 ProtectedLogCollector | `submit(safe_event) -> EventReceipt` | Allowlisted in-process append; sensitive fields excluded |
+| C15 | `aggregate_status() -> SafeMetrics` | Read-only counters/alerts, no raw event/plan contents |
 
 ## Design defaults and unresolved implementation details
 

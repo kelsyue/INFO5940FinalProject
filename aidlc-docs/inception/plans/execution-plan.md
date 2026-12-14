@@ -55,7 +55,7 @@ Six Inception stages execute in this workflow: Workspace Detection, Requirements
 | Functional Design | FUTURE CONSTRUCTION ONLY | Recommended per unit where business logic, schemas or stateful behavior needs detail; include PBT property identification |
 | NFR Requirements | FUTURE CONSTRUCTION ONLY | Recommended for applicable units: security, performance, reliability and test framework obligations |
 | NFR Design | FUTURE CONSTRUCTION ONLY | Recommended for applicable units; resolve allowed deferred CI/rollback/incident/test-process decisions with the team |
-| Infrastructure Design | FUTURE; CONDITIONAL | Local serving, keys, logging, snapshots and startup may warrant environment design. Assess by unit; no cloud design is implied or required |
+| Infrastructure Design | EXECUTE FOR U01 · December 13 Construction assessment | Map local HTTPS, protected storage, append-only audit, exclusive startup, staged release and recovery to the demo Mac. No cloud or shared deployment. |
 | Code Generation | FUTURE CONSTRUCTION ONLY | Required per approved unit in the final project, including plan approval before implementation |
 | Build and Test | FUTURE CONSTRUCTION ONLY | Required after all units; integrated/local setup, scenario/PBT verification and source/model/failure demos |
 | Operations | OUT OF SCOPE / PLACEHOLDER | Not required by the course or this milestone |

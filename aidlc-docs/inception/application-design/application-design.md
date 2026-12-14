@@ -1,5 +1,7 @@
 # BigRedRoutes — Consolidated Application Design
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve & Continue”, recorded 2026-11-24T17:34:08Z in `../../audit.md`. No implementation, OS configuration or test success is implied.
 **Authority:** Approved requirements, stories/personas, execution plan and updated application-design plan. Choices: 1A modular backend, 2B background jobs, 3A local bootstrap/session, 4A encrypted local volume and independent protected logs, 5A serialized versioned lifecycle/deletion ledger.
 
@@ -24,7 +26,7 @@ These files together are the Application Design artifact. This consolidated docu
 | AD-04 Bounded agent | Restricted tools, six calls/one repair, 15-second tool cap and 150-second accepted-job total budget including queue wait | Slow requests degrade/fail safely; 95%-within-120-second performance still needs a benchmark |
 | AD-05 Local identity | OS-protected stable owner config; one-use bootstrap, expiring opaque server session, secure cookies and origin/CSRF checks | No public signup/password/admin account; OS-controlled setup/restore is separate from browser identity |
 | AD-06 Encrypted runtime | Standard SQLite/cache/ledger/snapshot/temp paths inside verified OS-encrypted private storage; collector has its own protected encrypted store | Extra local setup/key/unlock feasibility work; missing protection blocks affected stateful startup |
-| AD-07 Independent safe logs | Separate OS identity, restricted local IPC, protected append/tamper-evident store, ≥90-day security retention and aggregate alerts | App cannot rewrite/delete its own retained audit; no private prompt/itinerary bodies logged. OS/root compromise not covered |
+| AD-07 Local audit service | C15 in the backend under the existing login. Administrator-provisioned encrypted append-only destination, 90-day minimum retention and aggregate alerts | One-time provisioning. The application cannot rewrite, read back or delete stored events. Elevated OS compromise is outside scope. |
 | AD-08 Sole mutation boundary | C11 owner/version/domain/guard checks and serialized mutation; explicit save, no model/tool repository writes | Stale jobs and unconfirmed broader edits cannot overwrite current plans; mutation concurrency needs formal crash/lock design |
 | AD-09 Latest-state recovery | Verified encrypted snapshot after saves, separate current deletion ledger, purge/fence retained copies, maintenance restore | No deleted-plan resurrection through app-managed restore; no numeric RTO/RPO or total-laptop-loss guarantee |
 | AD-10 Source status authority | Immutable referenced source versions/stamps plus deterministic checks, unknown explicit | No invented GTFS applicability, venue hours, costs or bookings; historical source claims require actual review |
@@ -97,10 +99,10 @@ US-01–24 are all represented. Dependencies and supporting responsibilities do 
 |---|---|---|
 | SECURITY-01 | Compliant (design) | C12/C14 encrypted volume includes SQLite side files/caches/ledger/snapshots; C15 independently protected encrypted log store. Browser HTTPS TLS 1.2+. No network database; filesystem/in-process access has no TLS connection string. Private inference HTTP is explicitly not encrypted and not storage traffic. Verify actual paths/keys/mounts in Construction. |
 | SECURITY-02 | N/A external intermediary | No external-traffic load balancer/CDN/API gateway. Local HTTPS endpoint events still use C15. If a local reverse proxy is selected, its sanitized access events must also feed C15. |
-| SECURITY-03 | Compliant (design) | C15 structured central collector and peer-authorized IPC; timestamp/correlation/level/code, sensitive-field allowlist exclusion. All entry points route safe events; collector has separately protected diagnostics. |
+| SECURITY-03 | Designed, verification pending | Central C15 structured logging service for all entry points. Allowlist timestamp, correlation ID, severity and safe message code. Exclude private data. |
 | SECURITY-04 | Compliant (design) | S01 secure HTML serving; S07 transport section enumerates CSP/HSTS/nosniff/DENY/referrer headers. Construction must verify browser trust and actual responses. |
 | SECURITY-05 | Compliant (design) | C02/C07/C09/C10 schemas/bounds/escape/parameterization. Explicit browser/text/model limits; archive limits must be set against actual feed at Functional Design before code. |
-| SECURITY-06 | N/A cloud IAM; local least privilege designed | No cloud roles. C15 separate identity, C12 mutation-only lifecycle access, C03 owner capability checks and OS-authorized operator commands constrain local privileges. |
+| SECURITY-06 | N/A cloud IAM; local least privilege designed | No cloud roles. C15 OS-enforced append-only permissions, C12 mutation-only lifecycle access, C03 owner capability checks and OS-authorized operator commands constrain local privileges. |
 | SECURITY-07 | Compliant (design) | C14 loopback-only listeners, explicit origin/local peers, no public/LAN model or DB listener. No cloud subnets/routes/security groups exist. |
 | SECURITY-08 | Compliant (design) | C03 guards every protected API and owner/session job/plan ID. Static shell/liveness explicitly public; bootstrap credential-gated/rate-limited. Restore/import are OS-authorized local commands, not unchecked browser admin routes. |
 | SECURITY-09 | Compliant (design) | C02 safe errors, no directory/debug/example endpoint serving, no default credentials; C14 supported pinned runtime configuration verified later. |
@@ -108,7 +110,7 @@ US-01–24 are all represented. Dependencies and supporting responsibilities do 
 | SECURITY-11 | Compliant (design) | Auth/key/lifecycle/domain separation, input+authorization+encryption layers; queue/bootstrap/session admission limits and misuse scenarios below. |
 | SECURITY-12 | Compliant applicable session design | Expiring opaque server sessions, logout revocation, Secure/HttpOnly/Strict cookies, one-use bootstrap and rate limits; OS-protected keys, no hardcoded credentials. Password policy/hashing N/A without passwords; MFA for admin accounts N/A because there is no application admin account. OS operator privilege is not an invented browser role. |
 | SECURITY-13 | Compliant (design) | Validated untrusted JSON/archives, reviewed source hashes/versioning; safe actor/timestamp/action/version-state hashes for mutation events rather than private before/after values. Dependency checksums and access-controlled/auditable pipeline changes verified in Construction. CDN SRI N/A: bundled local assets only. |
-| SECURITY-14 | Compliant (design) | C15 independent OS ownership/append integrity, ≥90-day retention, alert counters for failed bootstrap/authorization, unexpected peers/permissions, backup/ledger/log errors; C13 aggregate dashboard, no private contents. Verify identity enforcement/retention at Construction. |
+| SECURITY-14 | Designed, verification pending | C15 append-only OS permissions, retention ≥90 days, authorization and integrity alerts and C13 counters. Require negative access tests before readiness. |
 | SECURITY-15 | Compliant (design) | Typed safe external-call failures, deadline guards, global API error boundary, transaction rollback/resource cleanup; fail closed on identity/vault/ledger/log integrity errors. Detailed failure/crash ordering verified later. |
 
 ### Resiliency compliance
@@ -163,7 +165,7 @@ No unresolved architectural contradiction or blocking design-coverage finding id
 
 ## 7. Construction verification and later decisions
 
-Before implementing relevant units, settle the concrete OS volume/key/certificate/collector setup and verify privilege/retention enforcement; no OS changes have been made in this Inception run. Verify the local model's tool/schema handling and actual latency on Kelly's reported 16 GB laptop. Define archive size/row limits from a reviewed valid source, temporal/GTFS algorithms, session/token internals, crash-safe cancellation/commit/deletion/restore ordering, and exact dependency pins.
+Before implementing relevant units, settle the concrete OS volume/key/certificate/collector setup and verify privilege/retention enforcement; no OS changes have been made in this Inception run. Verify the local model's tool/schema handling and actual latency on the designated 16 GB M1 Pro demo Mac. Define archive size/row limits from a reviewed valid source, temporal/GTFS algorithms, session/token internals, crash-safe cancellation/commit/deletion/restore ordering, and exact dependency pins.
 
 At allowed NFR Design gates, ask the deferred CI/release/rollback, incident-process and resiliency-test-process questions. Functional Design identifies testable properties; Code Generation/Build and Test provide actual scenario/PBT/security/accessibility/performance results. These remain required, not optional merely because this design is approved.
 

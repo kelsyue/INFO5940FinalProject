@@ -1,5 +1,7 @@
 # BigRedRoutes — Application Design Plan
 
+> **CR-01 change notice.** Earlier questions and team responses below are historical. The current design uses the existing login, an in-process C15 module and OS-enforced append-only storage. A second account and its verification are retired.
+
 **Status:** UPDATED PLAN APPROVED at 2026-11-24T17:26:04Z; exact user input “Approve the updated application-design plan” (including quotation marks in the raw audit record). Design documentation generated; generated artifacts separately approved; Application Design complete.
 **Prerequisites:** Requirements, stories/personas and execution plan approved. See actual approvals in `../../audit.md`.
 **Scope:** High-level components, responsibilities, interfaces, orchestration and dependencies. Detailed algorithms, exact package pins, code and tests remain Construction work. One laptop, no cloud.

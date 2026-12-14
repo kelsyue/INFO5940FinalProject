@@ -1,11 +1,17 @@
 # BigRedRoutes — Product Vision and Scope
 
+**CR-01 · Local logging.** Use the existing macOS login and one backend logging module. No extra account, daemon or cloud service. Provision the encrypted append-only destination once outside application-writable storage. Preserve 90-day minimum retention, safe aggregate alerts and restricted access. Verify HTTPS trust separately.
+
 **Input for AWS AI-DLC v1.0.1 Inception · team input review reported November 24, 2026; reconciled below through actual requirements answers. Generated requirements and all Inception artifacts subsequently approved through the recorded workflow; implementation remains future work.**  
 **Product:** BigRedRoutes — Travel Planning for Cornell and Beyond  
 **Core user context:** Cornell University, Ithaca, NY; **general itinerary cities:** New York City and Washington, DC  
 **Guiding rule:** A model may recommend and explain; source-grounded tools and deterministic validators decide whether schedule and budget claims are supported.
 
-## 1. Vision and problem
+## 1. Executive summary
+
+BigRedRoutes helps Cornell students get from campus to a realistic weekend away and helps other travelers plan days in NYC or Washington, DC. A traveler can describe competing priorities in everyday language and revise one day without rebuilding the trip. The local model interprets those requests. The planner checks times and costs and shows which facts still need confirmation.
+
+### Problem statement
 
 People can quickly find lists of attractions but struggle to transform preferences into realistic schedules. Cornell students have another layer: school breaks, getting from North/West/Central Campus to a terminal, deciding between OurBus and Cornell's C2C bus, using TCAT for first-mile connections, and knowing whether flights out of ITH are an option. Unconnected webpages create uncertainty and last-minute rushing. A free-form chatbot might invent a bus departure, misleading price or impossible transfer. BigRedRoutes makes the full journey inspectable and separates **published schedules** from **provider links** and **user assumptions**.
 
@@ -13,7 +19,7 @@ People can quickly find lists of attractions but struggle to transform preferenc
 
 **Why an LLM:** Conversational inputs contain flexible priorities ("keep costs low, don't rush between stops, save a museum for the rainy day"). LLM tools can translate intent into typed constraints, retrieve the right published data/catalog items, compare options and explain the impact of changes. Domain algorithms handle time, source validity, routes, cost and identity, and all model outputs go through validation.
 
-## 2. Audiences and personas
+## 2. Target users
 
 | Persona | Situation and needs | Success criterion |
 |---|---|---|
@@ -24,7 +30,18 @@ People can quickly find lists of attractions but struggle to transform preferenc
 
 **Primary stakeholders:** Students and travelers; course team implementing application; transport providers are *information sources*, not integration partners. The app is **not affiliated with or endorsed by Cornell, TCAT, OurBus, C2C, or the airport**.
 
-## 3. Experience: two modes, one planning pipeline
+## 3. Full scope vision
+
+A traveler should be able to explain what changed once, see the consequences across the trip and decide what to keep. The following describes the long-term product direction. Only the features in section 5 belong to the first release.
+
+| Area | Experience at maturity |
+|---|---|
+| Finding time | Combine public breaks with personal commitments shared by consent and flag conflicts before suggesting departures. |
+| Getting there | Compare campus connections and onward routes across cities. Hand off to the provider and keep a record of traveler-confirmed arrangements. |
+| Changing plans | If a provider cancels a departure, identify affected activities, show alternatives and preserve unaffected reservations. A traveler would authorize any provider action separately. |
+| Planning together | Reconcile different budgets, mobility needs and must-sees while explaining which preferences conflict. |
+
+### Two modes, one planning process
 
 ### General Travel Mode
 
@@ -59,6 +76,7 @@ People can quickly find lists of attractions but struggle to transform preferenc
 | `budget_usd_per_person_day` | $25–$300; activities/food allowance only | Separately display transport cost as unknown unless user supplies fare |
 | `party_size` | 1–4 adults | No child-specific suggestions in MVP |
 | `interests` | 1–4 from history, art, food, architecture, nature, shopping, pop culture | Typed list, no LLM-generated categories |
+| `ranking` | More of my interests (default) or less travel | Applies after hard constraints for every pace |
 | `pace` | relaxed 2 stops/day; balanced 3; packed up to 4 | Not guaranteed if constraints conflict |
 | `mode_preferences` | Optional bus/flight/any and accessibility preferences | Accessibility not guaranteed by routing algorithm; point to provider details |
 | `departure_anchor` | Optional **user-confirmed** provider, stop, departure/arrival times, timezones | Without confirmation require first/last-day activity windows; transfer remains unknown, not a verified departure |
@@ -67,26 +85,38 @@ People can quickly find lists of attractions but struggle to transform preferenc
 
 **Timezone:** Ithaca, NYC, Washington DC use `America/New_York` during DST changes. Store aware timestamps, IANA time zones, UTC if persisted, and source-local dates for GTFS calendar lookups; never compare naive datetimes.
 
-## 5. MVP features with acceptance expectations
+## 5. MVP scope — features in
 
-| ID | Feature | Acceptance conditions |
+| ID | Feature | Acceptance conditions | Why include it |
+|---|---|---|---|
+| BRR-01 | Two explicit modes | General users can complete planning without Cornell inputs; Cornell mode asks origin area | Keeps campus questions out of a DC traveler’s way |
+| BRR-02 | Cornell academic context | App displays accurately sourced 2026–27 break dates, link and snapshot date; never claims a user's individual classes are canceled beyond university listing | Prevents a public break from becoming a personal availability claim |
+| BRR-03 | Ithaca transport directory | NYC options include OurBus and C2C provider links; ITH flights information is clearly an external lookup, not a flight inventory | Gives travelers a place to check actual inventory |
+| BRR-04 | TCAT static GTFS adapter | Ingests standard `stops`, `routes`, `trips`, `stop_times`, `calendar`, `calendar_dates` and optional `feed_info`; rejects uncovered dates and does not claim service is live | Prevents an expired schedule from appearing current |
+| BRR-05 | Campus to terminal transfer check | If source-valid trip leg(s) and confirmed departure exist, require arrival + boarding buffer <= departure; otherwise mark `unknown`/`unverified` instead of false certainty | Shows whether a rider has time to board |
+| BRR-06 | LLM preference interpretation | Converts natural-language request to typed fields; rejects ambiguous/unsupported fields and asks for confirmation | Captures interacting priorities that a single pace selector misses |
+| BRR-07 | Tool-mediated lookup | LLM can call bounded academic-calendar, transport-catalog, GTFS and attraction tools; no unrestricted provider scraping | Lets the model retrieve evidence without unrestricted access |
+| BRR-08 | Destination day plans | 1–5 days in NYC/DC with venue IDs only from catalog, no overlapping activity windows, appropriate city/timezone | Turns suggestions into a day the traveler can follow |
+| BRR-09 | Budget display | Activity/food budget in USD per person per day; unknown fees not treated as zero; transport fares not silently included | Keeps a missing ticket price from looking free |
+| BRR-10 | Arrival/day boundary | First and last day activity schedule honors confirmed travel times and explicit buffers; unknown times appear as assumptions | Protects travelers from rushed arrival and departure days |
+| BRR-11 | Natural-language revision | Revises relevant day or preference, revalidates constraints and preserves unaffected days when possible | Avoids losing a carefully arranged day when another changes |
+| BRR-12 | Provenance & freshness | Academic/GTFS/provider data shows source link, as-of date, applicability, and one of `published-schedule`, `reference-link`, `user-provided`, `estimate`, `unavailable` | Makes uncertainty inspectable before acting |
+| BRR-13 | Local persistence | Save/reopen/delete/reset locally with local session authorization; no Cornell login or account signup; no raw chat persistence | Supports returning to an unfinished plan and removing it later |
+| BRR-14 | Accessible UI | Text labels/status, keyboard navigation and non-color-only warning distinction; mobile-responsive travel cards | Makes warnings and confirmations usable without a mouse |
+
+Cross-cutting acceptance conditions include structured fallback after model failure, partial itineraries with explicit choices, protected local recovery, and visible readiness. See the [approved requirements](../aidlc-docs/inception/requirements/requirements.md) for the complete rules.
+
+## 6. MVP scope — features out
+
+| Deferred capability | Reason | Earliest reconsideration |
 |---|---|---|
-| BRR-01 | Two explicit modes | General users can complete planning without Cornell inputs; Cornell mode asks origin area |
-| BRR-02 | Cornell academic context | App displays accurately sourced 2026–27 break dates, link and snapshot date; never claims a user's individual classes are canceled beyond university listing |
-| BRR-03 | Ithaca transport directory | NYC options include OurBus and C2C provider links; ITH flights information is clearly an external lookup, not a flight inventory |
-| BRR-04 | TCAT static GTFS adapter | Ingests standard `stops`, `routes`, `trips`, `stop_times`, `calendar`, `calendar_dates` and optional `feed_info`; rejects uncovered dates and does not claim service is live |
-| BRR-05 | Campus to terminal transfer check | If source-valid trip leg(s) and confirmed departure exist, require arrival + boarding buffer <= departure; otherwise mark `unknown`/`unverified` instead of false certainty |
-| BRR-06 | LLM preference interpretation | Converts natural-language request to typed fields; rejects ambiguous/unsupported fields and asks for confirmation |
-| BRR-07 | Tool-mediated lookup | LLM can call bounded academic-calendar, transport-catalog, GTFS and attraction tools; no unrestricted provider scraping |
-| BRR-08 | Destination day plans | 1–5 days in NYC/DC with venue IDs only from catalog, no overlapping activity windows, appropriate city/timezone |
-| BRR-09 | Budget display | Activity/food budget in USD per person per day; unknown fees not treated as zero; transport fares not silently included |
-| BRR-10 | Arrival/day boundary | First and last day activity schedule honors confirmed travel times and explicit buffers; unknown times appear as assumptions |
-| BRR-11 | Natural-language revision | Revises relevant day or preference, revalidates constraints and preserves unaffected days when possible |
-| BRR-12 | Provenance & freshness | Academic/GTFS/provider data shows source link, as-of date, applicability, and one of `published-schedule`, `reference-link`, `user-provided`, `estimate`, `unavailable` |
-| BRR-13 | Local persistence | Save/reopen/delete/reset locally with local session authorization; no Cornell login or account signup; no raw chat persistence |
-| BRR-14 | Accessible UI | Text labels/status, keyboard navigation and non-color-only warning distinction; mobile-responsive travel cards |
+| Ticket sales, cancellations, refunds and live inventory | A public link provides no authority to change a reservation | Provider partnership and transaction review |
+| Personal calendars and Cornell login | Individual schedules need separate consent and access controls | Privacy review after the local pilot |
+| Live routing, flight status, weather and automatic refresh | The local snapshots cannot substantiate real-time claims | After feed permissions and freshness monitoring |
+| More cities, hotels and route accessibility certification | Each needs maintained coverage and independent verification | Catalog expansion after the two-city pilot |
+| Shared accounts, tracking and cloud sync | Broader access changes the single-laptop privacy boundary | Separate multi-user design review |
 
-## 6. Integration tiers and explicit exclusions
+### Integration limits
 
 **MVP / strong commitment:** Published Cornell dates in versioned local JSON; user-downloaded official TCAT GTFS imported locally **with feed/service-date checks**; synthetic fixtures are test-only; static official OurBus/C2C/ITH links and explanatory metadata; curated NYC/DC attractions; planner, validation and revisions.
 
@@ -127,7 +157,7 @@ People can quickly find lists of attractions but struggle to transform preferenc
 | C4 Revision | "Reduce day 2 to two activities" | Original day 1/3 preserved where constraints allow; new schedule validated and differences visible |
 | C5 Unsupported | Ask for live OurBus ticket price or guaranteed flight | Explain unsupported live lookup; provide official booking/status link; no invented answer |
 
-## 10. Success measures
+## 10. Success metrics
 
 | Measure | Goal |
 |---|---|
@@ -142,10 +172,21 @@ People can quickly find lists of attractions but struggle to transform preferenc
 | Revision effects | Changes explicitly diffed, unaffected days preserved where feasible |
 | Accessibility/basic UX | Keyboard flow and readable source-status labels validated in UI review |
 
-## 11. Decisions reconciled through requirements Q&A
+## 11. Risks and open questions
+
+| Risk | Trigger and response | Verification |
+|---|---|---|
+| Missing feeder evidence | A covered date has no verified path. Display unknown and offer the official reference. | Dyllan checks a real feed and an uncovered date. |
+| Misinterpreted change | “Make it cheaper” might remove the reason for the trip. Show the proposed changes and allow rejection. | Sarah compares original and revised day cards with a protected visit. |
+| Model delay | A request exhausts its deadline. Offer structured planning and reject late changes. | Kelly measures warmed requests and forces timeout. |
+| Unsafe recovery | A snapshot predates deletion. Block recovery of removed plans. | Ananya and Kelly exercise delete and restore with a current ledger. |
+
+The [team review](../aidlc-docs/construction/plans/u01-functional-design-plan.md) and [follow-up](../aidlc-docs/construction/plans/u01-functional-design-clarifications.md) resolved the four planning questions. Travelers switch between their own saved trips on one laptop. Cross-device sync stays outside the MVP. For a cheaper day, ask about a target and protect optional stops until removal is confirmed. For campus travel, prefer fewer changes within ten minutes of the fastest verified eligible route. Verify real interchange coverage before the demo.
+
+### Decisions reconciled through requirements Q&A
 
 - Codex with installed AWS AI-DLC v1.0.1; all Inception stages through Units Generation, then stop before Construction.
-- Local-only single-laptop MVP; no cloud deployment, production SLA or regional redundancy. Kelly Yue's reported demo machine: macOS Tahoe 26.5.2, 16 GB RAM. User reports Qwen3 4B works; benchmark and bounded-tool validation remain future checks.
+- Local-only single-laptop MVP on the designated MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. No cloud deployment, production SLA or regional redundancy. Model checks must use this host.
 - Dyllan Hofflich owns permissions, Registrar/provider verification and feed coverage review. Import user-downloaded GTFS locally; no unlicensed raw feed in Git. C2C remains links-only for MVP.
 - At least 12 sourced attractions per city. Unknown/inapplicable hours mean unscheduled suggestions until a user confirms a window. Unknown fees prevent an unqualified within-budget claim.
 - Food plus admission budget $25–$300/person/day, with user-selected food allowance; transport/lodging excluded. Boarding/arrival/departure margins default to 15/60/90 minutes and can increase.
@@ -153,9 +194,9 @@ People can quickly find lists of attractions but struggle to transform preferenc
 - Targeted revisions preserve unrelated days/anchors and require confirmation for broader changes. Model failure exposes structured deterministic planning; natural-language operations remain unavailable until recovery.
 - Team reports all four members reviewed online via Zoom November 24, 2026 and accepted roles/cadence. Current session operator identity remains an administrative follow-up, not an invented fact.
 - Security, Resiliency and full PBT extensions enabled. Extra local encryption, protected logging, HTTPS/security headers and saved-plan authorization accepted; detailed mechanisms await design. Formal change management exempt for local course prototype; Git/AI-DLC records still apply.
-- Local backup/restore details are proposed for review in `../aidlc-docs/inception/requirements/requirements.md`, not a prior team commitment. No numeric recovery targets were selected.
+- The approved requirements cover encrypted latest-state recovery and deletion protection. No numeric recovery targets were selected.
 
-These changes reconcile actual user answers; they do not replace approval of generated requirements. Exact dependency pins, local security mechanisms, CI/release process and implementation checks remain later-stage decisions.
+The audit records the subsequent approval of requirements. Exact dependency pins, local security mechanisms, CI/release process and implementation checks remain later-stage decisions.
 
 ## 12. Primary source links to preserve
 

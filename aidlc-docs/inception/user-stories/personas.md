@@ -53,7 +53,7 @@ This is a supporting acceptance role, not a fifth traveler persona and not an ad
 
 - **Context:** A team member prepares the single-laptop demo, imports a user-downloaded TCAT archive, reviews curated sources, checks local readiness and verifies restoration.
 - **Goal:** Prepare reproducible local data and a recoverable saved-plan state without cloud hosting or redistributing unlicensed feeds.
-- **Ownership:** Dyllan Hofflich owns source permissions/verification/coverage review; Kelly Yue owns the declared demo laptop. These responsibilities do not prove who operates the current AI-DLC session.
+- **Ownership:** Dyllan Hofflich owns source permissions/verification/coverage review; the designated demo Mac’s local administrator handles setup verification. These responsibilities do not prove who operates the current AI-DLC session.
 - **Trust needs:** Synthetic fixtures remain test-only; import failures preserve usable state; encryption/authorization/log protections remain intact in fallback and recovery.
 - **Success:** Can identify why a source is unavailable, demonstrate a safe local restore and show that delete/reset cannot be undone by an old retained backup.
 - **Primary stories:** US-07–08, US-10, US-18–23.

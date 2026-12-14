@@ -1,5 +1,7 @@
 # BigRedRoutes — Component Dependencies and Data Flow
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve & Continue”, recorded 2026-11-24T17:34:08Z in `../../audit.md`. No implementation, OS configuration or test success is implied.
 
 ## Permitted direct dependency matrix
@@ -22,7 +24,7 @@ Rows list all permitted direct component calls. These are runtime relationships,
 | C12 ProtectedStore | C14 | Verified encrypted local paths/key availability; called through lifecycle only |
 | C13 ReadinessMonitor | C04, C06, C08, C09, C12, C14, C15 | Bounded read-only status ports, never a mutation or raw-data escape |
 | C14 RuntimeSecurity | None | OS keystore/permissions/encrypted-volume/HTTPS configuration boundary |
-| C15 ProtectedLogCollector | None | Independent OS identity owns encrypted retained logs and safe aggregate alerts |
+| C15 ProtectedLogCollector | None | Shared backend module. Append-only storage, aggregate counters, no raw retrieval or management port |
 
 **Lifecycle-to-job invalidation:** C11 does not synchronously call back into a running C04 job while holding mutation locks. It advances authoritative session/plan/deletion guards and publishes a safe invalidation event on an in-process event port. C04 subscribes, cancels work and discards results; C11 never relies on timely event delivery for safety. Current authoritative guards are checked atomically before any mutation and before a result is exposed. This avoids a circular orchestration dependency and a missed-event deletion race.
 
@@ -66,7 +68,7 @@ flowchart TD
     Life --> Logs
 ```
 
-**Text alternative:** Browser submits/polls through the authorized API. The owned job coordinator invokes planning. Planning uses model proposals and restricted evidence tools, then deterministic validation, and returns a transient candidate. An explicit save request crosses the API and sole lifecycle boundary into protected storage/snapshots. Runtime security supplies encrypted-path/key readiness; an independent collector receives safe events. Readiness returns aggregates only. The graph shows principal flows; the matrix above is the authoritative complete direct-call list.
+**Text alternative:** Browser submits/polls through the authorized API. The owned job coordinator invokes planning. Planning uses model proposals and restricted evidence tools, then deterministic validation, and returns a transient candidate. An explicit save request crosses the API and sole lifecycle boundary into protected storage/snapshots. Runtime security supplies encrypted-path/key readiness; a shared logging module receives safe events. Readiness returns aggregates only. The graph shows principal flows; the matrix above is the authoritative complete direct-call list.
 
 ## Delete/reset and restore data flow
 
@@ -104,7 +106,7 @@ flowchart TD
 | Deletion ledger/current owner | Encrypted protected durable state outside replaceable plan snapshot; no itinerary bodies; never roll back on restore |
 | Bootstrap/session/key material | OS-protected config or transient credential/session state; never model context/logs/repository |
 | Public source text/model output | Untrusted input; schema/applicability/provenance validation before use; no instruction authority |
-| Security events | Safe typed metadata to independently owned protected collector; no raw private plan or prompt |
+| Security events | Safe typed metadata to the protected logging module; no raw private plan or prompt |
 | Source archive/import staging | Local operator-authorized, bounded extraction to encrypted paths; no runtime use of synthetic fixtures |
 
 Detailed lock order, cancellation/commit linearization and archive/time algorithms remain Functional Design obligations. This graph does not prove their correctness; it defines the interfaces and invariants those designs must preserve.

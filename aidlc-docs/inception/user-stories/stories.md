@@ -1,6 +1,10 @@
 # BigRedRoutes — User Stories
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve & Continue”, recorded 2026-11-24T17:13:46Z in `../../audit.md`. No implementation or acceptance-test success is implied.
+**Construction review:** US-08, US-11, US-15 and US-19 now include the December team clarifications. The approval above applies to the November baseline only.
+
 **Baseline:** `../requirements/requirements.md`; personas in `personas.md`.
 **Organization:** Traveler journey, with persona/feature tags and stable requirement mappings. All stories implement approved MVP obligations; ordering is narrative, not a sprint sequence or an implementation schedule.
 
@@ -78,7 +82,7 @@ As the local operator, I want to import a user-downloaded official GTFS archive 
 
 As a Cornell traveler, I want TCAT suggestions tied to the requested service date and verified stops so that stale or unrelated data does not become a departure claim.
 
-1. **Given** imported data with an applicable service date and stop path, **when** searching, **then** weekday/calendar rules, added/removed exceptions, trip direction and stop sequence are checked before publishing scheduled times with source details.
+1. **Given** imported data with an applicable service date and stop path, **when** searching, **then** weekday/calendar rules, added/removed exceptions, trip direction and stop sequence are checked before publishing scheduled times with source details. Verify every interchange and prefer fewer changes up to and including ten minutes slower than the fastest eligible path.
 2. **Given** an uncovered date, a removed service, a missing campus/terminal mapping or no usable path, **when** searching, **then** no confirmed trip is returned; the app shows unavailable and the official TCAT link.
 3. **Given** a synthetic service record containing 25:00:00 or a DST-boundary case, **when** resolving the trip, **then** service date is retained and the resulting aware instants are compared correctly. Missing optional `feed_info` is handled from actual service records, not fabricated metadata.
 
@@ -107,7 +111,7 @@ As a traveler, I want city-specific venues with source information so that my it
 
 As a traveler, I want chronological day cards so that I can follow a schedule consistent with my confirmed windows and pace.
 
-1. **Given** valid city venues and confirmed activity windows, **when** generating a day, **then** each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance.
+1. **Given** valid city venues and confirmed activity windows, **when** generating a day, **then** skipping the preference ranks by interest coverage first at every pace, choosing less travel reverses that priority, and each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance.
 2. **Given** relaxed, balanced or packed pace, **when** scheduling, **then** the day contains at most 2, 3 or 4 attraction stops respectively, without duplicating a venue within that day or filling space with fabricated places.
 3. **Given** travel between zones or confirmed arrival/departure anchors, **when** displaying the schedule, **then** curated travel estimates and 60/90-minute default anchor buffers are disclosed and enforced; infeasible days follow US-13 instead of violating constraints.
 
@@ -144,6 +148,8 @@ As a traveler, I want inspectable source/status information so that I can distin
 **Personas:** P-01–04, especially P-04. **Feature:** Targeted revision. **Requirements:** FR-17, FR-12–14.
 
 As a traveler, I want to make day two cheaper or more relaxed so that I can improve it without silently changing other days.
+
+**Construction clarification for criterion 2.** When no savings target is given, ask for a target or general savings. Preserve interests and count when swapping. Require explicit permission before removing optional stops.
 
 1. **Given** a three-day plan and “reduce day two to two activities”, **when** revising, **then** changed catalog-backed visits are shown in a diff and days one/three and confirmed travel anchors remain unchanged.
 2. **Given** a proposed revision, **when** validating, **then** hours, windows, non-overlap, city, provenance, pace and cost completeness are rechecked before a valid revised plan can be saved.
@@ -183,7 +189,7 @@ As a traveler, I want tool-assisted planning to stop predictably and safely so t
 
 As a traveler, I want to save/reopen a local itinerary so that I can return to the same constraints and evidence without an external account.
 
-1. **Given** an authorized local session and a validated complete or labeled partial plan, **when** saving/reopening, **then** structured itinerary, constraints, provenance and needed revision metadata survive with their original meaning; raw chat transcripts do not persist.
+1. **Given** an authorized local session and a validated complete or labeled partial plan, **when** saving/reopening, **then** the traveler can list and switch between their own undeleted trips on this laptop. The structured itinerary, ranking preference, constraints, provenance and needed revision metadata survive with their original meaning; raw chat transcripts do not persist.
 2. **Given** another local principal or no valid permission, **when** requesting a saved ID, **then** the app denies access without leaking the plan; guessing an ID is insufficient authorization.
 3. **Given** a database/encryption/write failure, **when** saving, **then** the app gives a safe failure and preserves previous valid saved state, without claiming the new data was durably saved/backed up.
 
@@ -208,6 +214,9 @@ As the local operator, I want a verified encrypted latest-state backup so that a
 ## Journey 6 — Use a private, understandable and accessible local app
 
 ### US-22 — Use the secured local application without external credentials
+
+**CR-01 clarification to criterion 3.** Use the existing login. Verify that the normal runtime can append a safe event but cannot read back, replace, truncate, alter or delete retained events. The user journey and three numbered outcomes remain unchanged.
+
 **Personas:** P-01–04. **Role:** O-01 for setup. **Feature:** Local trust boundary. **Requirements:** NFR-01, NFR-06–10, FR-20.
 
 As a local user, I want protected access to my itinerary so that a laptop demo does not expose saved plans or require Cornell/provider credentials.

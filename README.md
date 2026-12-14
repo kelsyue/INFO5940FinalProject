@@ -1,11 +1,17 @@
 # BigRedRoutes — Travel Planning for Cornell and Beyond
 
+<<<<<<< HEAD
 test
 
 > **AI-DLC Mid-semester Milestone | November 24, 2026, 11:59 PM ET | 150 points**  
+=======
+> **AI-DLC Final Project | December 16, 2026, 11:59 PM ET | 350 points**<br>
+>>>>>>> 3af9872 (starts work for final project)
 > **Workflow version:** AWS AI-DLC **v1.0.1** only (not v2)  
-> **Project status:** AI-DLC Inception complete. All required artifacts and final units are approved; stopped before Construction. No application implementation or Construction started.  
+> **Project status:** The team approved the [single-account NFR Design](aidlc-docs/construction/u01/nfr-design/nfr-design-patterns.md). The [Infrastructure Design plan](aidlc-docs/construction/plans/u01-infrastructure-design-plan.md) awaits three team choices. No runnable product yet.<br>
 > **Coding agent:** OpenAI Codex; **planned product LLM:** Qwen3 4B through Ollama. These are separate roles.
+
+**Demo host** — M1 Pro MacBook Pro, 16 GB, macOS 27.2.1. Run the app under the existing macOS login without elevation. No extra user or collector daemon. One-time protected log provisioning and local HTTPS trust remain to be verified.
 
 ## Team and collaboration
 
@@ -20,7 +26,7 @@ test
 
 **Agreed collaboration plan:** All members attend major AI-DLC Inception approval sessions, review AI-generated material and question unsupported choices before approval. The team agreed to two 45-minute synchronous meetings per week, plus asynchronous GitHub Issues/PR comments. Synchronous meetings are online via Zoom; the team reports all four members attended on November 24, 2026. Agreement to the recurring plan does not imply every future meeting has already occurred. Each member owns a review area; the session operator records agreed answers in the coding agent. Only one member submits the public GitHub URL on Canvas.
 
-## Project overview — five paragraphs
+## Project overview
 
 Travel planning is challenging for everyone, but Cornell students in Ithaca face an extra hurdle before the vacation even begins: figuring out **when** to travel around academic commitments and **how** to get from campus to a bus stop, the airport, or another city without a car. Travel details are scattered across Cornell's academic calendar, TCAT, OurBus, Cornell Campus-to-Campus, airline/airport sites, and destination guides. A student planning a weekend in New York City must piece together departure location, campus-to-terminal connection, boarding buffer, estimated cost, and a workable arrival-day schedule. General-purpose itinerary applications typically focus on the destination rather than this campus-specific first and last mile. **BigRedRoutes** provides one understandable journey, from Cornell to destination activities and back.
 
@@ -30,7 +36,7 @@ A large language model is useful because requests combine nuanced intent and mul
 
 For the **final-course MVP**, a user chooses 1–5 consecutive travel days, one of two supported cities, preferred activities and a per-person daily activities budget in **USD**; Cornell Mode adds campus origin, transport type and an optional outbound/return journey. The application generates chronological day cards with attraction IDs from a curated local catalog, indicative activity fees, travel-time buffers, rationale, and a separate transportation panel showing data source and freshness. In the full NYC demo, the user can compare available *types* of travel (OurBus, Campus-to-Campus or flying via ITH) without treating any option as booked. OurBus and airline links open the provider's actual availability and price search. A user can ask “Make day two cheaper” or “Leave more time after arriving,” and the agent revises a draft and reruns validity checks. A Cornell calendar event is informative, not proof of a specific student's free time.
 
-The bounded scope makes this an ambitious but implementable multi-component project: a React/TypeScript frontend, Python/FastAPI backend, structured attraction/provider catalogs, a versioned Cornell calendar snapshot, a **TCAT GTFS importer with service-date checks**, an Ollama client, deterministic validation and pytest/Vitest tests. Inception documented third-party integration limits and an **offline fallback** using reviewed local data; synthetic transport fixtures remain test-only rather than rider schedules. We will *not* promise live OurBus inventory or prices, airline booking, real-time flight status integration, personalized Cornell course timetable access, student login, purchases, or guaranteed transit connections. The team completed the requirements, user-story, workflow-planning, application-design and unit-generation gates, revised deployment/job assumptions through the workflow, preserved the actual `aidlc-docs/audit.md` and `aidlc-docs/aidlc-state.md`, and **stopped before Construction** for this milestone.
+The planned application combines a React/TypeScript frontend, Python/FastAPI backend, structured attraction/provider catalogs, a versioned Cornell calendar snapshot, a **TCAT GTFS importer with service-date checks**, an Ollama client, deterministic validation and pytest/Vitest tests. Inception documented third-party integration limits and an **offline fallback** using reviewed local data; synthetic transport fixtures remain test-only rather than rider schedules. We will *not* promise live OurBus inventory or prices, airline booking, real-time flight status integration, personalized Cornell course timetable access, student login, purchases, or guaranteed transit connections. Consider “My Saturday bus was canceled. I now arrive at noon. Keep the museum, spend less and leave Sunday alone.” The model has to separate a new arrival time, a must-see, a cost preference and a limit on which day may change. After confirmation the earliest sightseeing time is 1 PM with the default buffer. If the museum no longer fits, the planner should explain the conflict and ask what can move. The traveler handles the ticket with the provider.
 
 ## Design at a glance
 
@@ -72,15 +78,11 @@ The bounded scope makes this an ambitious but implementable multi-component proj
 - [`examples/`](examples/) — endpoint, deterministic function and pytest examples required by the technical-environment input. **Illustrative, not a built app.**
 - [`scripts/install-aidlc-v1.0.1.sh`](scripts/install-aidlc-v1.0.1.sh) — installer for **official** AWS v1.0.1 rules on macOS/Linux (Codex by default).
 
-## Submission steps remaining
+## Construction and submission
 
-Inception is complete and the final unit artifacts are approved. Construction has not started.
-
-1. Review the final repository changes and commit/push the root-level rules, input documents, generated `aidlc-docs/` artifacts and records. Include the move from the old nested project directory. Keep private runtime data, credentials, keys and unlicensed raw feeds out of Git.
-2. Verify the final GitHub repository URL opens without signing in (private/incognito window), and that teammates have the required repository access.
-3. Submit one team GitHub repository URL on Canvas by November 24, 2026, 11:59 PM ET.
-
-These delivery steps are not marked complete by the workflow. A new instruction is required to begin the final project's Construction phase.
+1. Complete Infrastructure Design, then review the Code Generation plan and code separately. Verify local HTTPS trust and protected logging during setup before benchmarking.
+2. Run Build and Test, record failures as well as passes, stop before Operations and reconcile the design with the implemented behavior. Verify the final install, model, start and test commands on another laptop.
+3. Use the [recording guide](reports/recording-guide.md) for one presentation followed by a live demo. Check public access to the repository and video before one team submission. Each student submits a separate peer evaluation.
 
 ## Official links
 

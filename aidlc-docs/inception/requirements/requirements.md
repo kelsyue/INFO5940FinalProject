@@ -1,5 +1,7 @@
 # BigRedRoutes — Requirements
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. User explicitly responded “Approved and continue”; approval recorded 2026-11-24T17:04:29Z in `../../audit.md`. Proceed to User Stories planning, subject to that stage’s own gates.
 **Workflow:** AWS AI-DLC v1.0.1, Inception / Requirements Analysis, comprehensive depth.
 
@@ -11,7 +13,7 @@
 - **Complexity:** Complex because data provenance, date applicability, scheduling, model failure and two distinct modes must remain consistent.
 - **Sources:** `README.md`, `docs/vision.md`, `docs/technical-environment.md`, `docs/data-sources.md`, `docs/demo-scenarios.md`, all three requirements question files and the actual conversation in `aidlc-docs/audit.md`.
 - **Team review:** User reports all four members reviewed the inputs and agreed to roles/cadence, and were present online via Zoom on November 24, 2026. Ananya is the agreed designated workflow operator in the README; the person operating this particular session has not been identified and is not inferred.
-- **Demo machine:** Kelly Yue's laptop, macOS Tahoe 26.5.2, 16 GB RAM, as reported. User reports `qwen3:4b` works. No independent tool-use, correctness or latency benchmark is claimed.
+- **Demo machine (updated during Construction):** Current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Model performance and tool behavior must be measured here.
 
 The team answered the product clarification questions and subsequently approved this requirements document, including its explicitly proposed local backup policy. Proposal/review language retained below describes what was presented for approval; that behavior is now adopted through the recorded approval, not retrospectively attributed to earlier answers. Implementation and downstream artifacts remain unapproved/unbuilt.
 
@@ -58,6 +60,15 @@ All requirements marked MUST are MVP obligations by December 16, 2026. A partial
 | FR-21 | MUST explain unsupported requests. | Requests for purchases, live prices, guaranteed connections or unavailable sources receive a clear limitation and an appropriate official link. No purchase confirmation, fake price or fake departure is returned. |
 | FR-22 | MUST expose readiness and safe errors. | Health information distinguishes app/model/data status. Validation, not-found, infeasibility, source-unavailable and model-unavailable cases are machine-distinguishable and human-readable. No stack trace, secret or internal filesystem path is exposed. |
 
+### U01 Construction clarifications · December 13 ET
+
+These [team decisions](../../construction/plans/u01-functional-design-clarifications.md) refine the November baseline. They await design review and do not represent a new November approval.
+
+- FR-02/12. Offer an optional ranking choice. Default to distinct requested interests covered, then less travel, at every pace. Reverse those priorities for Less travel. Hard constraints come first.
+- FR-07/08. Verify every leg and interchange. Among eligible routes within 10 minutes inclusive of the fastest, minimize changes, then elapsed time. Retain a verified direct alternative when connections lack evidence. Otherwise show unknown and TCAT guidance.
+- FR-15/17. Ask for a target or general savings when none is specified. Preserve interests and stop count for swaps. Ask before dropping an optional visit. Keep protected visits, other days and anchors fixed.
+- FR-20. Allow listing and switching among the current owner’s local plans after authentication. Exclude deleted plans. No synchronization, public accounts or data export.
+
 ## 5. Non-functional requirements
 
 | ID | Requirement and verification target |
@@ -69,7 +80,7 @@ All requirements marked MUST are MVP obligations by December 16, 2026. A partial
 | NFR-05 | MUST isolate model, source-adapter, planning, persistence and authorization concerns so model/source failures cannot bypass invariants. Local data reads and deterministic validation must not require model availability. |
 | NFR-06 | MUST validate bounded payloads, strings, arrays, IDs, enums and dates at API/tool/import boundaries; parameterize SQLite access, treat external/model text as data, escape displayed text and restrict provider URLs to approved sources. Design will specify exact size limits before implementation. |
 | NFR-07 | MUST keep app/model listeners on loopback, use explicitly allowed browser origins, protect against unauthorized local/cross-origin mutations, enforce object-level saved-plan permissions and provide an HTTPS-capable local demo configuration. No Cornell credentials or public signup. Session/credential mechanisms require design review. |
-| NFR-08 | MUST protect persistent stores and backups with encryption and OS-managed or equivalent key protection. Use protected centralized local structured logs with timestamp, request ID, severity and message, without raw chat, credentials or private itinerary content. Protect audit integrity and separate application write access from log modification/deletion. Apply the security baseline's 90-day minimum security-log retention; plan backups and security logs have different retention/deletion policies. |
+| NFR-08 | MUST protect persistent stores and backups with encryption and OS-managed or equivalent key protection. Use one backend logging module under the existing macOS login with OS-enforced append-only storage for centralized local structured logs with timestamp, request ID, severity and message, without raw chat, credentials or private itinerary content. Protect audit integrity and separate application write access from log modification/deletion. Apply the security baseline's 90-day minimum security-log retention; plan backups and security logs have different retention/deletion policies. |
 | NFR-09 | MUST set restrictive CSP, HSTS with one-year minimum max-age, content-type protection, anti-framing and referrer headers on HTML-serving endpoints in the secured local setup. Do not claim HTTP loopback alone supplies TLS or HSTS protection. |
 | NFR-10 | MUST pin resolved dependencies/lockfiles, use trusted registries and integrity checks, document vulnerability scanning and restrict/audit pipeline changes. No secrets, databases, downloaded unlicensed feeds or real-user prompts in Git. Exact runtime pins will be validated during Construction; broad version ranges in the initial input are not final pins. |
 | NFR-11 | MUST fail safely on database, filesystem, import, model and network errors: bounded waits, cleanup/rollback, safe user messages and preserved prior saved state. Fallback must not relax validation, access control, encryption or provenance. Model-produced instructions in source data must not be executed. |
@@ -139,7 +150,7 @@ Stories, components and units are not generated at this gate. Their later artifa
 |---|---|---|
 | SECURITY-01 | Compliant at requirements level | NFR-08 requires encrypted stores/backups and key protection. Store access through in-process SQLite has no separate database network protocol; any network data movement requiring TLS must be secured in design. |
 | SECURITY-02 | N/A | No external-traffic load balancer, API gateway or CDN. Reassess if one is introduced; local app logging still applies. |
-| SECURITY-03 | Compliant at requirements level | NFR-08, local centralized structured logging; design must resolve collector isolation. |
+| SECURITY-03 | Compliant at requirements level | NFR-08, local centralized structured logging; C15 must use append-only OS permissions. |
 | SECURITY-04 | Compliant at requirements level | NFR-07/09, secured local HTML serving and required headers. |
 | SECURITY-05 | Compliant at requirements level | FR-02/16 and NFR-06, all input boundaries. |
 | SECURITY-06 | N/A for cloud IAM | No cloud roles/policies. Local authorization/key permissions required by NFR-07/08. |

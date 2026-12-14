@@ -1,5 +1,7 @@
 # BigRedRoutes — Unit, Story and Requirement Map
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve units and stop before Construction”, recorded 2026-11-24T17:44:20Z in `../../audit.md`. Inception complete; Construction not started.
 **Primary unit:** U01 BigRedRoutes for every approved user story. Modules/work packages are internal contributions, not extra units or duplicate story ownership. The 72 numbered criteria in the approved [stories](../user-stories/stories.md) remain the acceptance baseline; this map does not replace or weaken them.
 
@@ -28,7 +30,7 @@
 | US-19 | Authorized local save/reopen | U01 | M05 | M01 identity/encrypted paths, M04 candidate validation, M06 UI, M07 safe events; no raw chats |
 | US-20 | Delete/reset without resurrection | U01 | M05 | M01 confirmation/session, M04 invalidation, M06 controls, M07 events; purge/fence all app-managed copies |
 | US-21 | Latest-state encrypted restore | U01 | M05 | M01 protected keys/operator maintenance, M04 job quiescence, M07 backup/restore status; current ledger never rolled back |
-| US-22 | Secured local application | U01 | M01 | M05 storage/lifecycle, M07 collector isolation/retention, M06 safe UI; local identity/HTTPS, no external accounts |
+| US-22 | Secured local application | U01 | M01 | M05 storage/lifecycle, M07 append-only access enforcement/retention, M06 safe UI; local identity/HTTPS, no external accounts |
 | US-23 | Readiness and safe failure | U01 | M07 | M01 error boundaries, M02 source status, M04 jobs/model, M05 store/backup; no secrets/internal-path leakage |
 | US-24 | Accessible complete journey | U01 | M06 | M01 semantics, M03/04/05/07 readable results; keyboard, screen-reader-oriented and non-color-only statuses |
 
@@ -96,7 +98,7 @@ All rules remain enabled as configured in state. “Carried” means responsibil
 | SECURITY-11 | M01, M03, M04, M05 | Carried: separated validation/auth/lifecycle, bounded work and misuse coverage |
 | SECURITY-12 | M01, M04 | Carried applicable sessions/bootstrap/expiry/revocation/rate limits; password/admin-MFA N/A without those features; OS operator boundary retained |
 | SECURITY-13 | M01, M02, M05, M07 | Carried: source/software integrity, safe parsing, auditable non-sensitive state hashes and restricted pipeline changes; CDN SRI N/A for bundled assets |
-| SECURITY-14 | M07 | Carried: independent collector permissions, ≥90-day protected security-event retention, aggregate alerts; no raw private data |
+| SECURITY-14 | M07 | Carried: append-only log permissions, ≥90-day protected security-event retention, aggregate alerts; no raw private data |
 | SECURITY-15 | M01–M07 | Carried: bounded errors/cleanup/rollback/fail-closed controls; no unprotected fallback |
 | RESILIENCY-01 | All package leads | Carried local criticality/dependency map from approved design; final integrated failure checks |
 | RESILIENCY-02 | M01, M05 | Production SLA/numeric RTO/RPO N/A; honest local recovery behavior retained |
@@ -124,7 +126,7 @@ All rules remain enabled as configured in state. “Carried” means responsibil
 | PBT-09 | Kelly / Sarah | Later Hypothesis/fast-check dependency configuration for applicable Python/TypeScript logic |
 | PBT-10 | All package leads | Concrete critical-path examples complement generated properties; capture counterexamples as regressions |
 
-No unit/story/requirement or enabled-extension responsibility is orphaned. The single-unit decision preserves the separately owned collector and all local trust boundaries; it does not permit the business app to modify its own audit store. Full implementation verification remains required at applicable Construction gates.
+No unit/story/requirement or enabled-extension responsibility is orphaned. The single-unit decision preserves the in-process logging service and all local trust boundaries; it does not permit the business app to modify its own audit store. Full implementation verification remains required at applicable Construction gates.
 
 ## Final Inception review boundary
 

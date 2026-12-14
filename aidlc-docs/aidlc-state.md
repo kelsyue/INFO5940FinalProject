@@ -5,20 +5,20 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: INCEPTION COMPLETE — STOPPED BEFORE CONSTRUCTION
-- **Current Gate**: No pending Inception answer/approval gate
+- **Current Stage**: CONSTRUCTION — U01 Infrastructure Design planning
+- **Current Gate**: Awaiting [three infrastructure decisions](construction/plans/u01-infrastructure-design-plan.md).
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
-- **Final Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
-- **Boundary**: Construction not started; do not resume it without a new user instruction
+- **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
+- **Boundary**: New instruction to resume received December 13, 2026 ET. No design or code approval implied.
 
 ## Workspace State
-- **Workspace Root**: /Users/jellies/Desktop/INFO5940FinalProject
+- **Workspace Root**: /Users/sarah/INFO5940FinalProject
 - **Existing Application Code**: No; `examples/` contains illustrative endpoint/function/test inputs, not a functioning app
 - **Reverse Engineering Needed**: No; greenfield, skipped
 - **Layout**: Inputs/installed rules moved from `BigRedRoutes/` to repository root during initiation; Finder metadata left untouched
 - **Application Code Location**: Repository-root implementation paths only, NEVER in `aidlc-docs/`
 - **Generated Documentation**: `aidlc-docs/` at repository root
-- **Implementation/Construction Directories**: Not generated
+- **Implementation/Construction Directories**: Construction plan created. Implementation pending.
 
 ## Stage Progress
 ### INCEPTION
@@ -31,7 +31,23 @@
 - [x] Units Generation — four answers/plan and generated artifacts separately approved
 
 ### CONSTRUCTION
-- [ ] NOT STARTED — explicit user stop applies
+- [x] Resume U01, inspect prior artifacts and consolidate three proposals into a single plan
+- [x] Collect and review all four team responses in [U01 Functional Design](construction/plans/u01-functional-design-plan.md)
+- [x] Resolve the three follow-ups and reconcile affected upstream decisions
+- [x] Generate and cross-check four U01 functional design artifacts
+- [x] Obtain team approval of U01 Functional Design
+- [x] Prepare U01 NFR Requirements plan and assess existing constraints
+- [x] Review team answers and generate NFR Requirements and technology decisions
+- [x] Obtain explicit U01 NFR Requirements approval
+- [x] Create U01 NFR Design plan and questions
+- [x] Review design answers and generate patterns and logical components
+- [x] Apply CR-01 across requirements, architecture, functional design and NFR artifacts
+- [x] Team confirmed local HTTPS trust permission and approved revised U01 NFR Design including CR-01
+- [x] Activate local Infrastructure Design and prepare the U01 plan
+- [ ] Validate infrastructure decisions, generate both artifacts and obtain explicit approval
+- [ ] Code Generation plan and approval
+- [ ] Code Generation, verification and approval
+- [ ] Build and Test with observed results, approval and stop before Operations
 
 ### OPERATIONS
 - Not in scope; v1.0.1 placeholder
@@ -64,7 +80,7 @@ All exact user responses and recording timestamps are preserved in the audit; th
 | Resiliency Baseline | Yes | Requirements Q15; production cloud/SLA/zone obligations N/A to explicit single-laptop prototype |
 | Property-Based Testing | Yes — full enforcement | Requirements Q16; later applicable-stage obligations preserved |
 
-Per-rule design applicability and unit responsibility maps cover all 40 rules. Documentation checks are not proof of working controls/tests. Exact OS setup, encryption/collector/session permissions, crash algorithms, temporal/GTFS implementation, model tool behavior, performance and generated tests require later Construction verification. Deferred release/rollback, incident-response and resiliency-test-process questions must be asked at the permitted NFR Design gate then.
+Per-rule design applicability and unit responsibility maps cover all 40 rules. Documentation checks are not proof of working controls/tests. Exact OS setup, encryption/collector/session permissions, crash algorithms, temporal/GTFS implementation, model tool behavior, performance and generated tests require later Construction verification. Deferred release/rollback, incident-response and resiliency-test-process questions are now in the NFR Design plan.
 
 ## Settled Product and Design Decisions
 - Single-laptop local application, no cloud hosting/regions/zones, booking/live fares/seats/flights, personal Cornell course access or remote multi-user scope.
@@ -72,23 +88,23 @@ Per-rule design applicability and unit responsibility maps cover all 40 rules. D
 - At least 12 sourced venues per city; historical dates allowed/labeled. Unknown hours stay unscheduled until confirmed; unknown fees remain incomplete.
 - Missing travel anchors require confirmed first/last-day activity windows; default intermediate days 09:00–18:00; boarding/arrival/departure buffers 15/60/90 minutes, user increases allowed.
 - Partial plans explain unmet constraints and ask which to change. Revisions preserve unrelated days/anchors unless broader changes confirmed.
-- One modular FastAPI application, React UI, local Ollama and separately OS-owned collector as supporting process within U01 delivery; no fabricated per-feature microservices.
+- One modular FastAPI application, React UI and local Ollama. C15 is an in-process logging service using the existing login and an OS-protected append-only file.
 - Owned process-local background jobs, one active/one queued, six tool calls/one repair, 15-second tool/150-second accepted-time total deadline including queue wait; no restart replay, no raw-chat persistence, result lifetime at most five minutes.
 - Opaque protected local bootstrap/session; OS-encrypted runtime/cache/SQLite/ledger/snapshot locations; independent protected log store/retention/aggregate alerts; local HTTPS/headers and fail-closed security readiness.
 - Sole versioned authorized lifecycle coordinator, non-rollback deletion ledger, copy purge/rewrite and safe latest-state snapshot/restore. No numeric RTO/RPO or laptop-loss guarantee.
-- Contract-first work-package checkpoints, role-aligned leads and root `src/frontend/`, `src/backend/`, `src/collector/`, mirrored tests and config paths are planned, not created.
+- Contract-first work-package checkpoints, role-aligned leads and root `src/frontend/`, `src/backend/`, `src/backend/audit/`, mirrored tests and config paths are planned, not created.
 
 ## Team and Evidence Limits
 - Team reports all four members reviewed/agreed to inputs, roles/cadence and attended online via Zoom on November 24, 2026.
 - Designated operator: Ananya; actual current-session operator was not identified and is not inferred from laptop ownership.
-- Dyllan owns source permissions/verification/coverage review; Kelly's reported laptop is macOS Tahoe 26.5.2, 16 GB RAM. User reports Qwen3 4B works; no measured latency/tool-schema correctness asserted.
+- Dyllan owns source permissions/verification/coverage review. Demo and benchmark host is the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Current user belongs to the admin group. Model availability and performance on this Mac remain unverified.
 - Source date/feed claims in inputs are historical document claims, not independently reverified live observations. Validate actual sources before product use.
 - Formal organizational change management exempt for local course prototype; Git and actual AI-DLC gates still apply.
 
 ## Verification and Delivery Status
 - Documentation validation covers all 36 requirements, 24 uniquely mapped stories, 15 uniquely owned components, seven work packages and 40 extension responsibilities, with acyclic work-package prerequisites and basic diagram/link/table checks.
-- No application code, OS setup, runtime tests or Construction stages performed; examples predate the workflow and remain illustrative.
-- Final root moves/rules/docs/audit/state still require commit/push. GitHub unauthenticated accessibility and Canvas submission are unverified.
+- Functional Design, NFR Requirements and revised NFR Design approved. The team reported HTTPS permission on December 13, 2026 ET. No actual certificate, protected log test, model benchmark or product implementation yet. Check real feed dimensions before implementation.
+- The clone contains the Inception artifacts. Construction edits are local. GitHub unauthenticated accessibility and Canvas submission are unverified.
 
 ## Next Action
-Inception work is finished. STOP before Construction. Delivery tasks are final repository review/commit/push, unauthenticated link check and one Canvas submission. A later explicit instruction is required to begin the final-project Construction phase; do not treat this completed state as automatic permission to resume.
+Validate the three U01 Infrastructure Design responses and record the answers. Generate the infrastructure and deployment documents once resolved. Require explicit Infrastructure Design approval before Code Generation planning. Stop after Build and Test.

@@ -1,5 +1,7 @@
 # BigRedRoutes — Technical Environment & Engineering Constraints
 
+**CR-01 · Local logging.** Use the existing macOS login and one backend logging module. No extra account, daemon or cloud service. Provision the encrypted append-only destination once outside application-writable storage. Preserve 90-day minimum retention, safe aggregate alerts and restricted access. Verify HTTPS trust separately.
+
 **AWS AI-DLC v1.0.1 input document; team review reported November 24, 2026. Requirements Q&A reconciliation below does not imply approval of the generated requirements or a completed implementation.**  
 **Chosen concept:** Two-mode, locally demonstrable Cornell-aware + general travel itinerary planner.  
 **Important:** This document specifies a design; it is not proof that the full application has been coded or external APIs are integrated.
@@ -28,7 +30,7 @@ Choose and pin exact working minors in Construction after running the environmen
 
 Local-only demo: **Browser** `localhost:5173` → **FastAPI** `localhost:8000` → **SQLite/curated JSON, GTFS fixture** and optional **Ollama** `localhost:11434`. No cloud account, Cornell login, API key or payment platform is required. The app must offer a read-only deterministic fallback/warning when local model inference fails, rather than fabricate a result. Demo data must be bundled or downloaded under permitted licenses and accurately attributed; fake *transport times* may be used only inside clearly labeled unit-test fixtures, never surfaced as real provider schedules.
 
-**Model availability gate:** Kelly Yue’s laptop is reported as macOS Tahoe 26.5.2 with 16 GB RAM; the team reports Qwen3 4B works. Ollama version, structured tool behavior and measured latency remain to be checked during Construction. The code should isolate the LLM behind `LLMClient` so a model change can be made without changing planning logic. The coding agent (Codex/Cursor/etc.) is **distinct** from the product LLM. AI-DLC workflow uses official **v1.0.1** rules.
+**Model availability gate:** The designated demo host is the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Local admin group membership is confirmed. Verify Ollama and Qwen3 4B here independently of the previous machine. Ollama version, structured tool behavior and measured latency remain to be checked during Construction. The code should isolate the LLM behind `LLMClient` so a model change can be made without changing planning logic. The coding agent (Codex/Cursor/etc.) is **distinct** from the product LLM. AI-DLC workflow uses official **v1.0.1** rules.
 
 ## 3. Logical architecture
 

@@ -1,12 +1,14 @@
 # BigRedRoutes — Unit and Work-Package Dependencies
 
+> **CR-01 · Logging amendment approved December 13, 2026 ET.** Earlier approvals apply to the prior baseline. C15 now runs inside the backend under the existing login. OS permissions protect retained logs.
+
 **Status:** APPROVED. Exact user response “Approve units and stop before Construction”, recorded 2026-11-24T17:44:20Z in `../../audit.md`. Inception complete; Construction not started.
 
 ## Unit-level matrix
 
 | Unit | Depends on another application unit | Supporting runtime dependencies |
 |---|---|---|
-| U01 BigRedRoutes | None — the entire modular application is one unit | Local OS identity/encrypted storage/HTTPS, Ollama, and separately OS-owned protected collector integration delivered/configured within U01 |
+| U01 BigRedRoutes | None — the entire modular application is one unit | Local OS identity/encrypted storage/HTTPS, Ollama, and in-process protected logging delivered/configured within U01 |
 
 There is no U02 and no inter-unit network/service graph to invent. Supporting processes retain their security/ownership boundaries even though the team selected one delivery unit. The decomposition below makes work manageable without changing that choice.
 
@@ -29,7 +31,7 @@ There is no U02 and no inter-unit network/service graph to invent. Supporting pr
 | M01 | None | Define identity, typed results/guards/safe events/runtime-readiness contracts first. Collector readiness can use a contract fixture while its real implementation is not yet integrated; never claim final secured readiness from a fixture |
 | M02 | M01 | Source review/catalog curation can proceed while interfaces stabilize. Pure/source tests need no live model; real operator import acceptance also needs protected runtime/logging from M01/M07 |
 | M03 | M01 | Use typed evidence and generated/synthetic domain inputs; domain code must not depend on source I/O/model/DB implementations |
-| M07 | M01 | Implement independent collector against neutral safe-event schema and protected aggregate ports. It must not import app business code or depend on completed planning/jobs/lifecycle |
+| M07 | M01 | Implement central logging service against neutral safe-event schema and protected aggregate ports. It must not import app business code or depend on completed planning/jobs/lifecycle |
 | M05 | M01, M03, M07 | Version/auth/domain checks, protected event emission and store readiness before integrated stateful acceptance. Lifecycle guard interfaces can be implemented without running jobs |
 | M04 | M01, M02, M03, M05, M07 | Implement owned jobs/tool/model orchestration against stable source/domain/lifecycle guard/event ports; validate cancellation/delete/version integration before exposing results |
 | M06 | M01, M04, M05, M07 | UI work may start against typed fixtures, but real end-to-end acceptance waits for secured job, lifecycle and aggregate status ports |
@@ -71,7 +73,7 @@ flowchart TD
 - M05 alone owns saved-plan SQLite mutation, non-rollback deletion ledger and snapshot/restore protocol. M04 proposes candidates; M06 requests an explicit authorized save. Model/tools have no repository write access.
 - M01 owns stable local owner/session authorization and shared contract definitions. Client/model owner claims are never authority.
 - M02 owns reviewed source/cached-import records and permission/applicability checks; M03 consumes typed evidence without importing adapters.
-- M07 owns protected event collection and aggregate status. Its separate OS identity controls its encrypted log files; app code has no rewrite/delete/raw-read access. A neutral versioned safe-event schema breaks any collector→business-code dependency.
+- M07 owns protected event collection and aggregate status through C15. The OS controls existing entries and retention. The backend may append only. A neutral schema keeps business logic out of the logger.
 - Lifecycle deletion/session invalidation uses authoritative fences plus an event port. M05 does not synchronously call a running M04 worker under its locks; M04 checks current lifecycle/session guards before publishing/committing and discards affected results. Event delays cannot permit resurrection.
 - Readiness observes bounded read-only ports. It does not make M07's collector depend on the whole application being healthy, and a status observation grants no mutation access.
 - Old snapshots cannot replace current owner/session/deletion/epoch state. Runtime encrypted paths/key configuration are supplied by M01, not chosen by model/source input.

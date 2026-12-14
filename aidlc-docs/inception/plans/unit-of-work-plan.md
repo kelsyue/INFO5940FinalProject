@@ -1,5 +1,7 @@
 # BigRedRoutes — Unit of Work Plan
 
+> **CR-01 change notice.** Earlier questions and team responses below are historical. The current design uses the existing login, an in-process C15 module and OS-enforced append-only storage. A second account and its verification are retired.
+
 **Status:** PART 1 APPROVED at 2026-11-24T17:36:53Z; explicit 1A/2A/3A/4A choices and approval recorded in audit. Part 2 unit documentation separately approved; Inception complete and stopped before Construction.
 **Prerequisites:** Approved requirements, stories/personas, execution plan and all five Application Design artifacts. See actual approvals in `../../audit.md`.
 **Boundary:** Generate and approve unit documentation, then STOP before Construction. No application files, OS setup or tests are created by this plan.

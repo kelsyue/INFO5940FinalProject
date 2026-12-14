@@ -1677,3 +1677,196 @@ Remaining submission steps: commit and push, verify public GitHub access, and su
 **Context**: Completed authorized Inception objective and obeyed explicit user stop before Construction. Future Construction requires a new instruction.
 
 ---
+
+## Construction resumption — linked conversation
+**Timestamp**: 2026-12-14T02:40:28Z (entry recorded in UTC)
+**User Input**: "[Branch · Chatbot](chatgpt-conversation://6b1f55ba-718c-83e8-929e-a24a61a0c3b4)"
+**AI Response**: Reviewed the linked assignment, feedback and existing Inception stop. Asked “The linked chat ends with a request to complete WanderWise. Should I resume Construction in the clone, using three agents for alternative designs within the single AI-DLC workflow required by the rubric?”
+**Context**: WanderWise was an earlier name. The existing approved product is BigRedRoutes. The linked request reads “Our codebase is cloned at /Users/sarah/INFO5940FinalProject. run three different agents and generate three different versions and incorporate the best qualities from all of them.”
+
+---
+
+## U01 — authorization to resume and Functional Design questions
+**Timestamp**: 2026-12-14T02:40:28Z (entry recorded in UTC)
+**User Input**: "Yes, resume Construction and combine three proposals"
+**AI Response**: Resumed the one approved unit with three read-only Codex proposals. Combined conversational revision, evidence-based feasibility and versioned recovery in construction/plans/u01-functional-design-plan.md. Requested answers with reasons for questions 1–4. No stage approval requested or inferred.
+**Context**: Reviewed the vision against the v1.0.1 inputs quickstart cited by graders. Clarified feature rationale, longer-term scope, exclusions, risks and open decisions. Updated README and drafted rehearsal cues outside workflow inputs. No new requirements or stories adopted. Existing FR-07/08/12/17/20 and US-08/09/11/15/16/19 need review against the forthcoming decisions. Preserved prior approval history. No implementation or product test result claimed.
+
+---
+
+## U01 Functional Design — review of team answers
+**Timestamp**: 2026-12-14T03:08:27Z (UTC entry time)
+**User Input**: "We've answered and given reasons inside of team-review\.md. Review our answers, notify us if we are missing anything, and then continue with contruction."
+
+**User Input from Team-review.md** (in order)
+
+1. First ask for target amount or if they want to just make it cheaper in general. Then, if they just want to make it cheaper, preserve the number of stops and interests while asking before dropping optional visits. We want to ensure that stops don't silently get dropped without the user realizing. We also expect some users to not have a target price in mind.
+
+2. We want to prioritize the time it takes to get from one place to another and help naviagte difficult transfers while staying reliable. You can include as many transfers as long as you are sure that they are reasonable and verifiable. In the case that the transfers are not verifiable, return direct ride and explain the unverifiable transfer while linking to the official planner.
+
+3. We would want to have log in information so the user can access their planned trip even if they switch devices. The planned trip should be accessible after they log in.
+
+4. Give the users an option to select if they want to focus more on their interests or focus more on minimizing travel. We want to give users customizability and let them be able to choose if they want to travel more or les while letting them fufill their interests to the maximum.
+
+**AI Response**: Recorded four substantive answers and reviewed scope and acceptance impacts in the U01 plan. Accepted the cost clarification flow. Requested three follow-ups in construction/plans/u01-functional-design-clarifications.md covering the local-only conflict, transfer tradeoff and skipped preference. No inferred answers or design approval.
+
+**Context**: Functional Design step 5. The single-laptop architecture remains the approved baseline pending the scope decision. Step 6 awaits clarification.
+
+---
+
+## U01 Functional Design — clarification review
+**Timestamp**: 2026-12-14T03:22:46Z
+**User Input**: "We've answered the three follow-up questions in Construction-clarifications.md. Review our answers, let us know if we're missing anything, and continue with Construction."
+
+**Team responses from Construction-clarifications.md**
+
+1. [Answer]: Keep the final project local for now. User should be able to see their saved trips and seitch between them. We want to keep things simple for the MVP.
+
+2. [Answer]: We prefer option B since we want to maximize the traveller's experience. If the trip can be completed within 10 minutes of the fastest time, just with fewer transfers then this would be more preferrable.
+
+3. [Answer]: Allow skipping, but default to covering interests first. We want to make sure the traveller's interests get covered to the best of your ability unless they say that they don't want that.
+
+**AI Response**: All responses complete. Interpreted as A, B, C by content. Local saved-trip switching supersedes cross-device login. Prefer fewer verified changes within an inclusive ten minutes of the fastest eligible route. Default to interests for all paces. Retain original Q1 for cheaper revisions.
+**Context**: Step 5 resolved. Update affected requirements, stories, interfaces and vision before drafting U01. No stage approval inferred.
+
+---
+
+## U01 Functional Design — approval requested
+**Timestamp**: 2026-12-14T03:25:56Z
+**AI Response**: Generated domain-entities.md, business-logic-model.md, business-rules.md and frontend-components.md under construction/u01/functional-design/. Updated requirements, stories, methods, vision, README, plan and state. Verified matching answers, links, table structure, 24 stories with 72 mapped criteria and properties for C01–C15. TCAT import ceilings are unmeasured proposals. No product tests or later stage performed.
+**Approval prompt**: Request Changes — revise the functional design, or Continue to Next Stage — approve Functional Design and proceed to NFR Requirements.
+**Context**: Awaiting team response. No approval inferred.
+
+---
+
+## U01 Functional Design — explicit team approval
+**Timestamp**: 2026-12-14T03:38:49Z
+**User Input**: "we reviewed and approved of the functional design. proceed to nfr requirements"
+**AI Response**: Recorded approval of the four U01 functional artifacts and advanced to NFR Requirements. Feed sizing remains a verification dependency.
+**Context**: Approval applies to Functional Design only.
+
+---
+
+## U01 NFR Requirements — assessment and question file
+**Timestamp**: 2026-12-14T03:38:49Z
+**AI Response**: Reviewed the approved business rules, entities, browser and lifecycle design, NFR-01 through NFR-14, environment and applicable extensions. Created construction/plans/u01-nfr-requirements-plan.md. Requested two decisions on the warmed benchmark and administrator access for the protected local setup. Read-only development environment check found Node 24 versus planned 22 and no Ollama executable on PATH or standard app installation.
+**Context**: Step 5 awaits team answers. No demo-machine measurements, installation, generated NFR artifacts or NFR approval claimed.
+
+---
+
+## U01 NFR Requirements — team responses
+**Timestamp**: 2026-12-14T03:47:25Z
+**User Input**: "We've answered both questions in BigRedRoutes-NFR-Requirements-Plan.md. Review our answers, let us know if we're missing anything, and continue with Construction."
+
+**Team responses in worksheet order**
+
+[Answer]:  Measure generation and revision separately with 20 runs each, requiring at least 19 of 20 on time per operation. Initial plan generation and iterative revisions handle different prompt sizes and context lengths, so separating them ensures fast initial plans cannot mask slow edits while cleanly enforcing the 95% response-time target for both operations.
+
+[Answer]: Access is unconfirmed, and Kelly (the demo laptop owner) will verify local administrator privileges for certificate trust and a separate OS collector identity before NFR Design sign-off or benchmarking begins. Because the demo laptop's actual configuration has not been verified yet, treating secure setup as an unverified prerequisite keeps the required security controls in scope while blocking any premature claims of readiness until admin access is confirmed.
+
+**AI Response**: Both answers include reasons. Q1 selects separate 20-run samples and Q2 identifies Kelly, both privileges and a deadline. No further clarification needed for this stage.
+**Context**: NFR-02 gains a scoring protocol. NFR-07/08/09 keep their protections. No change to functional scope, stories or architecture. Administrator access remains unconfirmed.
+
+---
+
+## U01 NFR Requirements — approval requested
+**Timestamp**: 2026-12-14T03:48:12Z
+**AI Response**: Generated construction/u01/nfr-requirements/nfr-requirements.md and tech-stack-decisions.md. Checked both team responses against the worksheet, 14 numbered NFR sections, C01–C15 testing coverage in the design, links and Markdown table structure. No benchmark or privilege check performed.
+**Approval prompt**: Request Changes — revise the NFR requirements, or Continue to Next Stage — approve NFR Requirements and proceed to NFR Design.
+**Context**: Awaiting explicit approval. Kelly’s access check is required before NFR Design sign-off or benchmarking, whichever occurs first.
+
+---
+
+## U01 NFR Requirements — change of demo host
+**Timestamp**: 2026-12-14T03:51:52Z
+**User Input**: "I want this laptop to be the administrator for the demo. "
+**AI Response**: Designated the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1 as the administration, demo and benchmark host. Verified local admin group membership using id. Preserved original worksheet answers and updated current host references. No OS settings changed or installer run.
+**Context**: Prior laptop model results do not carry over. Certificate trust and separate collector setup access still require confirmation before NFR Design sign-off or benchmarking. NFR Requirements approval remains pending.
+
+---
+
+## U01 NFR Requirements — role label
+**Timestamp**: 2026-12-14T03:53:57Z
+**User Input**: "make the owner name "Verifier" iinstead of explicitly dyllan"
+**AI Response**: Updated the feed verification owner to Verifier in the requirements and review copy.
+**Context**: Label only. Responsibilities and approval status unchanged.
+
+---
+
+## U01 NFR Requirements — explicit approval
+**Timestamp**: 2026-12-14T03:55:35Z
+**User Input**: "We've reviewed and approved the NFR requirements. Proceed to NFR Design."
+**AI Response**: Accepted the team's approval of the current NFR requirements and technology decisions, including the M1 Pro demo host and Verifier role. Advanced to NFR Design.
+**Context**: No later stage approval or verification of certificate trust, collector setup, model availability or performance is implied.
+
+---
+
+## U01 NFR Design — plan and questions
+**Timestamp**: 2026-12-14T03:55:35Z
+**AI Response**: Created construction/plans/u01-nfr-design-plan.md. Requested seven answers covering build checks, rollback, deployment style, recovery testing, incident response, local setup permissions and lookup performance. Verified the worksheet matches the repository plan and the previous checklist is complete.
+**Context**: NFR Design step 5 awaits team input. Recommendations remain unselected. No OS configuration changes or benchmarks were performed.
+
+---
+
+## U01 NFR Design — review of seven team decisions
+**Timestamp**: 2026-12-14T03:59:40Z
+**User Input**: "We've answered all seven questions in BigRedRoutes-NFR-Design-Plan.md. Review our answers, let us know if we're missing anything, and continue with Construction."
+
+**Team input** (worksheet order)
+
+[Answer]: Run a repeatable local check for locked dependencies, tests, builds, and scans, and require the demo operator to verify the real model, security controls, and restored data locally before release. Because no CI pipeline exists and the app relies on local feeds, private data, and local Ollama execution, a repeatable local checklist avoids unnecessary infrastructure overhead while ensuring the actual demo environment is validated end-to-end.
+
+[Answer]: Keep the previous tested build and lockfiles, revert only after a compatibility check, block incompatible schema changes for this MVP, and stop safely if an older build cannot read current data. Freezing breaking schema changes for the MVP eliminates the risk and complexity of reverse migrations while guaranteeing that newer saves and the deletion ledger are never silently lost or corrupted during a rollback.
+
+[Answer]: Build and test in a separate directory, finish or cancel active work, stop the current instance, switch to the staged build, and verify readiness before accepting new jobs. Staging in an isolated directory ensures a failed build never disrupts the running app, and stopping the old instance before cutover strictly prevents two simultaneous writers from corrupting the shared queue or database.
+
+[Answer]: Run automated fault tests on every candidate build using isolated test data, and run an operator led encrypted restore drill before the demo and after any storage or security changes, recording results in Build and Test. Automating fault injection catches regressions on every build without risking real data, while manual restore drills verify that encryption keys, deletion ledgers, and recovery steps work end-to-end on the actual demo Mac.
+
+[Answer]: Display a local alert and maintain a private issue log recording impact, safe reproduction steps, owner, cause, fix, and successful retest, requiring review before resuming the affected feature. For a single-laptop local application with no existing team incident system, this lightweight workflow enforces fail-closed safety, keeps private trip data out of tracking records, and ensures issues are verifiably resolved before resuming.
+
+[Answer]: Both permissions are currently unknown: (1) local HTTPS certificate trust status is unknown, and (2) permission to create a separate operating-system identity for the protected log collector is unknown; Sarah (demo laptop owner) will verify both against any device or organizational policies before NFR Design sign-off or benchmarking, whichever comes first. Although admin group membership is confirmed, treating both permissions as explicit dependencies until verified prevents ungrounded security assumptions while allowing design drafting to proceed.
+
+[Answer]: Query indexed local data directly, build indexes during import, switch versions only after validation, and avoid additional in-memory caching unless benchmarks prove it is necessary. On a 16 GB M1 Pro running Qwen3 4B, reserving RAM for the model is a higher priority than caching, and well-indexed local SQLite queries can comfortably meet the two-second lookup target without introducing cache-invalidation bugs or memory pressure.
+
+**AI Response**: All seven answers complete for drafting. Selected local release checks, compatibility-gated rollback, staged deployment, isolated fault tests and restore drills, private incident tracking, pending Mac permissions and indexed reads. Treat timing and rollback outcomes as test obligations. No functional scope change.
+**Context**: Sarah is responsible for separate policy checks on certificate trust and collector identity creation. Neither approval nor benchmarking may proceed until both checks are confirmed. No setup changes made.
+
+---
+
+## U01 NFR Design — artifacts prepared, prerequisites outstanding
+**Timestamp**: 2026-12-14T04:02:05Z
+**AI Response**: Generated nfr-design-patterns.md and logical-components.md under construction/u01/nfr-design. Verified seven exact responses against worksheet and audit, 14 NFR references, 15 component names against the dependency matrix, local links and table structure. Corrected the planning adapter path and asynchronous invalidation details during review.
+**Context**: Team review is available. Awaiting Sarah’s separate dated outcomes for local certificate trust configuration and a separate OS collector identity before sign-off or benchmarks. No approval recorded, operating system changes made or application tests run.
+
+---
+
+## NFR Design — user-requested logging change
+**Timestamp**: 2026-12-14T04:06:18Z
+**User Input**: "Can we just use my existing macOS account and simplify the logging requirements? Update everything through AI-DLC so we still meet the rubric and continue with Construction."
+**AI Response**: Reopened the C15 logging mechanism. Retain SECURITY-03 and SECURITY-14, change the implementation boundary from separate identity and service to a shared backend logging module with OS-enforced append-only rights. No change to the installed rules, user stories’ outcomes, HTTPS or retention. Review previous approvals as historical for affected sections only.
+**Context**: Change CR-01 during U01 NFR Design. No authorization to modify OS settings inferred.
+
+---
+
+## CR-01 — revised design review
+**Timestamp**: 2026-12-14T04:07:07Z
+**AI Response**: Updated vision, technical environment, NFR-08, US-22, application and unit records, C15 functional behavior, NFR requirements and design, plans, README and state. Kept original answers. Verified 7 prior design responses, 24 stories, 72 criteria, 14 NFRs, 15 component identities, links and tables. SECURITY-03/14 still apply. Effective append-only protection is a proposed control requiring device tests.
+**Context**: Requested the remaining local HTTPS trust policy outcome via Q8 in the NFR Design plan. No separate OS account required. No sign-off, code generation, benchmark, change to rules or macOS configuration.
+
+---
+
+## U01 NFR Design — revised approval and HTTPS answer
+**Timestamp**: 2026-12-14T04:12:38Z
+**User Input**: "We've answered the HTTPS permission question in BigRedRoutes-HTTPS-check.md and approved the revised NFR Design. Review our answer, let us know if we're missing anything, and proceed to Infrastructure Design."
+**Worksheet input**: "[Answer]: yes sarah's account is the administrator. "
+**AI Response**: Recorded the explicit yes as the team's confirmation of permission. December 13, 2026 ET is the report date. The answer gave no separate verification date. Q6 identified Sarah as owner and Q8 cites administrator status. No independent policy review, trust configuration, installation or benchmark is asserted.
+**Context**: Approved revised NFR Design including CR-01. Activate local U01 Infrastructure Design for protected storage, HTTPS, startup, deployment and recovery. No new OS account, setup authorization or later approval inferred.
+
+---
+
+## U01 Infrastructure Design — plan and questions
+**Timestamp**: 2026-12-14T04:13:13Z
+**AI Response**: Reviewed local deployment, compute, storage, messaging, networking, monitoring and sharing. Created construction/plans/u01-infrastructure-design-plan.md covering launcher ownership, workspace unlock and HTTPS port conflicts. Verified matching worksheet, eight prior responses, completed prior checklist, links and table structure.
+**Context**: Step 5 awaits team answers. No choices assumed. No OS changes performed.
+
+---
