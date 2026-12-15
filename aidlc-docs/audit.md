@@ -2158,3 +2158,21 @@ Remaining submission steps: commit and push, verify public GitHub access, and su
 ## Benchmark preflight
 **Timestamp**: 2026-12-15T20:42:57Z
 **Action**: Replaced generic day-one requests with frozen three-day inputs, target-specific validation, independent operation summaries and explicit preflight. The 40-case feasibility run found 30 feasible and ten blocked D.C. savings cases. Zero scored operations. The pricing limitation remains an unmet NFR-02 prerequisite.
+
+
+## U01 verification and dependent documents
+**Timestamp**: 2026-12-15T20:49:49Z
+**User Input**: "continue"
+**Action**: Used the requested local-only Git scope. Commit 8e538f8 contains the implementation, tests and design corrections. Exported the commit to a clean directory on this Mac and installed locked dependencies in a new venv and node_modules. The Node 22 build and 27 frontend tests passed. Python passed 103, skipped two and issued one deprecation warning. Domain coverage was 93.59%. A separate real qwen3:4b trial returned a validated five-visit D.C. preview in 38.83 seconds after two successful attraction lookups. No UI activity was part of that trial.
+**Review**: Reconciled requirements, stories, U01 functional and logical design, story ownership, coverage and code summaries, Build and Test instructions, operator guide, API notes, README and recording materials. Added US-25 and US-26 to traceability. The direct route validation and unresolved compound instructions remain partial. Presentation and documentation updates add no further product requirements. Earlier team approvals apply to the prior baseline. Operations work remains unstarted. No external publication.
+
+
+## Final review evidence and local commit boundary
+**Timestamp**: 2026-12-15T20:51:14Z
+**Action**: Rechecked the corrected source using real Qwen and an isolated FastAPI client. Two successful attractions calls produced a five-stop preview at 39.28 seconds. Confirmed that storage still held the original before confirmation, then saved and reopened version 2 in temporary storage. Recorded the exact reproduction steps, limitations and updated presentation script. Reconciled all 78 coverage entries without asserting acceptance. No release switch or push.
+**Review status**: Corrections and observed checks are ready for team review. Prior baseline approval remains historical. The course boundary is Build and Test. No new team approval or Operations work is claimed.
+
+
+## Local presentation and traceability verification
+**Timestamp**: 2026-12-15T20:51:45Z
+**Action**: Verified 129 local documentation links across the reviewed Markdown set and 78 distinct numbered story scenarios. Verified all eight PowerPoint notes against the standalone script, native comparison table and package integrity. The presentation service could not open the original deck. The revised editable PowerPoint was generated outside the repository and the timed script is included in reports/. No video, test record or grade is inferred from slides. The user requested local commits only.

@@ -1,5 +1,11 @@
 # Code Generation review
 
+## Current review · December 15, 2026
+
+Commit 8e538f8 corrects provisional preferences, protected stop counts, bounded venue lookup, release staging and performance preflight. See the [test summary](../../build-and-test/build-and-test-summary.md) and [coverage map](coverage-map.md) for actual evidence. Historical machine and availability statements below describe earlier runs.
+
+## Earlier implementation record
+
 The generated implementation includes the React workspace, FastAPI API, bounded jobs, structured planner, local catalog, TCAT importer, protected storage, recovery, model gateway, operator scripts and tests. The full inventory is listed in the approved plan. Code review and formal Build and Test remain open.
 
 Preliminary checks on December 14, 2026 used isolated data. The frontend build succeeded and six frontend tests passed. Python had 53 passing and one skipped when the locally qualified TCAT index was supplied. A subsequent default run had 52 passing and two live checks skipped. Planner-domain coverage was 89%. npm audit and pip-audit reported no known vulnerabilities. FastAPI emitted a TestClient deprecation warning.

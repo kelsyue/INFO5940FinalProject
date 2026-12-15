@@ -1,6 +1,26 @@
 # Acceptance coverage
 
-Evidence listed below is preliminary. Each criterion remains open for formal Build and Test and any required device observation.
+The tables distinguish test evidence from acceptance. The original 72 cases below retain their candidate test links. The six discovery criteria follow them. A linked file alone cannot prove a case. The current scope refinements in requirements and stories take precedence over milestone wording. See the [observed results for 8e538f8](../../build-and-test/build-and-test-summary.md#section-a-corrections).
+
+## Story review
+
+| Stories | Implementation and executed evidence | Remaining checks |
+| --- | --- | --- |
+| US-01/02 | TripEditor and Trip validation, state.test.ts clears incompatible campus fields. test_dst rejects invalid local times and unknown must-sees. | Form boundary matrix, historical labeling and complete guidance on a device |
+| US-03 | planning.py and AppShell. test_pace_proposal_remains_pending, test_model_cannot_change_confirmed_inputs_in_a_preference_request and Workspace.test.tsx exercise apply, discard and fallback. | Multi-part requests beyond supported preference fields |
+| US-04 | windows.py and test_windows.py cover intersection, missing windows, overnight arrival and time-zone-aware buffers. | Confirm displayed warnings on a device |
+| US-05/06 | catalog.references, JourneyPanel and test_coverage exercise calendar availability and mode separation. test_lookup exercises both endpoints. | Live applicability, provider content and unsupported booking requests |
+| US-07/08/09 | GTFS importer, connections and transfers. test_midnight and test_tolerance exercise midnight, transfer ranking and buffer boundaries. | Qualified feed check skipped. Campus terminal walks and actual connections remain unverified. |
+| US-10/11/12 | catalog, full_day, validation and costs. test_coverage, test_full_day_respects_pace_meal_and_validation and test_group cover minimum catalogs, timing and incomplete group estimates. | Independently recheck hours, closures, route feasibility and online fees |
+| US-13/14 | DayCards and SourceDetails, Results.test.tsx and test_availability_reports_closed_and_unknown cover source links and unknowns. | Every failure explanation and freshness condition |
+| US-15/16 | revisions.py, test_fuller_day_can_protect_five_and_six_stops, test_expanded_scope and test_fuller_day_preview_save_and_reopen exercise preservation, scope and confirmation. | Corrected release in Chrome. A separate live-model API check confirmed and reopened five stops in temporary storage |
+| US-17/18 | Registry, gateway, coordinator. test_outage, test_ungrounded_id_and_missing_call_fall_back and test_explicit_name_reaches_bounded_lookup_without_faking_a_call cover fallback, grounding and the twelfth-place boundary. | Scored NFR-02, load and broader untrusted-input cases |
+| US-19/20/21 | lifecycle, storage and API. test_journeys, test_reset, test_recovery and test_corrupt exercise simulated saves, deletes, reset and recovery. | Disposable encrypted restore and real-device failure drill |
+| US-22/23 | runtime, sessions and readiness. test_conflict, test_tls, test_ownership and test_saturated_reads exercise local startup and responsiveness assumptions. | Device trust, append rights, incident and load checks |
+| US-24 | Accessibility.test.tsx exercises the confirmation dialog with keyboard focus. | Full keyboard flow, VoiceOver, contrast, narrow layout and zoom |
+| US-25/26 | OnlineDiscovery, DayCards, TransitLeg and source adapters. See six cases below. | Live provider reliability, map accessibility and route reconciliation |
+
+## Original story criteria with current amendments
 
 - US-01.1 — Riley chooses General/DC, **when** completing the form, **then** no campus origin, Cornell login or Ithaca transport is required or added to the plan. Evidence candidate: tests/frontend/state.test.ts. Formal acceptance pending.
 - US-01.2 — Avery chooses Cornell/NYC, **when** continuing without an origin, **then** North/West/Central selection is required before Cornell planning proceeds. Evidence candidate: tests/frontend/state.test.ts. Formal acceptance pending.
@@ -32,8 +52,8 @@ Evidence listed below is preliminary. Each criterion remains open for formal Bui
 - US-10.1 — the MVP catalog, **when** browsing either city, **then** at least 12 sourced venues per city represent varied interests and expose stable IDs, tags, source URLs, checked dates and estimated visit durations. Evidence candidate: tests/backend/sources/test_catalog.py. Formal acceptance pending.
 - US-10.2 — unknown or date-inapplicable opening hours, **when** considering a venue, **then** it appears only as an unscheduled suggestion with an official verification link until a user confirms a usable activity window. Evidence candidate: tests/backend/sources/test_catalog.py. Formal acceptance pending.
 - US-10.3 — source-supported hours or a user-confirmed window, **when** scheduling, **then** the visit fits that window and its status remains published-schedule or user-provided respectively; a NYC venue cannot appear as a DC catalog entry. Evidence candidate: tests/backend/sources/test_catalog.py. Formal acceptance pending.
-- US-11.1 — valid city venues and confirmed activity windows, **when** generating a day, **then** skipping the preference ranks by interest coverage first at every pace, choosing less travel reverses that priority, and each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance. Evidence candidate: tests/backend/domain/test_schedule.py. Formal acceptance pending.
-- US-11.2 — relaxed, balanced or packed pace, **when** scheduling, **then** the day contains at most 2, 3 or 4 attraction stops respectively, without duplicating a venue within that day or filling space with fabricated places. Evidence candidate: tests/backend/domain/test_schedule.py. Formal acceptance pending.
+- US-11.1 — valid city venues and confirmed activity windows, **when** generating a day, **then** after required places, time coverage and gaps, preference favors interests or less travel, and each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance. Evidence candidate: tests/backend/domain/test_schedule.py. Formal acceptance pending.
+- US-11.2 — relaxed, balanced or packed pace, **when** scheduling, **then** new days contain at most 4, 5 or 6 stops respectively (2/3/4 on legacy days), without duplicating a venue within that day or filling space with fabricated places. Evidence candidate: tests/backend/domain/test_full_day.py. Formal acceptance pending.
 - US-11.3 — travel between zones or confirmed arrival/departure anchors, **when** displaying the schedule, **then** curated travel estimates and 60/90-minute default anchor buffers are disclosed and enforced; infeasible days follow US-13 instead of violating constraints. Evidence candidate: tests/backend/domain/test_schedule.py. Formal acceptance pending.
 - US-12.1 — a $75/person/day budget, $25 food allowance and $40 known estimated admission total, **when** summarizing the day, **then** the known estimate is $65/person/day and $130 for two adults, clearly labeled as estimates rather than a total-trip guarantee. Evidence candidate: tests/backend/domain/test_costs.py. Formal acceptance pending.
 - US-12.2 — one unknown admission fee, **when** calculating costs, **then** that fee stays null, known estimated costs are shown separately and the day cannot claim complete within-budget status. Evidence candidate: tests/backend/domain/test_costs.py. Formal acceptance pending.
@@ -74,6 +94,15 @@ Evidence listed below is preliminary. Each criterion remains open for formal Bui
 - US-24.1 — keyboard-only navigation, **when** choosing mode, entering constraints, confirming windows, inspecting cards and revising/deleting a plan, **then** labels, logical focus and actionable controls are available without a pointer-only step. Evidence candidate: tests/frontend/Accessibility.test.tsx. Formal acceptance pending.
 - US-24.2 — unknown data, partial plans, failure or changed activities, **when** presented, **then** status/diff/warnings use readable text, not color alone, and relevant source links have descriptive names. Evidence candidate: tests/frontend/Accessibility.test.tsx. Formal acceptance pending.
 - US-24.3 — a narrow viewport and screen-reader-oriented inspection, **when** reviewing day/budget cards and confirmations, **then** controls remain usable, content order is meaningful and essential information is not hidden by layout. Evidence candidate: tests/frontend/Accessibility.test.tsx. Formal acceptance pending.
+
+## Discovery and routing evidence
+
+- US-25.1 — Destination choice and automatic time zone. See tests/frontend/OnlineDiscovery.test.tsx and tests/backend/api/test_sessions.py. Automated coverage includes unavailable provider behavior. Verify ambiguous names in the browser.
+- US-25.2 — tests/backend/sources/test_discovery.py covers recommendation bounds, fallback and distinct locations. OnlineDiscovery.test.tsx covers adding a named must-see. Live recommendation completeness remains open.
+- US-25.3 — tests/integration/test_online_journey.py verifies an unknown price stays incomplete through save and reopen. Check real unavailable and offline cases separately.
+- US-26.1 — DayCards.tsx renders locations. The earlier Chrome recording shows a map. Screen-reader order, attribution across viewports and missing coordinates still require observation.
+- US-26.2 — tests/backend/sources/test_transit_router.py exercises configured routing. The earlier recording shows a route result, but the planner does not validate the proposed leg against that route. This criterion remains partial.
+- US-26.3 — tests/frontend/Results.test.tsx covers the external links and unverified label. Route coverage failure is simulated in test_transit_router.py. Legacy rendering and device acceptance remain open.
 
 ## Infrastructure and component properties
 

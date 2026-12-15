@@ -111,8 +111,8 @@ As a traveler, I want city-specific venues with source information so that my it
 
 As a traveler, I want chronological day cards so that I can follow a schedule consistent with my confirmed windows and pace.
 
-1. **Given** valid city venues and confirmed activity windows, **when** generating a day, **then** skipping the preference ranks by interest coverage first at every pace, choosing less travel reverses that priority, and each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance.
-2. **Given** relaxed, balanced or packed pace, **when** scheduling, **then** the day contains at most 2, 3 or 4 attraction stops respectively, without duplicating a venue within that day or filling space with fabricated places.
+1. **Given** valid city venues and confirmed activity windows, **when** generating a day, **then** after must-sees, available-time coverage and gaps, the default preference favors interest coverage and the travel preference favors fewer travel minutes, and each visit has positive duration, belongs to the selected city, fits applicable hours/windows and does not overlap another visit or its travel allowance.
+2. **Given** relaxed, balanced or packed pace, **when** scheduling, **then** new UI days contain at most 4, 5 or 6 attraction stops respectively (legacy days keep 2, 3 or 4), without duplicating a venue within that day or filling space with fabricated places.
 3. **Given** travel between zones or confirmed arrival/departure anchors, **when** displaying the schedule, **then** curated travel estimates and 60/90-minute default anchor buffers are disclosed and enforced; infeasible days follow US-13 instead of violating constraints.
 
 ### US-12 — Understand daily food/admission costs and unknown fees
@@ -379,7 +379,7 @@ No blocking story-level inconsistency was identified in this review. Later desig
 
 For a newly generated multi-day trip, a venue is scheduled at most once across all days. A single-day revision also avoids venues reserved on unchanged days. A saved itinerary created before this change can still be opened; the user can replan it without repeated stops. If there are not enough feasible distinct venues, a day can contain fewer stops.
 
-The current ranking maximizes requested must-sees and the total number of visits, then favors a balanced distribution among days before applying the selected interests/travel preference. This refines US-11.1 and US-11.2 and is recorded separately from the earlier story approval.
+The earlier count-based ranking maximized requested must-sees and the total number of visits, then favors a balanced distribution among days before applying the selected interests/travel preference. This refines US-11.1 and US-11.2 and is recorded separately from the earlier story approval.
 
 ## Requested startup change · December 14, 2026
 
@@ -402,12 +402,12 @@ As a traveler, I want to search for destinations and attractions so I can plan b
 As a traveler, I want to see my stops together and understand how to travel between them.
 
 1. Show labeled map markers for valid coordinates and an accessible list with attribution. Identify unmapped places.
-2. For an applicable route in a supported region, show source-backed transit or walking details and local times between consecutive stops; validate routed durations against the trip windows.
+2. For an applicable route in a supported region, show source-backed transit or walking details and local times between consecutive stops; validate routed durations against the trip windows. **Open acceptance gap** — current route displays provide guidance only. They do not revalidate itinerary feasibility.
 3. For unavailable or unsupported routes/dates, offer an external directions link and label the leg unverified. Preserve unique stops, unaffected days and saved-plan readability.
 
 ## Online discovery implementation refinement
 
-US-25 currently requires the traveler to choose the destination IANA time zone. Online place hours and fees remain unknown until the traveler supplies a usable window. For US-26, the map includes selected or scheduled stops with coordinates; existing catalog venues without coordinates are not mapped. In-app transit requires an explicitly configured local router and reviewed feed. These are implementation refinements and limitations, not proof of passed acceptance.
+The earlier manual zone choice was replaced by coordinate-based resolution. Online hours may be usable when a supported source interval is available. Admission can remain unknown even if hours are known. For US-26, the map includes selected or scheduled stops with coordinates; existing catalog venues without coordinates are not mapped. In-app transit requires an explicitly configured local router and reviewed feed. These are implementation refinements and limitations, not proof of passed acceptance.
 
 ## Online story verification update
 

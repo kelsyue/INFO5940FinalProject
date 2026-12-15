@@ -444,6 +444,8 @@ Compare the created and modified file inventory to this plan. List tests generat
 
 ## Story completion register
 
+See the [current story review](../u01/code/coverage-map.md#story-review). A checked generation row identifies implemented paths and evidence for the three criteria. Acceptance limitations remain separate. Empty rows indicate partial evidence. US-25/26 are later extensions.
+
 Each row covers criteria 1, 2 and 3 of its numbered story in `aidlc-docs/inception/user-stories/stories.md`. The step numbers identify the main generation and verification work. Check a story only after all three criteria have implementation and evidence paths. Step 38 expands these into 72 individual evidence entries. Record actual test outcomes independently.
 
 | Generated | Story | Primary package | Outcome | Core steps | Test steps |
@@ -451,27 +453,29 @@ Each row covers criteria 1, 2 and 3 of its numbered story in `aidlc-docs/incepti
 | [ ] | US-01 | M06 | Choose General/Cornell mode | 13,30 | 15,32 |
 | [ ] | US-02 | M03 | Submit valid trip and historical dates | 13,30 | 15,27 |
 | [ ] | US-03 | M04 | Interpret conversational preferences | 22–23,30 | 24,32 |
-| [ ] | US-04 | M03 | Confirm activity-day windows | 13,30 | 15,32 |
+| [x] | US-04 | M03 | Confirm activity-day windows | 13,30 | 15,32 |
 | [ ] | US-05 | M02 | Public academic context | 10,31 | 12,27 |
 | [ ] | US-06 | M02 | Official transport research | 10,31 | 12,27 |
 | [ ] | US-07 | M02 | Import permitted local TCAT data | 11 | 12,36 |
 | [ ] | US-08 | M02 | Date/path-applicable TCAT schedules | 11–13,31 | 12,15 |
 | [ ] | US-09 | M03 | Boarding-buffer feasibility | 13,31 | 15,32 |
-| [ ] | US-10 | M02 | Sourced city venues and usable hours | 10,14 | 12,15 |
-| [ ] | US-11 | M03 | Valid chronological day cards | 14,31 | 15,32 |
-| [ ] | US-12 | M03 | Honest food/admission costs | 14,31 | 15,32 |
+| [x] | US-10 | M02 | Sourced city venues and usable hours | 10,14 | 12,15 |
+| [x] | US-11 | M03 | Valid chronological day cards | 14,31 | 15,32 |
+| [x] | US-12 | M03 | Honest food/admission costs | 14,31 | 15,32 |
 | [ ] | US-13 | M03 | Partial-plan constraint choices | 14,23,31 | 15,24,32 |
 | [ ] | US-14 | M06 | Inspect evidence/status | 10,31 | 12,32 |
-| [ ] | US-15 | M04 | Targeted revision and diff | 18,23,31 | 19,24,32 |
-| [ ] | US-16 | M04 | Confirm broader revision | 18,23,31 | 19,24,32 |
+| [x] | US-15 | M04 | Targeted revision and diff | 18,23,31 | 19,24,32 |
+| [x] | US-16 | M04 | Confirm broader revision | 18,23,31 | 19,24,32 |
 | [ ] | US-17 | M04 | Structured fallback on model failure | 22–23,30 | 24,36 |
 | [ ] | US-18 | M04 | Bounded safe tool-assisted work | 21–23 | 24,27 |
-| [ ] | US-19 | M05 | Authorized local save/reopen | 17–18,29 | 19,27,32 |
-| [ ] | US-20 | M05 | Delete/reset without resurrection | 18,31 | 19,24,32 |
+| [x] | US-19 | M05 | Authorized local save/reopen | 17–18,29 | 19,27,32 |
+| [x] | US-20 | M05 | Delete/reset without resurrection | 18,31 | 19,24,32 |
 | [ ] | US-21 | M05 | Latest-state encrypted restore | 18,34 | 19,36 |
 | [ ] | US-22 | M01 | Secured local application | 5–8,26,34–35 | 7,9,27,36 |
 | [ ] | US-23 | M07 | Readiness and safe failure | 8,29,35 | 9,32,36 |
 | [ ] | US-24 | M06 | Accessible complete journey | 29–31 | 32,36 |
+| [ ] | US-25 | M02/M06 | Destination discovery | Discovery extension | See US-25.1–3 in coverage map |
+| [ ] | US-26 | M02/M06 | Map and travel guidance | Discovery extension | See US-26.1–3 in coverage map |
 
 ## Public contracts to implement
 
@@ -566,7 +570,7 @@ User approved the proposed design and directly requested regeneration of affecte
 
 No requirement or story is considered passed until supported by observed tests.
 
-Continuation status: Step 3 is partially implemented; a live Qwen pace request did not call a tool and broad natural-language coverage is not verified. Step 5 remains open for end-to-end browser/fresh-laptop checks and complete Build and Test review. Confirmed anchors currently retain timestamp and provider label, not the full provider journey snapshot.
+Continuation status after review. Step 3 now covers bounded preference adoption, returned IDs and protected dates. Compound instructions still need individual unresolved-field checks. Step 5 remains open for the corrected release’s browser and fresh-laptop checks. Confirmed anchors currently retain timestamp and provider label, not the full provider journey snapshot.
 
 
 ## Approved grounded revision continuation · December 15, 2026
@@ -600,4 +604,4 @@ The Section A review found deviations in existing U01 responsibilities. The step
 - [x] R1. Review the original design, affected upstream requirements and story impacts. Amend the functional and logical design first.
 - [x] R2. Steps 22–24 and 29–32. Correct input ownership, six-stop protection and bounded name matching in src/backend/orchestration/planning.py, contracts/operations.py, tools/registry.py and src/frontend/AppShell.tsx, components/AssistantRevision.tsx. Exercise tests/backend/orchestration/test_planning.py, test_revisions.py, test_grounded_revision.py and tests/frontend/Workspace.test.tsx. US-03/11/15–18.
 - [x] R3. Steps 34–36. Correct environment exclusion in src/backend/runtime/release.py and tests/integration/test_release.py. Align scripts/benchmark.py, tests/fixtures/benchmark_cases.json and tests/integration/test_model_live.py with NFR-02. US-18/22/23.
-- [ ] R4. Steps 37–39. Reconcile affected summaries, traceability, instructions, README, operator and presentation materials with the actual results. Report remaining verification separately.
+- [x] R4. Steps 37–39. Reconcile affected summaries, traceability, instructions, README, operator and presentation materials with the actual results. Report remaining verification separately.

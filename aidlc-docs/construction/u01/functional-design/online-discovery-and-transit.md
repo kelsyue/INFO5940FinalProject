@@ -1,6 +1,6 @@
 # U01 design change — online discovery, map and transit
 
-**Status:** User-requested design change. The features below are not yet implemented or verified. Earlier approvals remain historical.
+**Status:** Discovery, map display, local time zones and a limited NYC transit pilot are implemented. Source availability and verification against the trip schedule remain limited. See the dated refinements and Build and Test evidence.
 
 ## Experience and sources
 
@@ -124,7 +124,7 @@ Show availability in place-selection cards using the same date, opening-hours fr
 
 The meal lookup considers at most 24 nearby candidates per day within three kilometers of its search center, checks bounded public place details, and only interprets a limited weekday/time subset of OpenStreetMap hours (including 24/7). Unsupported syntax, stale hours, source failures, unavailable capacity and conflicting constraints produce explicit unscheduled-day notices. Hours and estimated travel still require confirmation. Candidate search broadens the Photon fallback to 50 results; no claims of global coverage or live availability are made.
 
-## Proposed submission-readiness design · December 15, 2026
+## Approved submission-readiness design · December 15, 2026
 
 **Status: design approved December 15, 2026; implementation and test status are recorded separately.** This section supersedes earlier conflicting design descriptions, including suggestions-only meals, mandatory user-entered destination time zones and unqualified claims that transit validates a schedule. Retain earlier entries as historical decisions.
 

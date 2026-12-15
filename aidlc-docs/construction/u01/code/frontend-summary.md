@@ -1,4 +1,11 @@
 # Browser workspace
+
+## Current review · December 15, 2026
+
+AppShell.tsx keeps pending preferences separate. Apply transfers pace, interests and ranking only. Discard and fallback leave the original editor intact. Workspace.test.tsx covers each path. AssistantRevision.tsx explains the lookup limit. RevisionReview.tsx submits Keep selections for every visit.
+
+## Earlier implementation record
+
 AppShell.tsx holds the active selection and ephemeral credentials. SessionGate opens the private client. SavedTrips and TripEditor share a responsive grid with JourneyPanel and DayCards. RevisionReview previews a single day. ConfirmationDialog uses the browser dialog and focuses Cancel. Status text reports a pending snapshot. See tests/frontend for component and state checks. Interactive controls use data-testid attributes. The real keyboard, mobile zoom, screen reader and focus after browser shutdown still require observation.
 
 ## Interface changes · December 14, 2026

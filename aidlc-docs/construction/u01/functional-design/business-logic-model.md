@@ -34,7 +34,7 @@ Example with illustrative costs. Food $25 plus a protected $25 museum and a $15 
 
 Security prerequisites failing blocks affected operations. A failed model or missing feed degrades only the relevant feature. Log safe outcomes and expose aggregate status. No claim covers total laptop loss or copies outside application control.
 
-## Proposed submission-readiness design · December 15, 2026
+## Approved submission-readiness design · December 15, 2026
 
 **Design approved December 15, 2026; implementation claims require separate evidence.** Add a single reviewable flow for supported natural-language requests. A traveler submits structured trip constraints and optional text. The model proposes typed intent for a limited supported set: change pace, add a place already identified through the trusted catalog or discovery selection, and request a targeted single-day revision. Food requests continue through the bounded source-backed meal flow. An unsupported, ambiguous, partially applied or failed instruction must be explicitly identified; no free-text intent may be represented as applied merely because a draft exists.
 
@@ -43,7 +43,7 @@ For a new trip, show interpreted changes before applying them and require explic
 The model may use only the registered, bounded read/validation tools; the demo should exercise an actual model-requested tool and use its result in the proposal. Do not fabricate a tool call for the demo or allow free text or source content to authorize file access, arbitrary URLs, bookings or source substitutions. Test tool calls, validation rejection, partial interpretation, failure fallback, confirmation, version conflicts and preservation of unrelated days.
 
 
-## Proposed fuller-day generation and revision · December 15, 2026
+## Current fuller-day generation and revision · December 15, 2026
 
 After computing each effective activity window, obtain eligible sourced candidates and apply pace-dependent travel and rest rules and the proposed flexible meal/personal break. Search bounded feasible alternatives, prioritizing must-sees and meaningful coverage of available time while respecting hard constraints. Calculate and present estimated occupied intervals and remaining gaps; identify the reason only when established by the evaluation. If data or the search budget prevents a fuller result, present the validated partial result with its limits, or an explicit timeout if no valid result is available. A local-model request such as “make the afternoon fuller” may propose eligible IDs from actual permitted tool results; deterministic scheduling and validation decide whether they fit. A model outage leaves structured controls usable. Review a saved-day before/after proposal and obtain explicit confirmation before saving. No personal requests or source instructions are logged as authority.
 

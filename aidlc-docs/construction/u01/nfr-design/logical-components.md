@@ -65,7 +65,7 @@ The user requested removal of repeated macOS password and one-time-code entry. T
 
 On a page reload or opening the app without a launch fragment, the browser resumes an existing unexpired session by requesting its CSRF value from an authenticated, same-origin endpoint. The endpoint requires the existing secure session cookie and does not issue a new session. If the cookie is absent, revoked or expired, the launcher must start a fresh session. The requirements and stories remain unchanged by this recovery refinement.
 
-## Proposed submission-readiness design · December 15, 2026
+## Approved submission-readiness design · December 15, 2026
 
 **Design approved December 15, 2026; no execution results are implied by approval.** The existing single-laptop trust boundaries remain: local Qwen inference, registered bounded tools, deterministic validation, protected storage, authenticated local sessions and approved privacy tradeoffs. Both journey directions use the fixed approved provider adapter; only a user-triggered query sends the entered city-level origin, destination, date and earliest departure. Use existing private Keychain/environment credential handling; never expose credentials, raw prompts or trip data in logs. Validate and bound source responses, retain provenance and disclose incomplete or stale data. A provider, router or model outage leaves unrelated structured planning available without fabricating facts.
 
@@ -82,7 +82,7 @@ C06 requires a successful C07 attractions result before accepting a model-propos
 The prominently displayed new-trip and saved-day assistant controls reuse C03/C04 authorization and job paths, C05/C06/C07 model and bounded-tool handling, C10 deterministic validation, and C11 confirmation-protected storage. No additional network destinations, model authority or persisted conversation are introduced. Local model availability, deterministic food handling and failed interpretation remain honestly distinguished.
 
 
-## Proposed fuller-day scheduling NFR refinement · December 15, 2026
+## Current fuller-day scheduling NFR refinement · December 15, 2026
 
 C10 computes coverage and explicit break intervals under existing source, cost, travel and window safeguards; C05 preserves targeted revision scope and C01 presents gaps and review. C06/C07 remain optional, bounded and incapable of promoting invented facts. A larger candidate set and visit cap require measured search bounds, timeout/partial behavior and regression/property testing. Existing NFR-02 deadlines, privacy, security and accessibility targets are not relaxed. Existing plans remain compatible and are never silently regenerated.
 

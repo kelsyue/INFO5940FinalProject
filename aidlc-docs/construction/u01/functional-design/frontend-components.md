@@ -31,7 +31,7 @@ Routes below are relative to /api/v1. All private calls require a valid session.
 
 ## Planned online discovery and transit change
 
-The [online discovery and transit design](online-discovery-and-transit.md) supersedes the fixed city selector and local-only discovery portions above for this planned change. It covers destination and must-see search, interest recommendations, an accessible map, transit legs and fallback. These features are not yet implemented.
+The [online discovery and transit design](online-discovery-and-transit.md) supersedes the fixed city selector and local-only discovery portions above for this planned change. It covers destination and must-see search, interest recommendations, an accessible map, transit legs and fallback. The current UI implements discovery, map display and travel guidance. Full accessibility and route verification remain open.
 
 ## Destination and travel controls refinement
 
@@ -41,7 +41,7 @@ Place destination search in the Destination field at the top of trip details, re
 
 Place inter-stop transit lookup and external travel links in the map section after the map and place list, grouped by itinerary day. Do not put these controls inside the day cards or imply a connection between different days. The first stop of each day has no assumed origin. Existing US-26 and related routing requirements remain unchanged.
 
-## Proposed submission-readiness design · December 15, 2026
+## Approved submission-readiness design · December 15, 2026
 
 **Design approved December 15, 2026; browser acceptance remains pending.** Trip details retains the uncluttered destination search, quick picks, interests, must-see cards, readable field-specific errors and automatically determined destination time zone. Show date-specific known conflicts or unknown availability on place cards; never use color alone. Retain existing responsive navigation, map, images and source attributions.
 
@@ -57,7 +57,7 @@ Present the local Qwen assistant prominently at the beginning of new-trip planni
 On a saved itinerary, expose a visible assistant revision form outside the collapsed trip-details panel, with day selection and a supported example for adding an existing catalog or selected place. Reuse the existing revision job, grounded tool requirements, deterministic checks, preview, fallback and explicit save confirmation. Keep structured revision controls available in trip details. Display actual model/tool status and evidence rather than claiming successful model use in advance. This is not a general chatbot or promise of arbitrary instructions.
 
 
-## Proposed fuller-day presentation · December 15, 2026
+## Current fuller-day presentation · December 15, 2026
 
 Show the effective sightseeing window, scheduled activities, estimated transit, clearly labeled meal/personal and discretionary breaks, and meaningful uncovered intervals in each day. Explain when a day cannot be filled and offer concrete choices such as adding interests, confirming venue hours or changing pace/window when applicable; do not claim an unsupported cause. Provide a clear break preference and disclose its default. Allow an existing-day fuller-afternoon request through the assistant and structured controls, with a before/after preview, source status, protected-state disclosure and explicit save confirmation. Make controls and warnings keyboard accessible; retain the structured model-offline path.
 

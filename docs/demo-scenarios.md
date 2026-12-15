@@ -1,5 +1,7 @@
 # Demonstration Scenarios & Acceptance Walkthroughs
 
+The scenarios below describe design exercises. Use the [recording guide](../reports/recording-guide.md) for actual Chrome observations. In particular, a compound request may require separate structured changes. A proposed schedule does not save itself.
+
 **These are proposed final-project tests, not claim of existing functionality.** A team member should review them in Inception.
 
 ## Scenario 1 — Cornell NYC February Break (flag unknown TCAT)

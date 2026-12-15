@@ -5,11 +5,11 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: CONSTRUCTION — U01 review corrections after the approved baseline. Operations work has not started.
+- **Current Stage**: CONSTRUCTION — U01 Build and Test completed with documented limitations. Operations work has not started.
 - **Current Gate**: Baseline Build and Test approved. Corrections are under review. No approval of the corrected version is presumed.
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
 - **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
-- **Boundary**: New instruction to resume received December 13, 2026 ET. No design or code approval implied.
+- **Boundary**: Course work ends at Build and Test. Earlier stage entries are chronological records.
 
 ## Workspace State
 - **Workspace Root**: /Users/sarah/INFO5940FinalProject
@@ -56,7 +56,7 @@
 
 ## Approved Artifact Inventory
 - Requirements: `inception/requirements/requirements.md`, 22 FRs and 14 NFRs; three answered requirements question files
-- Stories/personas: `inception/user-stories/stories.md` and `personas.md`, 24 stories, 72 acceptance scenarios, four traveler archetypes and supporting operator
+- Stories/personas: `inception/user-stories/stories.md` and `personas.md`, 24 original stories and 72 initial scenarios plus US-25/26 and six discovery scenarios, four traveler archetypes and supporting operator
 - Execution plan: `inception/plans/execution-plan.md`
 - Design: `inception/application-design/components.md`, `component-methods.md`, `services.md`, `component-dependency.md`, `application-design.md`; 15 components and seven orchestration responsibilities
 - Units: `inception/application-design/unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`; U01 with seven internal work packages M01–M07
@@ -189,3 +189,10 @@ The user approved fuller-day code generation and directed the workflow to Build 
 ## Build and Test approval and Operations placeholder · December 15, 2026
 
 The user approved the documented Build and Test results and directed the workflow to Operations. The applicable AI-DLC v1.0.1 Operations rule is a placeholder and states that the workflow ends after Build and Test. The stage transition is recorded. No operational activity is specified or claimed. Documented performance, browser, accessibility, fresh-laptop and restore gaps remain limitations of the approved prototype evidence.
+
+
+## Section A corrections and course boundary · December 15, 2026
+
+U01 design and code corrections and Build and Test execution are complete. The baseline team approval remains on record. The subsequent source commit `8e538f8` passed the Node 22 build, 27 frontend tests and 103 Python tests with two skips and one warning on a clean export. The live model separately passed one temporary API save and reopen. All 26 stories have evidence or gap entries in the [coverage map](construction/u01/code/coverage-map.md). No assertion of universal acceptance is made.
+
+The [latest test results](construction/build-and-test/build-and-test-summary.md#section-a-corrections) remain subject to team review. Ten impossible D.C. savings scenarios blocked scoring. Browser/device checks, another laptop, direct route validation, provider coverage and a restore drill remain outstanding. The course stops at Build and Test. No operational work began. The user chose local commits only.

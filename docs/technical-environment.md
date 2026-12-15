@@ -1,5 +1,11 @@
 # BigRedRoutes — Technical Environment & Engineering Constraints
 
+## Implemented scope · December 15, 2026
+
+Use this summary and the [Build and Test record](../aidlc-docs/construction/build-and-test/build-and-test-summary.md) for current claims. Earlier Inception sections explain the original choices. One local Mac runs the React/TypeScript UI, FastAPI, protected storage and optional Ollama qwen3:4b. The two built-in cities remain available without online discovery. Photon and Overpass, OpenStreetMap map tiles, optional Trip Topology and the local NYC router have separate coverage and privacy limits. A destination’s coordinates determine the time zone. Reported opening windows must be usable for the selected date. Unknown fees leave costs incomplete. Transit results offer advice and never certify a sightseeing schedule.
+
+The new-trip assistant proposes pace, interests and ranking. Apply preferences explicitly, then generate and review before saving. A saved-day addition requires a successful local attractions result and a matching ID. The bounded lookup prioritizes named places across both catalog and selected entries. Structured selection stays available. New days permit up to four, five or six visits by pace with 30, 20 or 10 minutes of rest, a configurable 45-minute break when applicable and visible gaps of at least 90 minutes. Older trips retain their original scheduling policy until upgraded. No guarantee of full coverage, live fares or a successful model revision.
+
 **CR-01 · Local logging.** Use the existing macOS login and one backend logging module. No extra account, daemon or cloud service. Provision the encrypted append-only destination once outside application-writable storage. Preserve 90-day minimum retention, safe aggregate alerts and restricted access. Verify HTTPS trust separately.
 
 **AWS AI-DLC v1.0.1 input document; team review reported November 24, 2026. Requirements Q&A reconciliation below does not imply approval of the generated requirements or a completed implementation.**  
@@ -244,14 +250,14 @@ All Inception artifacts, including generated units, were subsequently approved t
 
 **Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.
 
-## Planned technical change — discovery and transit
+## Technical change — discovery and transit
 
-The design selects Photon for destination and named-place search, bounded Overpass queries for nearby OpenStreetMap recommendations, an attributed OSM-compatible map, and evaluation of local OpenTripPlanner using permitted regional GTFS and OSM data. Google Maps direction links are the fallback. These add online dependencies and destination-local IANA zones while keeping Qwen3 and private storage local. Verify public-service policies, rights, resource use, privacy and offline behavior. See the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). These integrations are not yet implemented.
+The design selects Photon for destination and named-place search, bounded Overpass queries for nearby OpenStreetMap recommendations, an attributed OSM-compatible map, and evaluation of local OpenTripPlanner using permitted regional GTFS and OSM data. Google Maps direction links are the fallback. These add online dependencies and destination-local IANA zones while keeping Qwen3 and private storage local. Verify public-service policies, rights, resource use, privacy and offline behavior. See the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). Discovery, local zone resolution, maps and optional NYC routing are implemented with provider and coverage limits.
 
 ## Time-zone dependency update
 
 The destination design uses locally installed timezonefinder geographic data to resolve an IANA zone from destination coordinates. It avoids a separate online time-zone service and retains saved trip zones. Boundary results are approximate and need verification near borders.
 
-## Proposed final-scope refinement · December 15, 2026
+## Approved final-scope refinement · December 15, 2026
 
 Approved December 15, 2026: continue React/TypeScript, local FastAPI, local Qwen3 through Ollama, deterministic constraints and protected local storage. Extend the existing fixed-source intercity adapter and UI to separate outbound and return lookups and use only explicitly confirmed time-zone-aware anchors for schedule checks. Keep bounded OpenStreetMap discovery, local time-zone resolution, the optional NYC router and labeled external fallback. Preserve secure local sessions, private Keychain/environment credential handling and the existing runtime and model/tool budgets. The proposed scope requires fresh browser, provider, model-tool, backward-compatibility, accessibility, failure and performance evidence; the design is not itself proof that these checks passed.

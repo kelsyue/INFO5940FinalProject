@@ -19,7 +19,7 @@ One local owner can open multiple sessions and save many plans. A session owns e
 | Attraction | stable city ID, tags, zone, duration, dated opening intervals, nullable admission cents, source stamps | Reviewed catalog. Distinguish closed, hours unknown and explicitly free. Preserve venue confirmation separately from published hours. |
 | TransitLeg | feed version, service date, trip, ordered boarding and alighting stop occurrences, departure and arrival instants, evidence | A single ride. After-midnight service can belong to the previous service date. |
 | TransitPath | ordered nonempty legs, interchange records, verified terminal access, elapsed seconds, changes, boarding outcome | Exactly one interchange per adjacent pair with stop mapping, minimum seconds, actual gap and evidence. Never assemble a path from incompatible feed versions. |
-| Visit / DayPlan | attraction ID, start, end, incoming travel estimate, evidence, local date, costs, omissions | A day has zero to four timed visits. Unscheduled suggestions never occupy time. Store the supporting facts needed to explain a saved result. |
+| Visit / DayPlan | attraction ID, start, end, incoming travel estimate, evidence, local date, costs, omissions | A day has zero to six timed visits depending on pace and scheduling policy. Legacy days retain their original caps. Unscheduled suggestions never occupy time. Store the supporting facts needed to explain a saved result. |
 | PlanDraft | optional plan ID, base version, request, days, travel evidence, issues and provenance | One to five consecutive day records, including pending days. Keep per-person cents, group cents and a completeness flag. |
 | PlanResult | normal or fallback, complete or partial or pending-confirmation, candidate, changes, questions and issues | A successful computation can require further input. A pending proposal cannot be saved. |
 | DomainIssue | stable reason, affected field/day/claim, human explanation and permitted action | Example codes include WINDOW_REQUIRED, NO_VERIFIED_PATH, COST_INCOMPLETE and STALE_VERSION. Never expose internal paths or raw model output. |
@@ -38,16 +38,16 @@ Drop transient prose after interpretation. Never store prompts, raw conversation
 
 ## Planned online discovery and transit change
 
-The [online discovery and transit design](online-discovery-and-transit.md) extends TripRequest and Attraction with destination identity, coordinates, time zone and provenance, and adds inter-attraction legs with unavailable and link-only states. Existing NYC/DC records require compatible handling. This is not yet implemented.
+The [online discovery and transit design](online-discovery-and-transit.md) extends TripRequest and Attraction with destination identity, coordinates, time zone and provenance, and adds inter-attraction legs with unavailable and link-only states. Existing NYC/DC records require compatible handling. The current contracts and online-trip integration test exercise these fields. Older snapshots require separate compatibility checks.
 
-## Proposed submission-readiness design · December 15, 2026
+## Approved submission-readiness design · December 15, 2026
 
 **Design approved December 15, 2026; implementation status is recorded separately.** Extend the trip model with separately identified outbound and return search inputs, provider results and traveler-confirmed destination anchors. A route option carries direction, source, endpoint identities, zoned departure/arrival instants, coverage/status and caveats; it is not a booking. Separate inferred provider data from a traveler's confirmation and from first/last activity windows. Persist only the structured facts needed to reopen a saved plan and preserve provenance; do not persist raw chat, credentials or transient jobs.
 
 An interpretation or revision proposal records the requested actions, their target day/place, applied and unresolved items, source-backed references, validation issues and explicit confirmation state. Bind saved-plan changes to the current plan version and protect unrelated days. Any migration must preserve existing saved plans, source stamps, security controls and the meaning of existing arrival/departure fields; older plans without new fields remain readable and must not acquire invented confirmed routes.
 
 
-## Proposed fuller-day records · December 15, 2026
+## Current fuller-day records · December 15, 2026
 
 A candidate day derives its effective activity window, scheduled visit intervals, estimated travel, disclosed pace breaks, optional user-adjusted meal/personal break, and uncovered intervals. Each interval has a type and start/end; provenance distinguishes a visit from an estimate or user preference. Summaries include known/unknown coverage and supported explanations, without claiming unoccupied time is an activity. If persisted, version and migrate optional break preferences compatibly; saved plans without them remain readable and are not rewritten. Exact wire/storage schema is to be specified and reviewed before affected-file generation.
 

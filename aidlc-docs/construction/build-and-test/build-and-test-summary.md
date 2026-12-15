@@ -1,5 +1,9 @@
 # Build and Test results
 
+See [Section A corrections](#section-a-corrections) for the most recent run on 8e538f8. The following entries preserve the original results in chronological order.
+
+## Initial baseline
+
 The team approved generated code and requested Build and Test. On this Mac the frontend compiled, six frontend tests passed, and 53 Python tests passed with one skipped when the locally qualified TCAT index was supplied. Planner-domain coverage was 89.02%. Production npm audit reported zero vulnerabilities and Ruff's selected correctness checks passed. Python tests emitted a FastAPI TestClient deprecation warning.
 
 The live Ollama test was skipped and the benchmark reported blocked because Ollama is missing. The protected workspace, Keychain, append-only audit, browser TLS trust, real launcher, restore drill, second laptop and manual accessibility checks remain unverified. The public TCAT archive was used locally only, and the reviewed schedule covers September 22 through December 19, 2026. Provider boarding walks and interchange minima remain unverified.
@@ -116,3 +120,47 @@ The 40-case warmed-model performance benchmark was not run. NFR-02's requirement
 
 ### Stage status
 The recorded frontend build and automated test commands passed with the stated skips and warning. The exact tested release versus running app remains unresolved as described above. Performance and device acceptance remain open. The user approved the Build and Test results. AI-DLC v1.0.1 Operations is a placeholder and defines no follow-on execution. The workflow status is recorded accordingly in `aidlc-state.md`.
+
+
+## Section A corrections
+
+**December 15, 2026 · U01 · source commit 8e538f8.** The course stopping point is Build and Test. Baseline approval is retained above. These subsequent corrections have independent test results. No new team sign-off, release switch or Operations activity is claimed.
+
+### Build and automated evidence
+
+The source checkout and a separate clean export of commit 8e538f8 on the same Mac produced matching counts. The export used a new Python 3.11.1 virtual environment and Node 22.24.0 with npm 11.9.0 on macOS 27.2.1 arm64. We installed the locked dependencies in the export. The offline npm cache lacked Leaflet. A normal registry install succeeded. A sandbox write restriction prevented one preliminary run from starting. The reported suites ran with workspace writes and loopback access.
+
+~~~sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+export PYTHONPATH="$PWD/src:$PWD"
+export PYTHONDONTWRITEBYTECODE=1
+npm ci --ignore-scripts --no-audit --no-fund
+python -m pip install --require-hashes -r requirements.lock
+python scripts/check_environment.py
+npm run build
+npm test
+python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80
+~~~
+
+- TypeScript and the production Vite build succeeded. Vitest passed **27 tests in 12 files**.
+- Python passed **103 tests**, with **two skips** and **one Starlette/httpx deprecation warning**. Backend domain coverage was **93.59%**. The isolated qualified feed and live model tests were disabled for this run. The CLI check did not find ollama on PATH. The application can also use the installed macOS binary.
+- This includes simulated editor discard, preference adoption, structured fallback, protection of five and six visits, the High Line lookup and release exclusions. The simulated API test `tests/integration/test_api_journeys.py::test_fuller_day_preview_save_and_reopen` is included in the Python total. It is separate from recorded browser evidence.
+
+### Separate local model observation
+
+With the same corrected application source, the local service context started or borrowed Ollama, passed its readiness probe and used qwen3:4b. In memory we generated a General D.C. trip on 2026-12-15 for one adult, Architecture only, Balanced, 09:00–18:00, a 45-minute break, $75 budget and $25 food allowance. The revision asked “Add the National Museum of Natural History to my day.” Two attractions calls succeeded, the model returned the catalog ID natural, and verify accepted a five-visit preview with all four originals. The additional visit ran 12:30–14:00 and known costs stayed $25. Revision elapsed time was 38.83 seconds. No browser save, reopen, benchmark hit or new release launch is inferred. The model context cleans up its own service.
+
+The pre-existing Chrome video shows candidate-fuller-day-01, where a different D.C. trip could not fit the addition. Its New York example used a manual selection after fallback and showed a confirmed save and reopen. The original test-time release ambiguity remains historical. The new build was tested separately. The video does not show 8e538f8.
+
+### Live model with isolated API confirmation and reopen
+
+A separate FastAPI TestClient run used the clean export of `8e538f8`, the real local Ollama service, the project session fixture and a temporary SQLite workspace. The same Architecture scenario produced a saved four-stop baseline and two successful attractions calls. A revised preview arrived in 39.28 seconds. A GET before confirmation returned the unchanged original. After submitting the job-specific confirmation, a GET returned version 2 with all four original IDs plus natural. The reopened plan exactly matched the preview. The elapsed time is for the revision through preview only. See the [reproduction procedure](integration-test-instructions.md#live-model-and-temporary-api-workspace).
+
+This standalone run is outside the suite counts. The test client uses fixture authentication and stubbed OS readiness and audit hooks. No claim is made about the browser, real Keychain, TLS, protected on-disk installation, restore or performance distribution.
+
+### Benchmark and open acceptance
+
+`python scripts/benchmark.py` ran the structured preflight only. The fixture SHA-256 was `8c5bffb0fc5d9fb839dde4b40f092d9cb75095d833f559e0c196cae64a7cdf4b`. Thirty cases were feasible. Cases 4, 8, 12, 16, 20, 24, 28, 32, 36 and 40 could not produce a cheaper D.C. middle day because every catalog admission is free and the food allowance is fixed. The runner exited blocked before scoring. **Zero timed cases ran. NFR-02 is unverified.** No score is assigned to the preflight. Do not substitute different requests or invent venue fees.
+
+Open items include the qualified feed rerun, idle and loaded direct reads, cold and saturated behavior, browser and keyboard acceptance, VoiceOver, narrow layout, source freshness and restaurant hours, live natural-language fuller-day intent, a teammate’s fresh-laptop launch, and the encrypted restore drill. Route guidance remains separate from validating inter-stop travel. The team must review this revised evidence before representing it as accepted.

@@ -131,3 +131,8 @@ No unit/story/requirement or enabled-extension responsibility is orphaned. The s
 ## Final Inception review boundary
 
 Review this map with `unit-of-work.md` and `unit-of-work-dependency.md`. Request changes if ownership, boundaries or dependencies are wrong. On explicit approval of all three artifacts, mark Units Generation and Inception complete and **stop before Construction**. Do not interpret the generic continuation wording in upstream rules as authorization to implement now.
+
+
+## Discovery extension to U01
+
+US-25 belongs to the existing source and UI packages M02 and M06. M03 checks eligibility and M05 retains selected snapshots. US-26 uses the same M02 and M06 packages for map attribution, travel options and unverified links. M03 retains its own travel allowances. Validating proposed routes against the schedule remains an open US-26.2 criterion. See the [current evidence map](../../construction/u01/code/coverage-map.md).

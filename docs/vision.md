@@ -1,8 +1,14 @@
 # BigRedRoutes — Product Vision and Scope
 
+## Implemented scope · December 15, 2026
+
+Use this summary and the [Build and Test record](../aidlc-docs/construction/build-and-test/build-and-test-summary.md) for current claims. Earlier Inception sections explain the original choices. One local Mac runs the React/TypeScript UI, FastAPI, protected storage and optional Ollama qwen3:4b. The two built-in cities remain available without online discovery. Photon and Overpass, OpenStreetMap map tiles, optional Trip Topology and the local NYC router have separate coverage and privacy limits. A destination’s coordinates determine the time zone. Reported opening windows must be usable for the selected date. Unknown fees leave costs incomplete. Transit results offer advice and never certify a sightseeing schedule.
+
+The new-trip assistant proposes pace, interests and ranking. Apply preferences explicitly, then generate and review before saving. A saved-day addition requires a successful local attractions result and a matching ID. The bounded lookup prioritizes named places across both catalog and selected entries. Structured selection stays available. New days permit up to four, five or six visits by pace with 30, 20 or 10 minutes of rest, a configurable 45-minute break when applicable and visible gaps of at least 90 minutes. Older trips retain their original scheduling policy until upgraded. No guarantee of full coverage, live fares or a successful model revision.
+
 **CR-01 · Local logging.** Use the existing macOS login and one backend logging module. No extra account, daemon or cloud service. Provision the encrypted append-only destination once outside application-writable storage. Preserve 90-day minimum retention, safe aggregate alerts and restricted access. Verify HTTPS trust separately.
 
-**Input for AWS AI-DLC v1.0.1 Inception · team input review reported November 24, 2026; reconciled below through actual requirements answers. Generated requirements and all Inception artifacts subsequently approved through the recorded workflow; implementation remains future work.**  
+**Input for AWS AI-DLC v1.0.1 Inception · team input review reported November 24, 2026; reconciled below through actual requirements answers. Generated requirements and all Inception artifacts subsequently approved through the recorded workflow; the current summary reflects subsequent Construction.**
 **Product:** BigRedRoutes — Travel Planning for Cornell and Beyond  
 **Core user context:** Cornell University, Ithaca, NY; **general itinerary cities:** New York City and Washington, DC  
 **Guiding rule:** A model may recommend and explain; source-grounded tools and deterministic validators decide whether schedule and budget claims are supported.
@@ -205,10 +211,10 @@ Full feasibility and freshness analysis: [`data-sources.md`](data-sources.md). O
 
 **Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.
 
-## Planned scope change — discovery and transit
+## Discovery scope change — discovery and transit
 
-The team requested online destination and attraction discovery beyond NYC/DC, recommendations tied to interests, must-see search, a map and in-app transit where supported. The selected free-source approach and fallback are described in the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). This expands the earlier two-city scope and introduces online dependencies; it is not yet implemented.
+The team requested online destination and attraction discovery beyond NYC/DC, recommendations tied to interests, must-see search, a map and in-app transit where supported. The selected free-source approach and fallback are described in the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). This expands the earlier two-city scope and introduces online dependencies; the checkout now includes discovery, map display and source-dependent transit guidance.
 
-## Proposed final-scope refinement · December 15, 2026
+## Approved final-scope refinement · December 15, 2026
 
 Approved December 15, 2026: retain Cornell and General planning, source-backed destination discovery, readable day-by-day itineraries, maps and locally stored plans. Strengthen the end-to-end experience with separately researched outbound/return travel, explicitly confirmed timing anchors and a limited, inspectable set of model-assisted itinerary changes. Preserve labeled fallback when travel sources, venue hours or the model are unavailable. This approved direction is not proof of complete worldwide coverage, live fares, seat availability or bookings. Earlier Inception and planning notes describe their original stage; use the functional design and current Build and Test results for the implementation status.

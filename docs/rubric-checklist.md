@@ -1,5 +1,7 @@
 # AI-DLC Inception Midterm — 150-Point Submission Readiness
 
+Historical milestone only. For the final project use the [current verification record](../aidlc-docs/construction/build-and-test/build-and-test-summary.md) and [submission checks](../reports/recording-guide.md#final-video-checks).
+
 **Deadline:** Nov 24, 2026, 11:59 PM ET. **Current status:** All required Inception documents and final Units Generation artifacts are approved; Inception complete and stopped before Construction. Checkmarks below reflect repository evidence, not a promised grade or verified submission.
 
 ## A. Product proposal, problem and scope (30 points)
