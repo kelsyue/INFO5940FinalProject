@@ -2176,3 +2176,20 @@ Remaining submission steps: commit and push, verify public GitHub access, and su
 ## Local presentation and traceability verification
 **Timestamp**: 2026-12-15T20:51:45Z
 **Action**: Verified 129 local documentation links across the reviewed Markdown set and 78 distinct numbered story scenarios. Verified all eight PowerPoint notes against the standalone script, native comparison table and package integrity. The presentation service could not open the original deck. The revised editable PowerPoint was generated outside the repository and the timed script is included in reports/. No video, test record or grade is inferred from slides. The user requested local commits only.
+
+## Build and Test continuation and publication authorization
+**Timestamp**: 2026-12-15T21:02:14Z
+**User Input**: "Continue BigRedRoutes in `/Users/sarah/INFO5940FinalProject`. First read the [handoff document](/Users/sarah/Documents/Codex/2026-12-15/continue-bigredroutes-in-users-sarah-info5940finalproject/outputs/BigRedRoutes-resume-handoff.md), `AGENTS.md`, the latest AI-DLC state and audit, the Build and Test summary, and the final-project rubric. Preserve existing work.
+
+Commit and push the changes to GitHub. Verify the public branch contains the corrected application.
+
+Then remake the demo video in **Chrome** using the corrected build and the `capture:create-demo-video` skill. Show a successful Qwen museum revision from start to finish, including the tool result, preview, confirmation, save and reopen. Show what actually happens and keep the demo within **5–7 minutes**. Aim for the rubric’s Excellent criteria.
+
+Include a timed script that we can use to replace the voice-over later. Divide the speaking sections among Sarah Park, Dyllan Hofflich, Ananya Jajodia and Kelly Yue.
+
+Lastly, outline the steps we need to complete fresh-laptop verification. Report any remaining gaps honestly, including the status of the performance benchmark."
+
+**AI Response**: Resumed U01 at the evidence review after reading the handoff, workflow records, operator and recording instructions and final rubric. The new GitHub authorization supersedes the local-only decision. The clean checkout was four commits ahead of remote main (994ce2a). The pending history showed no matches in a limited check for common credential patterns. Rebuilt the corrected sources on Node 22.24.0. Vitest passed 27 tests. Python passed 103 with two optional skips and one warning, with 93.59% domain coverage. The unchanged benchmark preflight again blocked 10 of 40 before scoring. Shell runtime verification could not access macOS DiskManagement. Release and Chrome checks are separate.
+**Context**: Publication and demo evidence only. No software changes, new acceptance decision or Operations work.
+
+---

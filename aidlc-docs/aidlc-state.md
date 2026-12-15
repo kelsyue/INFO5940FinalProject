@@ -196,3 +196,7 @@ The user approved the documented Build and Test results and directed the workflo
 U01 design and code corrections and Build and Test execution are complete. The baseline team approval remains on record. The subsequent source commit `8e538f8` passed the Node 22 build, 27 frontend tests and 103 Python tests with two skips and one warning on a clean export. The live model separately passed one temporary API save and reopen. All 26 stories have evidence or gap entries in the [coverage map](construction/u01/code/coverage-map.md). No assertion of universal acceptance is made.
 
 The [latest test results](construction/build-and-test/build-and-test-summary.md#section-a-corrections) remain subject to team review. Ten impossible D.C. savings scenarios blocked scoring. Browser/device checks, another laptop, direct route validation, provider coverage and a restore drill remain outstanding. The course stops at Build and Test. No operational work began. The user chose local commits only.
+
+## Publication authorization and demo follow-up · December 15, 2026
+
+The team authorized a GitHub push and a new Chrome demonstration. This supersedes the earlier local-only instruction. The same-Mac build and automated test counts were reproduced. Benchmark scoring remains blocked. The authorization does not change the Build and Test review status or start Operations.
