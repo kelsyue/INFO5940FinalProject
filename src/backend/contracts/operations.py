@@ -1,5 +1,5 @@
 from .trip import Record, Trip, ID
-from pydantic import Field
+from pydantic import Field, field_validator
 
 
 class Generate(Record):
@@ -16,12 +16,19 @@ class Revision(Record):
     cheaper: bool = False
     count: int | None = Field(default=None, ge=1, le=6)
     drop: bool = False
-    protected: list[ID] = Field(default_factory=list, max_length=4)
+    protected: list[ID] = Field(default_factory=list, max_length=6)
     add: ID | None = None
     fill: bool = False
     broader: bool = False
     proposal: ID | None = None
     expanded: Trip | None = None
+
+    @field_validator("protected")
+    @classmethod
+    def distinct_stops(cls, values):
+        if len(values) != len(set(values)):
+            raise ValueError("Select each protected stop only once")
+        return values
 
 
 class Save(Record):

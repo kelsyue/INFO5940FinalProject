@@ -129,7 +129,8 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
       if (result && live()) {
         show(result);
         setDetailsOpen(!!result.pending && !revision);
-        if (!revision) set(result.plan.trip);
+        // Keep provisional values out of the form until the traveler accepts them.
+        if (!revision && !result.pending) set(result.plan.trip);
         document.getElementById("results")?.focus();
       }
     } catch (e) {
@@ -373,6 +374,24 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                         Confirm wider scope
                       </button>
                     )}
+                    {!base && draft.pending && draft.mode === "Local Qwen" &&
+                      (draft.plan.trip.pace !== t.pace ||
+                        draft.plan.trip.ranking !== t.ranking ||
+                        draft.plan.trip.interests.join() !== t.interests.join()) && (
+                      <button
+                        className="primary"
+                        onClick={() => {
+                          const { pace, interests, ranking } = draft.plan.trip;
+                          set(update(t, { pace, interests, ranking }));
+                          show(undefined);
+                          mark(true);
+                          setDetailsOpen(true);
+                          say("Preferences applied. Create your itinerary to review and save it.");
+                        }}
+                      >
+                        Apply preferences to trip details
+                      </button>
+                    )}
                     {!draft.pending && (
                       <button
                         className="primary"
@@ -409,7 +428,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                   </p>
                 )}
                 <JourneyPanel p={p} api={api} onConfirmAnchor={(patch) => {
-                  set(update(p.trip, patch));
+                  set(update(!base && draft?.pending ? t : p.trip, patch));
                   mark(true);
                   show(undefined);
                   setDetailsOpen(true);

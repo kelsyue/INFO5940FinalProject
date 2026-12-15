@@ -249,7 +249,7 @@ The team requests travel origin, date and earliest departure, and actual bus/fli
 
 ## Online attraction detail lookup
 
-FR-11 and FR-19 require a bounded source lookup for available admission and opening-hours information when an online place is added. Display source and uncertainty; user confirmation is required before using reported hours. Missing data stays unknown. Online search and source availability do not guarantee complete or current details.
+FR-11 and FR-19 require a bounded source lookup for available admission and opening-hours information when an online place is added. Display the source and uncertainty. As refined below, supported opening intervals can be used directly. Unknown or unsupported hours require a traveler-confirmed interval before scheduling. Missing data stays unknown. Online search and source availability do not guarantee complete or current details.
 
 ## Optional intercity journey provider
 
@@ -290,8 +290,15 @@ FR-15, FR-16 and FR-18 are refined: for a natural-language request to add an exi
 FR-15/16 and FR-18: expose local-model planning prominently in the new-trip flow and offer a directly accessible day-specific assistant for saved trips, with supported examples and honest readiness, interpretation, tool and fallback status. Existing FR-12/14 validation and explicit confirmation, privacy and structured fallback requirements remain unchanged.
 
 
-## Proposed fuller-day requirements refinement · December 15, 2026
+## Current fuller-day requirements · December 15, 2026
 
-**For team review; not implemented or tested.** FR-09 and FR-10 retain confirmed window, anchor and estimated travel rules; fuller coverage is measured only within that effective window. FR-11 and FR-12 are refined to schedule relevant, source-supported activities across available time where feasible, with disclosed pace-dependent discretionary breaks and a bounded search. The proposed functional design replaces the earlier fixed 2/3/4 limits with reviewed 4/5/6 safety bounds; those older limits remain current implementation behavior until approval and implementation. No activity, duration, hours or price may be fabricated to fill time.
+**Approved and implemented for new trips.** Formal acceptance remains limited to the evidence in Build and Test. FR-09 and FR-10 retain confirmed window, anchor and estimated travel rules; fuller coverage is measured only within that effective window. FR-11 and FR-12 are refined to schedule relevant, source-supported activities across available time where feasible, with disclosed pace-dependent discretionary breaks and a bounded search. New UI plans use 4/5/6 safety caps and 30/20/10 minutes of pace rest for Relaxed/Balanced/Packed. Legacy days keep 2/3/4 until explicitly upgraded. Search is bounded and can leave gaps or empty days. No activity, duration, hours or price may be fabricated to fill time.
 
-FR-13 and FR-14 are refined to distinguish a flexible meal/personal break from a sourced restaurant and the food allowance, expose unknown costs, and explain meaningful unscheduled gaps and supported limitations without claiming unsupported causes. A proposed 45-minute default break when the full 11:00–14:00 period is available may be adjusted or removed by the traveler. FR-17 requires a fuller-day revision preview with protected stops, unrelated dates and travel anchors retained, and explicit confirmation before saving. FR-15/16/18 retain bounded local-model tool use, truthful evidence and structured fallback. Existing NFR-02 bounded performance and NFR-04/05/06/11/13/14 accessibility, validation, security, resiliency and testing obligations remain in force; no target is relaxed.
+FR-13 and FR-14 are refined to distinguish a flexible meal/personal break from a sourced restaurant and the food allowance, expose unknown costs, and explain meaningful unscheduled gaps and supported limitations without claiming unsupported causes. A 45-minute default break when the full 11:00–14:00 period is available may be adjusted or removed by the traveler. FR-17 requires a fuller-day revision preview with protected stops, unrelated dates and travel anchors retained, and explicit confirmation before saving. FR-15/16/18 retain bounded local-model tool use, truthful evidence and structured fallback. Existing NFR-02 bounded performance and NFR-04/05/06/11/13/14 accessibility, validation, security, resiliency and testing obligations remain in force; no target is relaxed.
+
+
+## Review clarifications · December 15, 2026
+
+FR-15/16. Model preferences on new trips remain provisional until accepted. Only pace, interests and ranking may change through interpretation. Reject attempted changes to other structured constraints and retain the previous inputs on discard. Adoption and saving are separate decisions.
+
+FR-12/17. A traveler may protect every scheduled stop on the chosen day up to six unique IDs. The existing policy for pace, unrelated days and confirmed anchors remains in force. FR-18. Prioritize explicitly named eligible places within the existing twelve-result limit. An addition requires a returned ID, successful call and validated preview. Fallback stays available. NFR-02 thresholds and scope remain unchanged.

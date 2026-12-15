@@ -85,3 +85,13 @@ The prominently displayed new-trip and saved-day assistant controls reuse C03/C0
 ## Proposed fuller-day scheduling NFR refinement · December 15, 2026
 
 C10 computes coverage and explicit break intervals under existing source, cost, travel and window safeguards; C05 preserves targeted revision scope and C01 presents gaps and review. C06/C07 remain optional, bounded and incapable of promoting invented facts. A larger candidate set and visit cap require measured search bounds, timeout/partial behavior and regression/property testing. Existing NFR-02 deadlines, privacy, security and accessibility targets are not relaxed. Existing plans remain compatible and are never silently regenerated.
+
+
+## U01 review corrections · December 15, 2026
+
+Benchmark the same fuller-day settings as the UI. Freeze twenty generation and twenty revision scenarios across both modes, with distinct day, anchor and cost expectations. Precheck feasibility and warm up both operations outside scoring. Count only validated, effective, timely model outcomes with a successful registered call and the case-specific invariants. Preserve every miss. Report sample sizes, median, nearest-rank p95 and the two independent pass counts. Fail on the 150-second hard limit. A failed preflight is a blocked run. Synthetic service checks cannot certify full device or browser acceptance.
+
+The release file inventory excludes nested Python environments from new packages. Verify prior manifests against their original full inventory when needed for compatibility. Do not switch a running release or alter its contents during project review.
+
+
+A benchmark generation request asks for a specific different pace with otherwise unchanged confirmed trip fields. A verified pending preference preview is its intended outcome. Unexpected clarification fails. D.C. revisions must decrease the day-two total and preserve a selected stop. Cornell revisions change the day-two count under explicit removal authorization while preserving other days, protected stops and confirmed arrival and departure. A structured oracle checks feasibility before timing. Every D.C. catalog entry currently has zero admission, so savings under a fixed food budget are impossible. Report this blocker without assigning synthetic fees or substituting count changes for savings.

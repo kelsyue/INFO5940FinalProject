@@ -1,3 +1,4 @@
+import re
 import time
 from .schemas import Args, Result
 
@@ -5,7 +6,20 @@ NAMES = ["calendar", "providers", "transit", "attractions", "constraints", "vali
 
 
 class Registry:
-    def __init__(self, t, venues, refs, validate, until):
+    def __init__(self, t, venues, refs, validate, until, *, request_text=""):
+        # Request-local ordering only. The model must still request the tool and select an ID.
+        def words(value):
+            return " " + " ".join(re.findall(r"\w+", value.casefold())) + " "
+
+        query = words(request_text)
+        selected = {p.id for p in t.places}
+
+        def priority(venue):
+            name = words(venue.name).removeprefix(" the ").strip()
+            match = bool(name) and f" {name} " in query
+            return (not match, -len(name) if match else 0, venue.id not in selected)
+
+        self.candidates = sorted(venues, key=priority)
         self.t = t
         self.venues = venues
         self.refs = refs
@@ -49,7 +63,7 @@ class Registry:
             "transit": lambda: self.refs["connection"],
             "constraints": lambda: self.t.model_dump(mode="json"),
             "attractions": lambda: [
-                v.model_dump(mode="json") for v in sorted(self.venues, key=lambda v: v.id not in {p.id for p in self.t.places}) if not ids or v.id in ids
+                v.model_dump(mode="json") for v in self.candidates if not ids or v.id in ids
             ][:12],
             "validate": self.validate,
         }[name]()

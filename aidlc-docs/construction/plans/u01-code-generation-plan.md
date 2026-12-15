@@ -591,3 +591,13 @@ User requested a much larger website focus on the LLM. Update the design and aff
 - [x] Implement bounded coverage-oriented scheduling with pace and meal breaks, safe gap explanations, validation and protected revisions.
 - [x] Show activity windows, breaks, gaps and applicable limitations; preserve explicit save confirmation and structured fallback.
 - [x] Exercise full/short windows, pace, meals, source and budget restrictions, bounds, legacy snapshots and revision safety; run applicable builds/tests and record observed results.
+
+
+## Review corrections within approved steps · December 15, 2026
+
+The Section A review found deviations in existing U01 responsibilities. The steps below track targeted repairs in the existing unit. No new provider, schema migration, deployment or external publication is part of this sequence.
+
+- [x] R1. Review the original design, affected upstream requirements and story impacts. Amend the functional and logical design first.
+- [x] R2. Steps 22–24 and 29–32. Correct input ownership, six-stop protection and bounded name matching in src/backend/orchestration/planning.py, contracts/operations.py, tools/registry.py and src/frontend/AppShell.tsx, components/AssistantRevision.tsx. Exercise tests/backend/orchestration/test_planning.py, test_revisions.py, test_grounded_revision.py and tests/frontend/Workspace.test.tsx. US-03/11/15–18.
+- [x] R3. Steps 34–36. Correct environment exclusion in src/backend/runtime/release.py and tests/integration/test_release.py. Align scripts/benchmark.py, tests/fixtures/benchmark_cases.json and tests/integration/test_model_live.py with NFR-02. US-18/22/23.
+- [ ] R4. Steps 37–39. Reconcile affected summaries, traceability, instructions, README, operator and presentation materials with the actual results. Report remaining verification separately.

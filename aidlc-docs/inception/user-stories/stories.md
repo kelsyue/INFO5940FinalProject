@@ -468,13 +468,20 @@ Acceptance evidence must include successful and unavailable routes in both direc
 US-03 and US-23: the traveler can find the local-model instruction field and readiness status at the start of trip planning, while retaining structured constraints. US-15/18: from a saved itinerary the traveler can select a day and request a grounded place addition without opening trip details, then inspect the actual outcome and confirm saving. US-17: model failure leaves structured revision accessible. Existing source, security and confirmation criteria apply.
 
 
-## Proposed fuller-day user-story refinement · December 15, 2026
+## Effective fuller-day user stories · December 15, 2026
 
-**For team review; not implemented or tested.** The proposed design refines, and after approval supersedes conflicting acceptance details in, existing stories as follows:
+The approved design supersedes older stop-count rules for new UI trips. Existing days retain legacy rules until explicitly upgraded. Implementation evidence and limitations are tracked separately.
 
-- US-04 and US-11: calculate usable time after confirmed windows and travel buffers; offer pace-sensitive schedules covering that time where feasible. Proposed 4/5/6 visit safety bounds and 30/20/10-minute discretionary breaks replace the old 2/3/4 stop-only rules after implementation. Short windows need not be artificially filled.
+- US-04 and US-11: calculate usable time after confirmed windows and travel buffers; offer pace-sensitive schedules covering that time where feasible. Use 4/5/6 visit safety bounds with 30/20/10-minute discretionary breaks for Relaxed/Balanced/Packed. Short windows need not be artificially filled.
 - US-10 and US-12: only sourced or user-confirmed opening windows permit scheduling; an adjustable meal/personal break is not a restaurant reservation, admission price or proof that a venue is open. Keep unknown costs incomplete.
 - US-13: show significant remaining gaps and defensible reasons, or identify the reason as uncertain; explain choices when candidate availability, budget, hours, pace or other constraints prevent fuller coverage. Do not invent filler.
 - US-15: a fuller-day revision displays an accurate before/after, revalidates time, costs and sources, preserves protected and unrelated days/anchors, and saves only after confirmation. US-17/18 retain model failure fallback and genuine bounded tool results.
 
 Acceptance tests should cover a full window, a short arrival/departure window, all paces, default and adjusted meal breaks, unknown hours and fees, scarce relevant candidates, budget conflicts, cross-day uniqueness, bounded-search interruption, and revision preservation/confirmation. The suggested numerical defaults are proposed design values for team review rather than verified outcomes.
+
+
+## Review acceptance cases · December 15, 2026
+
+- US-03/17. Given a $75 trip, a model reply that changes the budget must leave $75 in the form. Discarding a proposed pace change preserves the form. Accepting updates only supported preferences. A fresh preview and explicit confirmation precede saving.
+- US-11/15/16. Given five or six scheduled stops, a traveler may protect all of them. Reject a seventh, duplicates and unrelated IDs. An infeasible change explains the conflict and leaves the saved day intact.
+- US-15/18. Given a named existing attraction outside the first twelve entries, put the match within the bounded lookup. Accept only an ID the tool returned for this request. An inaccessible or unverified place leaves the saved plan intact.

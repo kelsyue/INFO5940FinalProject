@@ -60,3 +60,8 @@ On a saved itinerary, expose a visible assistant revision form outside the colla
 ## Proposed fuller-day presentation · December 15, 2026
 
 Show the effective sightseeing window, scheduled activities, estimated transit, clearly labeled meal/personal and discretionary breaks, and meaningful uncovered intervals in each day. Explain when a day cannot be filled and offer concrete choices such as adding interests, confirming venue hours or changing pace/window when applicable; do not claim an unsupported cause. Provide a clear break preference and disclose its default. Allow an existing-day fuller-afternoon request through the assistant and structured controls, with a before/after preview, source status, protected-state disclosure and explicit save confirmation. Make controls and warnings keyboard accessible; retain the structured model-offline path.
+
+
+## U01 correction · December 15, 2026
+
+A pending new-trip suggestion stays separate from the editable trip. Show the differences and an explicit action for adopting supported preferences. Discard preserves all current inputs. A fallback cannot offer adoption. Regenerate from the form after adopting preferences. Keep review and confirmation separate from adoption. Render one Keep control per stop, including stops five and six. Disclose that typed additions search a limited set of matches and the traveler can choose a place directly.

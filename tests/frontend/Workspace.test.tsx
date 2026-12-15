@@ -26,3 +26,43 @@ it("keeps navigation usable when collapsed", () => {
   fireEvent.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
 });
+
+
+import AppShell from "../../src/frontend/AppShell";
+
+it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on %s", async (action) => {
+  let submitted: any;
+  vi.stubGlobal("fetch", async (url: string, opts: RequestInit) => {
+    const path = url.split("/api/v1/")[1];
+    if (path === "planning-jobs") submitted = JSON.parse(String(opts.body)).trip;
+    const responses: Record<string, unknown> = {
+      session: { csrf: "test" }, health: { model: true, alerts: [], queue: 0 },
+      itineraries: { items: [] }, "planning-jobs": { job: "sample" },
+      "jobs/sample": { state: "succeeded", result: {
+        mode: action === "fallback" ? "structured fallback" : "Local Qwen",
+        changes: ["Relaxed pace"], summary: "Preview", question: "Review", pending: true,
+        plan: { issues: [], days: [], trip: { ...submitted, budget: 15000, pace: "Relaxed" },
+                evidence: { links: [], events: [] } },
+      }},
+    };
+    return new Response(JSON.stringify(responses[path] || []));
+  });
+  try {
+    render(<AppShell />);
+    const field = await screen.findByTestId("trip-text");
+    fireEvent.change(field, { target: { value: "Make the pace relaxed." } });
+    fireEvent.submit(field.closest("form")!);
+    const discard = await screen.findByTestId("plan-discard");
+    expect(screen.getByTestId("trip-budget")).toHaveValue(75);
+    expect(screen.getByTestId("trip-pace")).toHaveValue("Balanced");
+    expect(screen.queryByTestId("plan-save")).toBeNull();
+    const accept = screen.queryByText("Apply preferences to trip details");
+    if (action === "fallback") expect(accept).toBeNull();
+    fireEvent.click(action === "apply" ? accept! : discard);
+    expect(screen.getByTestId("trip-pace")).toHaveValue(action === "apply" ? "Relaxed" : "Balanced");
+    expect(screen.getByTestId("trip-budget")).toHaveValue(75);
+    expect(screen.queryByTestId("plan-save")).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

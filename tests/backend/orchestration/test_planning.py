@@ -61,3 +61,30 @@ def test_food_suggestions_without_daily_word_and_negation(monkeypatch):
         assert not result["pending"]
     result = run(Generate(trip=trip(), text="no food suggestions"), Gateway(), time.monotonic() + 10, lambda: False)
     assert not result["plan"].trip.food_suggestions
+
+
+def test_model_cannot_change_confirmed_inputs_in_a_preference_request():
+    from datetime import timedelta
+    from backend.tools.schemas import Proposal
+
+    original = trip()
+    for patch in (dict(budget=15000), dict(start=original.start + timedelta(days=1)),
+                  dict(first=("06:00", "17:00")), dict(adults=2), dict(days=2), dict(after=90)):
+        proposal = Proposal(trip=original.model_copy(update=patch))
+        g = Gateway(lambda *args: {"message": {"content": proposal.model_dump_json()}})
+        g.ready = True
+        r = run(Generate(trip=original, text="Relax the pace"), g, time.monotonic()+10, lambda: False)
+        assert "fallback" in r["mode"] and r["pending"]
+        assert r["plan"].trip == original and not r["changes"]
+
+
+def test_pace_proposal_remains_pending():
+    from backend.tools.schemas import Proposal
+
+    original = trip()
+    proposal = Proposal(trip=original.model_copy(update={"pace": "Relaxed"}))
+    g = Gateway(lambda *args: {"message": {"content": proposal.model_dump_json()}})
+    g.ready = True
+    r = run(Generate(trip=original, text="Relax the pace"), g, time.monotonic()+10, lambda: False)
+    assert r["plan"].trip.pace == "Relaxed" and r["pending"] and r["changes"]
+    assert original.pace == "Balanced"

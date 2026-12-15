@@ -13,7 +13,7 @@ def exclusive(home=HOME):
         yield
 
 
-def hashes(root):
+def hashes(root, *, include_legacy_env=False):
     return {
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
         for tree in [
@@ -27,6 +27,7 @@ def hashes(root):
         for p in ([root / tree] if (root / tree).is_file() else sorted((root / tree).rglob("*")))
         if p.is_file()
         and "__pycache__" not in p.parts
+        and (include_legacy_env or not {".venv", "venv", "node_modules"}.intersection(p.relative_to(root).parts))
         and p.suffix in (".py", ".sql", ".json", ".toml", ".html", ".css", ".js", ".lock", ".jpg", ".jpeg", ".png", ".webp")
     }
 
@@ -49,7 +50,8 @@ def verify(root):
         if file.is_symlink() or (file.is_file() and file.suffix not in (".html", ".css", ".js", ".jpg", ".jpeg", ".png", ".webp")):
             raise ValueError("Unexpected public artifact")
     manifest = json.loads((root / "manifest.json").read_text())
-    if manifest != {"schema": 1, "files": hashes(root)} or not (root / "dist/index.html").is_file():
+    # Earlier candidates bundled scripts/.venv. Always verify every file present in a release.
+    if manifest != {"schema": 1, "files": hashes(root, include_legacy_env=True)} or not (root / "dist/index.html").is_file():
         raise ValueError("Incompatible release")
 
 

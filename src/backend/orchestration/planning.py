@@ -71,7 +71,7 @@ def run(req, gateway, until, cancel, base=None):
         if missed_food:
             p.issues.append("Could not schedule a sourced meal on " + ", ".join(missed_food) + ". Check food suggestions and venue hours, or adjust the schedule.")
     validate(p, venues)
-    reg = Registry(t, venues, refs, lambda: dict(valid=bool(validate(p, venues))), until)
+    reg = Registry(t, venues, refs, lambda: dict(valid=bool(validate(p, venues))), until, request_text=req.text)
     mode = "Structured"
     question = ""
     changes = []
@@ -102,37 +102,14 @@ def run(req, gateway, until, cancel, base=None):
                 )
             else:
                 proposed = reply.trip
-                if (
-                    proposed.mode != t.mode
-                    or proposed.city != t.city
-                    or proposed.destination_name != t.destination_name
-                    or proposed.destination_lat != t.destination_lat
-                    or proposed.destination_lon != t.destination_lon
-                    or proposed.timezone != t.timezone
-                    or proposed.places != t.places
-                    or proposed.requested_meal_days != t.requested_meal_days
-                    or proposed.food_suggestions != t.food_suggestions
-                    or proposed.fuller_day != t.fuller_day
-                    or proposed.meal_break_minutes != t.meal_break_minutes
-                    or proposed.confirmed != t.confirmed
-                    or proposed.travel_origin != t.travel_origin
-                    or proposed.travel_date != t.travel_date
-                    or proposed.travel_earliest != t.travel_earliest
-                    or proposed.return_date != t.return_date
-                    or proposed.return_earliest != t.return_earliest
-                    or proposed.arrival_instant != t.arrival_instant
-                    or proposed.departure_instant != t.departure_instant
-                    or proposed.arrival_source != t.arrival_source
-                    or proposed.departure_source != t.departure_source
-                    or proposed.board != t.board
-                    or proposed.arrival != t.arrival
-                    or proposed.departure != t.departure
-                ):
-                    raise ValueError()
+                # Only these fields are suggestions. New contract fields stay locked by default.
+                preferences = {"pace", "interests", "ranking"}
+                if proposed.model_dump(exclude=preferences) != t.model_dump(exclude=preferences):
+                    raise ValueError("Structured trip constraints changed")
                 venues = for_trip(proposed)
                 p = plan(proposed, venues, lookup(proposed), v, until, cancel)
                 changes = compare(plan(t, for_trip(t), refs, v), p)
-                question = ("Review the interpreted changes shown here. Confirm them by creating the itinerary again, or discard the preview. Any other instructions may not have been applied." if changes else "No supported changes were identified. Reword the request or use the trip options.")
+                question = ("Apply the suggested preferences to the form or discard this preview. Create a new itinerary to review before saving. Other instructions may remain unresolved." if changes else "No supported changes were identified. Reword the request or use the trip options.")
         except Exception:
             evidence = None
             if gateway.ready:

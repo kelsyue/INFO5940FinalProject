@@ -2129,3 +2129,32 @@ Remaining submission steps: commit and push, verify public GitHub access, and su
 **User Input**: "We approve the build and test results and proceed to operations"
 **AI-DLC guidance checked**: `AGENTS.md` and `.aidlc-rule-details/operations/operations.md` define Operations as a placeholder. The rule states that the AI-DLC workflow currently ends after Build and Test in Construction.
 **Action**: Recorded user approval of the documented Build and Test results and acknowledged the Operations placeholder in state and summary. No deployment, monitoring, incident-response or maintenance work is defined or claimed. Previously documented acceptance gaps remain.
+
+
+## Section A review and U01 correction request
+**Timestamp**: 2026-12-15T20:37:27Z
+**User Input**: "go through your review of section A and fix the problems, defects and update dependent documents. Also edit the presentation and scripts so that it meets the rubric requirement under excellent. Be pessemistic in your evaluation."
+**Context**: Previous request "Review the presentation, script, and demo video, and the code and all other aspects of the project against the final project guidelines and rubric. Make sure we cover everything and identify anything we are missing." This is a retrospective reference at review time. Original request time is unavailable.
+**Actions**: Checked the existing approvals, course checklist and defects against U01 steps 22–24, 29–36 and 38–39. Reopen only affected work within the existing approved plan. The course stops at Build and Test. The earlier recorded transition acknowledged an empty placeholder. No operational activity took place. Requested a separate publication decision because the U01 approval excludes an external push.
+
+
+## Publication decision
+**Timestamp**: 2026-12-15T20:37:56Z
+**User Input**: "Commit locally only"
+**Action**: Limit this work to local commits. No push or external submission.
+
+
+## Design and upstream reconciliation
+**Timestamp**: 2026-12-15T20:37:56Z
+**Action**: Updated U01 design first and reviewed FR-12/15–18, US-03/11/15–18 and NFR-02. Notified the user of the affected scope. Corrected superseded fuller-day status and clarified provisional input ownership, protected stop count and bounded catalog matching. No new source permissions, schema migration or relaxed performance target.
+
+
+## Section A targeted generation and checks
+**Timestamp**: 2026-12-15T20:39:17Z
+**Actions**: Kept tentative preferences separate from form state, added explicit adoption and a server allowlist, expanded protection to six distinct stops, and prioritized explicit matches within the existing twelve-result lookup. Restricted newly staged release inventories to exclude nested dependency environments. The existing AppShell regression was reproduced separately during review. Focused orchestration and release checks passed 21 tests, Workspace passed five, and the frontend built.
+**Finding**: The reviewed DC catalog has no paid visits, so an unchanged food allowance leaves no possible cheaper admission swap. Record infeasible benchmark cases without scoring. No invented price or workload substitution.
+
+
+## Benchmark preflight
+**Timestamp**: 2026-12-15T20:42:57Z
+**Action**: Replaced generic day-one requests with frozen three-day inputs, target-specific validation, independent operation summaries and explicit preflight. The 40-case feasibility run found 30 feasible and ten blocked D.C. savings cases. Zero scored operations. The pricing limitation remains an unmet NFR-02 prerequisite.

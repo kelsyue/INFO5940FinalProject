@@ -59,3 +59,24 @@ def test_add_place_does_not_remove_existing_visits_if_full():
     original = plan(trip(days=1, pace='Relaxed'), vs[:2], {}, 'v')
     out, diff, message = revise(original, Revision(version=1, day=1, add=vs[2].id), vs)
     assert out == original and not diff and 'cannot fit' in message
+
+
+def test_fuller_day_can_protect_five_and_six_stops():
+    import pytest
+    from pydantic import ValidationError
+
+    vs = [v.model_copy(update=dict(fee=0, tags=["art"], hours=("09:00","18:00"), duration=30, zone="A"))
+          for v in catalog("DC")[:7]]
+    for pace, count in (("Balanced", 5), ("Packed", 6)):
+        t = trip(pace=pace, fuller_day=True, first=("09:00","18:00"), last=("09:00","18:00"))
+        p = plan(t, vs[:count], {}, "v")
+        ids = [x.venue.id for x in p.days[0].visits]
+        assert len(ids) == count
+        request = Revision(day=1, version=1, protected=ids, count=count)
+        out, _, msg = revise(p, request, vs)
+        assert not msg and {v.venue.id for v in out.days[0].visits} == set(ids)
+        with pytest.raises(ValueError):
+            revise(p, Revision(day=1, version=1, protected=["absent"], count=count), vs)
+    for bad in ([v.id for v in vs], ["natural", "natural"]):
+        with pytest.raises(ValidationError):
+            Revision(day=1, version=1, protected=bad)

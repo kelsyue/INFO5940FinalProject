@@ -51,3 +51,10 @@ After computing each effective activity window, obtain eligible sourced candidat
 ### Fuller-day intent contract
 
 For a saved trip, Qwen may return a typed `fill` intent for a request to make the selected day fuller; this intent alone does not claim a tool call or sourced place selection. The deterministic bounded planner selects and validates eligible existing candidates, preserves existing visits and other days, and returns the actual diff. The interface also offers a direct structured fuller-day preview. Ambiguous, unsupported or partially understood text must be reviewed and model failures fall back. This elaborates previously identified FR-15/17/18 and US-15/17/18 impacts without adding a new requirement or story.
+
+
+## Section A correction · December 15, 2026
+
+A new-trip instruction produces a provisional preview. The server accepts changes only to supported preference fields (pace, interests and ranking). A changed date, budget, party size, place, mode, travel input, source or other structured constraint invalidates that interpretation. Keep the submitted constraints and offer structured correction. The client keeps the original editor state until the traveler accepts the displayed preferences. Accepting returns the traveler to the editor for a fresh structured preview. Discard cannot change the form. Neither action saves a trip. A subsequent save requires the existing review and confirmation.
+
+The keep list accepts up to six distinct IDs drawn from the selected day. A requested number of visits still has to fit the day’s pace and other constraints. Protection cannot authorize a removal or edit another date. Saved additions require an actual attractions call. Prioritize a requested catalog or selected place by matching its name in the request before taking the bounded twelve results. The model chooses a returned ID or declines. Preserve the no-argument tool, six-call and one-repair limits. No external search or state write follows from a model choice.

@@ -5,20 +5,20 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: OPERATIONS — placeholder acknowledged after approved Build and Test
-- **Current Gate**: Build and Test approved by the team. Performance and device acceptance gaps remain documented. AI-DLC v1.0.1 Operations is a placeholder.
+- **Current Stage**: CONSTRUCTION — U01 review corrections after the approved baseline. Operations work has not started.
+- **Current Gate**: Baseline Build and Test approved. Corrections are under review. No approval of the corrected version is presumed.
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
 - **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
 - **Boundary**: New instruction to resume received December 13, 2026 ET. No design or code approval implied.
 
 ## Workspace State
 - **Workspace Root**: /Users/sarah/INFO5940FinalProject
-- **Existing Application Code**: No; `examples/` contains illustrative endpoint/function/test inputs, not a functioning app
+- **Existing Application Code at Inception**: No; `examples/` contains illustrative endpoint/function/test inputs, not a functioning app
 - **Reverse Engineering Needed**: No; greenfield, skipped
 - **Layout**: Inputs/installed rules moved from `BigRedRoutes/` to repository root during initiation; Finder metadata left untouched
 - **Application Code Location**: Repository-root implementation paths only, NEVER in `aidlc-docs/`
 - **Generated Documentation**: `aidlc-docs/` at repository root
-- **Implementation/Construction Directories**: Construction plan created. Implementation pending.
+- **Implementation/Construction Directories**: U01 implemented in src/ with tests in tests/. Correction status appears in the U01 plan.
 
 ## Stage Progress
 ### INCEPTION
@@ -52,7 +52,7 @@
 - [x] Build and Test with observed results and team approval
 
 ### OPERATIONS
-- Entered after explicit Build and Test approval. v1.0.1 defines Operations as a placeholder and states that the workflow ends after Build and Test. No deployment, monitoring, incident-response or maintenance activities are defined or executed.
+- Course boundary: stop after Build and Test. The team acknowledged the placeholder after approving the baseline. v1.0.1 defines Operations as a placeholder and states that the workflow ends after Build and Test. No deployment, monitoring, incident-response or maintenance activities are defined or executed.
 
 ## Approved Artifact Inventory
 - Requirements: `inception/requirements/requirements.md`, 22 FRs and 14 NFRs; three answered requirements question files

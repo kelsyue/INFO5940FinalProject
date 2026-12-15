@@ -40,3 +40,16 @@ def test_ungrounded_id_and_missing_call_fall_back(monkeypatch):
         result, original, _ = exercise(monkeypatch, call, proposed)
         assert "fallback" in result["mode"] and result["pending"]
         assert result["plan"] == original and not result["grounded_place"]
+
+
+def test_explicit_name_reaches_bounded_lookup_without_faking_a_call():
+    from backend.tools.registry import Registry
+
+    places = catalog("NYC")
+    assert places[12].id == "highline"
+    reg = Registry(trip(city="NYC"), places, {}, None, time.monotonic()+5,
+                   request_text="Please add the HIGH LINE!")
+    assert not reg.calls and not reg.grounded
+    reg.call("attractions", {})
+    assert len(reg.grounded) == 12
+    assert next(iter(reg.grounded)) == "highline"
