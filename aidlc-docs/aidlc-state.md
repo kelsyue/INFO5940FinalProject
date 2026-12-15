@@ -5,8 +5,8 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: CONSTRUCTION — Build and Test, partially verified
-- **Current Gate**: Build and Test results documented. Live model and device checks remain blocked or unrun.
+- **Current Stage**: OPERATIONS — placeholder acknowledged after approved Build and Test
+- **Current Gate**: Build and Test approved by the team. Performance and device acceptance gaps remain documented. AI-DLC v1.0.1 Operations is a placeholder.
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
 - **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
 - **Boundary**: New instruction to resume received December 13, 2026 ET. No design or code approval implied.
@@ -49,10 +49,10 @@
 - [x] Draft and check the U01 Code Generation plan
 - [x] Approve the full plan and sequence before Code Generation Part 2
 - [x] Code Generation, verification and approval
-- [ ] Build and Test with observed results, approval and stop before Operations
+- [x] Build and Test with observed results and team approval
 
 ### OPERATIONS
-- Not in scope; v1.0.1 placeholder
+- Entered after explicit Build and Test approval. v1.0.1 defines Operations as a placeholder and states that the workflow ends after Build and Test. No deployment, monitoring, incident-response or maintenance activities are defined or executed.
 
 ## Approved Artifact Inventory
 - Requirements: `inception/requirements/requirements.md`, 22 FRs and 14 NFRs; three answered requirements question files
@@ -185,3 +185,7 @@ The user approved the fuller-day direction and requested affected-file generatio
 ## Fuller-day Build and Test results · 2026-12-15
 
 The user approved fuller-day code generation and directed the workflow to Build and Test. Production frontend build passed, 24 frontend tests passed, 95 backend tests passed with two skipped and one deprecation warning, and the live local Qwen tool probe passed. A synthetic API preview/save/reopen test passed. The 40-case NFR-02 benchmark and browser, accessibility, fresh-laptop and restore acceptance remain unverified. Build and Test results await team review. Operations has not started. See build-and-test-summary.md.
+
+## Build and Test approval and Operations placeholder · December 15, 2026
+
+The user approved the documented Build and Test results and directed the workflow to Operations. The applicable AI-DLC v1.0.1 Operations rule is a placeholder and states that the workflow ends after Build and Test. The stage transition is recorded. No operational activity is specified or claimed. Documented performance, browser, accessibility, fresh-laptop and restore gaps remain limitations of the approved prototype evidence.
