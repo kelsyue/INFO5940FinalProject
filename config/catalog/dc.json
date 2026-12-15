@@ -1,0 +1,255 @@
+[
+  {
+    "id": "natural",
+    "name": "National Museum of Natural History",
+    "city": "DC",
+    "tags": [
+      "nature",
+      "history"
+    ],
+    "zone": "Mall",
+    "duration": 90,
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://naturalhistory.si.edu/visit",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "american",
+    "name": "National Museum of American History",
+    "city": "DC",
+    "tags": [
+      "history",
+      "pop culture",
+      "food"
+    ],
+    "zone": "Mall",
+    "duration": 90,
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://americanhistory.si.edu/visit",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "hirshhorn",
+    "name": "Hirshhorn Museum",
+    "city": "DC",
+    "tags": [
+      "art",
+      "architecture"
+    ],
+    "zone": "Mall",
+    "duration": 90,
+    "hours": [
+      "12:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://hirshhorn.si.edu/visit/",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "africa",
+    "name": "National Museum of African Art",
+    "city": "DC",
+    "tags": [
+      "art",
+      "history"
+    ],
+    "zone": "Mall",
+    "duration": 90,
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://africa.si.edu/plan-your-visit",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "asia",
+    "name": "National Museum of Asian Art",
+    "city": "DC",
+    "tags": [
+      "art",
+      "history"
+    ],
+    "zone": "Mall",
+    "duration": 90,
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://asia.si.edu/visit/",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "lincoln",
+    "name": "Lincoln Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "architecture"
+    ],
+    "zone": "WestMall",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "mlk",
+    "name": "Martin Luther King Jr. Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "art"
+    ],
+    "zone": "Basin",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "vietnam",
+    "name": "Vietnam Veterans Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "art"
+    ],
+    "zone": "WestMall",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "jefferson",
+    "name": "Thomas Jefferson Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "architecture"
+    ],
+    "zone": "Basin",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "fdr",
+    "name": "Franklin Delano Roosevelt Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "nature"
+    ],
+    "zone": "Basin",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "korea",
+    "name": "Korean War Veterans Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "art"
+    ],
+    "zone": "WestMall",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "war",
+    "name": "DC War Memorial",
+    "city": "DC",
+    "tags": [
+      "history",
+      "architecture"
+    ],
+    "zone": "WestMall",
+    "duration": 40,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.nps.gov/nama/planyourvisit/basicinfo.htm",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  }
+]

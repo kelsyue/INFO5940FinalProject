@@ -1,0 +1,3 @@
+# Integration and device checks
+
+Run `python -m pytest -q tests/integration tests/backend/api tests/backend/storage tests/backend/lifecycle`. The isolated checks cover API journeys, a qualified local feed, release staging and deletion-safe recovery. They do not establish actual macOS security behavior. Follow `docs/operator-guide.md` on disposable resources to verify Keychain access, encrypted volume identity, audit append-only permissions, trusted HTTPS, launcher, restore and release switch. Verify keyboard, zoom, narrow layout, VoiceOver and setup on a second laptop. Record failures and outcomes without private data.

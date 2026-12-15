@@ -374,3 +374,107 @@ This is a documentation/acceptance review. Rule coverage below preserves approve
 | PBT-10 | N/A at story generation; the 72 concrete scenarios complement, not replace, future generated-property tests. |
 
 No blocking story-level inconsistency was identified in this review. Later design/implementation checks may identify findings and must not be marked passing merely because an acceptance criterion exists.
+
+## Later change to US-11 and US-15 · December 14, 2026
+
+For a newly generated multi-day trip, a venue is scheduled at most once across all days. A single-day revision also avoids venues reserved on unchanged days. A saved itinerary created before this change can still be opened; the user can replan it without repeated stops. If there are not enough feasible distinct venues, a day can contain fewer stops.
+
+The current ranking maximizes requested must-sees and the total number of visits, then favors a balanced distribution among days before applying the selected interests/travel preference. This refines US-11.1 and US-11.2 and is recorded separately from the earlier story approval.
+
+## Requested startup change · December 14, 2026
+
+The user requested removal of repeated macOS password and one-time-code entry. The user approved the stated tradeoffs and the implementation now follows this design. One proposed approach would deliver the one-use credential through a browser URL fragment and keep the encrypted workspace mounted after app exit. This would expose the temporary credential to the browser environment and leave workspace contents accessible to the signed-in macOS account until unmounted. The automatic security review initially rejected the change. The user subsequently explicitly approved these tradeoffs for the demo laptop and implementation proceeded. macOS controls Keychain access and may require authorization after reboot, unmount or policy changes. This amendment affects the local authentication and protected-storage requirements and the stories for local sessions and saved-trip access.
+
+## Planned stories — online discovery and inter-attraction transit
+
+The [functional design](../../construction/u01/functional-design/online-discovery-and-transit.md) extends US-02, US-10, US-11, US-14, US-15, US-19 and US-24. The following are specifications, not passed tests.
+
+### US-25 — Find destinations and places
+
+As a traveler, I want to search for destinations and attractions so I can plan beyond the two bundled cities.
+
+1. Given search text, show distinguishable matching destinations and use the traveler's explicit choice with a valid local time zone.
+2. Given selected interests, show applicable selectable nearby recommendations and allow a named must-see to be searched and added. Do not add the same provider identity twice.
+3. Given missing details, results or provider availability, identify unknown or unavailable, retain an understandable fallback and never portray missing fees as free or unknown hours as confirmed.
+
+### US-26 — See places and travel between them
+
+As a traveler, I want to see my stops together and understand how to travel between them.
+
+1. Show labeled map markers for valid coordinates and an accessible list with attribution. Identify unmapped places.
+2. For an applicable route in a supported region, show source-backed transit or walking details and local times between consecutive stops; validate routed durations against the trip windows.
+3. For unavailable or unsupported routes/dates, offer an external directions link and label the leg unverified. Preserve unique stops, unaffected days and saved-plan readability.
+
+## Online discovery implementation refinement
+
+US-25 currently requires the traveler to choose the destination IANA time zone. Online place hours and fees remain unknown until the traveler supplies a usable window. For US-26, the map includes selected or scheduled stops with coordinates; existing catalog venues without coordinates are not mapped. In-app transit requires an explicitly configured local router and reviewed feed. These are implementation refinements and limitations, not proof of passed acceptance.
+
+## Online story verification update
+
+US-25 has a limited first-interest Photon fallback if Overpass fails. US-26 has a live tested NYC subway pilot for one route, with static schedule data, and external directions elsewhere. Three legacy Central Park places remain unmapped because a confident coordinate match was not found. Route results are guidance and do not revalidate the generated schedule. Browser acceptance and other regions remain unverified.
+
+## Automatic time-zone update
+
+US-25 destination selection no longer requires a time-zone choice. The app resolves the destination zone from its coordinates and blocks selection if resolution is unavailable. This supersedes the earlier manual-selection refinement.
+
+## Requested travel and discovery refinements
+
+US-02, US-06, US-10, US-15 and US-25 are affected. A traveler specifies origin, departure date/time and destination, and expects supported bus/flight combinations or an explicit unavailable state. Search must avoid duplicate results for the same attraction while preserving distinct locations. Admission and operating hours must be sourced or marked unknown. Natural-language food requests need meaningful sourced food suggestions or a precise explanation if unavailable. These are requested behaviors; existing tests do not establish completion.
+
+## Online attraction detail lookup
+
+US-10 and US-25 are refined so adding an online place retrieves available OpenStreetMap opening-hours, fee and charge tags and identifies their source. If information is absent or the source is unavailable, the UI says unknown. The user confirms an applicable window before scheduling.
+
+## Optional intercity journey provider
+
+US-06 may display dated, source-attributed scheduled air and ground options when a configured provider supports the route. The user must see actual endpoints and be told that campus access, availability, fares and live changes are not guaranteed. If the provider is unavailable, preserve the official research links.
+
+## Free journey credential refinement
+
+The user approved the free Trip Topology account. The application retrieves the journey access token from the local Keychain when configured, keeping credentials out of the browser and project files. Search results remain scheduled estimates with the previously documented limitations.
+
+
+## Validation, food and transit usability refinement
+
+US-02 and US-06: identify invalid fields and how to correct them. US-15 and US-25: ordinary food requests show sourced daily food suggestions or an explicit unavailable state, clearly separated from scheduled visits. US-26: transit results are presented as legible route cards with source limitations.
+
+
+## Availability and requested activities refinement
+
+US-02 and US-06: see a warning on a place card when its known hours cannot fit the selected trip windows, or an indication that availability is unknown. US-15 and US-25: requested food is added to the itinerary when source-backed hours and trip constraints permit; otherwise identify the unscheduled days. Other requests require validated interpretation and transparent failure. This supersedes the previous suggestions-only behavior.
+
+## Proposed submission-readiness story refinement · December 15, 2026
+
+**The team approved this scope December 15, 2026; acceptance is not implied.** These refinements affect existing stories rather than replacing their protected-scope and security conditions.
+
+- **US-02, US-04 and US-06:** As a traveler I can research both outbound and return travel separately and confirm applicable arrival/departure anchors. The app displays date/time-zone-aware conflicts with sightseeing and 60/90-minute minimum buffers. When a source has no usable result, I see a labeled fallback and may retain my own activity windows.
+- **US-03 and US-18:** As a traveler I can request supported changes in ordinary language and inspect what the model applied, could not apply, and needs me to confirm. A permitted source or validation tool can supply real evidence; typed validation rejects invalid, fabricated or unauthorized changes.
+- **US-10–15 and US-25:** As a traveler I can add an identified place or request meals and see them scheduled only when usable hours and constraints allow. Known conflicts and unknown availability are distinguishable; missing or unscheduled requests are explained without duplicate visits or invented prices.
+- **US-15–16 and US-19:** As a traveler I can review a single-day before/after proposal with unaffected days and travel anchors preserved, confirm any broader scope, and reopen existing saved trips without losing data.
+- **US-23–24 and US-26:** As a traveler I can use labeled, keyboard-accessible route cards and warnings, distinguish transit guidance from validated schedule gaps, and continue structured planning if online providers or the model are unavailable.
+
+Acceptance evidence must include successful and unavailable routes in both directions, same-day and overnight/time-zone boundary cases, a verified tool-assisted request, a constrained revision, food/unknown-hours cases, save/reopen and relevant failure/accessibility checks. Scenarios not executed remain unverified.
+
+
+## Approved grounded revision acceptance refinement · December 15, 2026
+
+- US-03 and US-18: Given a natural-language place addition to a saved day, the model must successfully call the permitted attractions tool; the proposed ID must appear in that call's result. Display the actual source and call outcome. Invented IDs, no call, errors and timeouts cannot become grounded success.
+- US-15 and US-16: Given a grounded place, validate a target-day preview, preserve protected visits, other days and anchors, show the diff and ask for explicit save confirmation; infeasibility and unresolved instructions are visible.
+- US-17 and US-23: If model or tool grounding fails, clearly offer the existing structured controls while retaining the saved plan. Preserve existing source, security, privacy and performance limits. Live acceptance and performance are not implied by this refinement.
+
+
+## Model-first interface refinement · December 15, 2026
+
+US-03 and US-23: the traveler can find the local-model instruction field and readiness status at the start of trip planning, while retaining structured constraints. US-15/18: from a saved itinerary the traveler can select a day and request a grounded place addition without opening trip details, then inspect the actual outcome and confirm saving. US-17: model failure leaves structured revision accessible. Existing source, security and confirmation criteria apply.
+
+
+## Proposed fuller-day user-story refinement · December 15, 2026
+
+**For team review; not implemented or tested.** The proposed design refines, and after approval supersedes conflicting acceptance details in, existing stories as follows:
+
+- US-04 and US-11: calculate usable time after confirmed windows and travel buffers; offer pace-sensitive schedules covering that time where feasible. Proposed 4/5/6 visit safety bounds and 30/20/10-minute discretionary breaks replace the old 2/3/4 stop-only rules after implementation. Short windows need not be artificially filled.
+- US-10 and US-12: only sourced or user-confirmed opening windows permit scheduling; an adjustable meal/personal break is not a restaurant reservation, admission price or proof that a venue is open. Keep unknown costs incomplete.
+- US-13: show significant remaining gaps and defensible reasons, or identify the reason as uncertain; explain choices when candidate availability, budget, hours, pace or other constraints prevent fuller coverage. Do not invent filler.
+- US-15: a fuller-day revision displays an accurate before/after, revalidates time, costs and sources, preserves protected and unrelated days/anchors, and saves only after confirmation. US-17/18 retain model failure fallback and genuine bounded tool results.
+
+Acceptance tests should cover a full window, a short arrival/departure window, all paces, default and adjusted meal breaks, unknown hours and fees, scarce relevant candidates, budget conflicts, cross-day uniqueness, bounded-search interruption, and revision preservation/confirmation. The suggested numerical defaults are proposed design values for team review rather than verified outcomes.

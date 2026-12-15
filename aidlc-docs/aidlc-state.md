@@ -5,8 +5,8 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: CONSTRUCTION — U01 Infrastructure Design planning
-- **Current Gate**: Awaiting [three infrastructure decisions](construction/plans/u01-infrastructure-design-plan.md).
+- **Current Stage**: CONSTRUCTION — Build and Test, partially verified
+- **Current Gate**: Build and Test results documented. Live model and device checks remain blocked or unrun.
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
 - **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
 - **Boundary**: New instruction to resume received December 13, 2026 ET. No design or code approval implied.
@@ -44,9 +44,11 @@
 - [x] Apply CR-01 across requirements, architecture, functional design and NFR artifacts
 - [x] Team confirmed local HTTPS trust permission and approved revised U01 NFR Design including CR-01
 - [x] Activate local Infrastructure Design and prepare the U01 plan
-- [ ] Validate infrastructure decisions, generate both artifacts and obtain explicit approval
-- [ ] Code Generation plan and approval
-- [ ] Code Generation, verification and approval
+- [x] Validate all three infrastructure decisions and generate both documents
+- [x] Obtain U01 Infrastructure Design approval before preparing the Code Generation plan
+- [x] Draft and check the U01 Code Generation plan
+- [x] Approve the full plan and sequence before Code Generation Part 2
+- [x] Code Generation, verification and approval
 - [ ] Build and Test with observed results, approval and stop before Operations
 
 ### OPERATIONS
@@ -97,14 +99,89 @@ Per-rule design applicability and unit responsibility maps cover all 40 rules. D
 ## Team and Evidence Limits
 - Team reports all four members reviewed/agreed to inputs, roles/cadence and attended online via Zoom on November 24, 2026.
 - Designated operator: Ananya; actual current-session operator was not identified and is not inferred from laptop ownership.
-- Dyllan owns source permissions/verification/coverage review. Demo and benchmark host is the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Current user belongs to the admin group. Model availability and performance on this Mac remain unverified.
+- Dyllan owns source permissions/verification/coverage review. Demo and benchmark host is the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Current user belongs to the admin group. The local model probe passed; full performance benchmarking remains unverified.
 - Source date/feed claims in inputs are historical document claims, not independently reverified live observations. Validate actual sources before product use.
 - Formal organizational change management exempt for local course prototype; Git and actual AI-DLC gates still apply.
 
 ## Verification and Delivery Status
 - Documentation validation covers all 36 requirements, 24 uniquely mapped stories, 15 uniquely owned components, seven work packages and 40 extension responsibilities, with acyclic work-package prerequisites and basic diagram/link/table checks.
-- Functional Design, NFR Requirements and revised NFR Design approved. The team reported HTTPS permission on December 13, 2026 ET. No actual certificate, protected log test, model benchmark or product implementation yet. Check real feed dimensions before implementation.
+- Functional Design, NFR Requirements, revised NFR Design and Infrastructure Design approved. Code generated with preliminary isolated checks. OS provisioning, live model benchmark and device checks remain open. Feed permission and local qualification are recorded in docs/data-sources.md.
 - The clone contains the Inception artifacts. Construction edits are local. GitHub unauthenticated accessibility and Canvas submission are unverified.
 
 ## Next Action
-Validate the three U01 Infrastructure Design responses and record the answers. Generate the infrastructure and deployment documents once resolved. Require explicit Infrastructure Design approval before Code Generation planning. Stop after Build and Test.
+Execute approved steps. Present code for review before Build and Test.
+
+## Current continuation · December 14, 2026
+
+The team approved the generated code and requested Build and Test. The application was started locally on candidate-design-06 and its HTTPS health endpoint returned 200. Candidate-design-07, with an additional location photo, is staged but not active. Build-and-test-summary.md records the observed automated results and remaining gaps. Earlier next-action and evidence statements above describe their original stage.
+
+Later UX changes add searchable must-see selection, area suggestions, a collapsible navigation and trip-wide uniqueness for new schedules. The scheduler now balances days before applying the preference ranking. Requirements FR-12 and the US-11/US-15 stories are affected; later implementation notes are recorded in those documents without implying retroactive approval. More venue-specific imagery and full acceptance verification remain outstanding.
+
+## Photo update · December 14, 2026
+
+The team confirmed the later requirement and story updates match its intent. All 24 current venues have distinct credited local image mappings in the source checkout. Candidate-design-08 is staged and verified but not active. The frontend build and all nine frontend tests passed after the photo update.
+
+## Startup update · December 14, 2026
+
+The user approved automatic browser credential exchange and leaving the encrypted workspace mounted for the demo laptop. The implementation and affected requirements, story and infrastructure notes were updated. Candidate-design-09 includes these changes and all 24 venue photo mappings. It is staged and verified, while candidate-design-06 remains active. Live browser verification remains pending.
+
+## Planned online discovery and transit change
+
+The team selected a free-source approach for searchable destinations, interest recommendations, online must-see search, a map and in-app transit where feasible with Google Maps directions fallback. The functional design and affected requirements, stories, vision and technical environment now carry this change. It is not implemented or tested. Earlier approvals remain historical. Next work includes code-generation planning, implementation, provider/feed checks and Build and Test.
+
+## Online code generation status
+
+The checkout now contains online destination/place selection, user-selected time zones, bounded OSM place snapshots, an attributed map and optional local OpenTripPlanner adapter with external directions fallback. Automated results and remaining gaps are in Build and Test. A real transit graph/feed and visual browser check are outstanding. The map does not yet include original catalog entries without coordinates. Candidate-design-11 is staged, not active. The requirements and user stories were amended for these refinements. Previous approvals and earlier status entries remain historical.
+
+## NYC pilot continuation
+
+The team approved MTA feed access. A local NYC OpenTripPlanner graph was installed and a real scheduled subway route was observed. Online discovery and maps are implemented in the checkout, with a limited Photon recommendation fallback after Overpass timeout. Latest build and test results and remaining limitations are in the Build and Test summary. A new release is staged but not active. Browser acceptance and the remaining three unmatched Central Park coordinates are open.
+
+## Travel and model feedback implementation
+
+Implemented optional travel date/origin/earliest-departure fields, duplicate search filtering, free High Line admission with unconfirmed hours, daily food suggestions and model readiness/structured-output repair. The current app does not find complete intercity bus and flight combinations and does not automatically source hours/admission for all online attractions. Build and Test records contain actual results and gaps. Requirements and stories were updated for the requested behavior.
+
+## Attraction and scheduled-journey continuation
+
+The checkout retrieves available OpenStreetMap hours/fee tags for selected places and contains an optional Trip Topology scheduled journey adapter with no-key fallback. A real High Line hours lookup succeeded; no live journey provider credentials or live combination have been verified. Requirements and stories were updated for both changes. Code is staged for release following tests; the team must review the provider account and key decision.
+
+## Free journey provider live verification
+
+The team approved a free Trip Topology account and its terms. Credentials are stored in the local Keychain. The adapter returned a live rail-and-flight combination for a supported test route, but an Ithaca-to-New York query returned no options. Full Ithaca coverage and browser acceptance are not established. The build/test summary records evidence. This updates the status of FR-05 and US-06 without changing their requirements.
+
+## Submission-readiness design update · December 15, 2026
+
+The user requested a design review of the highest-priority rubric and product gaps and then requested design updates and an upstream impact check. The U01 functional and logical designs and affected requirements, stories, vision and technical environment now describe a proposed scoped refinement. These artifacts are awaiting team review; implementation, code-generation approval and Build and Test completion are not implied. Existing stage approvals are historical and Operations remains out of scope.
+
+## Approved submission-readiness continuation
+
+The user approved the December 15 proposed design and requested affected-file code generation. Detailed continuation steps are appended to the U01 code-generation plan. Implementation and Build and Test remain in progress; no new test pass or Operations completion is inferred.
+
+## Submission-readiness implementation checks · December 15, 2026
+
+Affected-file generation added return search, explicit source-labeled travel anchors and buffered activity-window previews, plus model interpretation review and protected single-day add-place proposals. Candidate-design-21 started and local HTTPS liveness returned 200. The latest Build and Test summary contains automated results and remaining gaps. The full journey snapshot is not persisted, a live model-tool interaction and live return journey are not verified, and browser/fresh-laptop acceptance and team Build and Test approval remain open. Operations is not started.
+
+
+## Grounded revision continuation · December 15, 2026
+
+The team approved the scoped design and affected-file generation. Functional and logical design, impacted requirements FR-15/16/18 and stories US-03/15–18/23, and the continuation plan were updated. The checkout implements bounded attractions grounding, a reviewable source and diff, and a structured place fallback. Automated checks passed as recorded in Build and Test. One real synthetic Qwen request called the permitted tool, chose a returned ID and produced a deterministic validated preview after one repair; earlier attempts failed safely. Browser save/reopen, reliability, accessibility and the full performance benchmark are not verified. Build and Test remains open for team review. Operations is not started.
+
+
+## Model-first interface continuation · December 15, 2026
+
+The user requested greater LLM focus. Functional and logical design and impacted FR-15/16/18 and US-03/15/17/18/23 were updated. New-trip instructions and saved-day assistant controls are prominent; structured fallback and existing protected workflows remain. Frontend build and 24 tests and five targeted backend tests passed; browser acceptance and previously recorded Build and Test gaps remain open.
+
+
+## Proposed fuller-day design and upstream review · December 15, 2026
+
+The user requested the identified design updates and an upstream impact check. Functional and logical design now propose effective-window coverage, revised pace bounds and rest intervals, a configurable meal/personal break, truthful gaps and bounded search. Requirements FR-09–14/17 and stories US-04/10–13/15 were reviewed and refined; FR-15/16/18 and US-17/18 safeguards continue. These are proposed, unimplemented changes awaiting team review; earlier 2/3/4 behavior remains in the running code. No new test or Operations completion is claimed.
+
+
+## Fuller-day affected-file generation · December 15, 2026
+
+The user approved the fuller-day direction and requested affected-file generation. The checkout implements a bounded, coverage-oriented scheduling policy for new trips, adjustable meal/personal breaks, pace rests, gaps and explicit fuller-day saved-plan previews with legacy day compatibility. Frontend build and 24 tests passed; backend suite passed 95 with two skipped. One synthetic API preview/save/reopen test passed. Search is explicitly limited; live natural-language fuller-day interpretation and browser acceptance remain unverified. See Build and Test for complete observations; Build and Test remains open and Operations is not started.
+
+
+## Fuller-day Build and Test results · 2026-12-15
+
+The user approved fuller-day code generation and directed the workflow to Build and Test. Production frontend build passed, 24 frontend tests passed, 95 backend tests passed with two skipped and one deprecation warning, and the live local Qwen tool probe passed. A synthetic API preview/save/reopen test passed. The 40-case NFR-02 benchmark and browser, accessibility, fresh-laptop and restore acceptance remain unverified. Build and Test results await team review. Operations has not started. See build-and-test-summary.md.

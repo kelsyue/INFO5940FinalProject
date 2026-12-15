@@ -1,0 +1,7 @@
+origin="https://localhost:8443"
+model="qwen3:4b"
+endpoint="http://127.0.0.1:11434"
+deadline=150
+tool_seconds=15
+calls=6
+retention_days=90

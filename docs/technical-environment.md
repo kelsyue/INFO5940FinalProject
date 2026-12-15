@@ -28,7 +28,7 @@ Choose and pin exact working minors in Construction after running the environmen
 
 ## 2. Deployment and dependencies
 
-Local-only demo: **Browser** `localhost:5173` → **FastAPI** `localhost:8000` → **SQLite/curated JSON, GTFS fixture** and optional **Ollama** `localhost:11434`. No cloud account, Cornell login, API key or payment platform is required. The app must offer a read-only deterministic fallback/warning when local model inference fails, rather than fabricate a result. Demo data must be bundled or downloaded under permitted licenses and accurately attributed; fake *transport times* may be used only inside clearly labeled unit-test fixtures, never surfaced as real provider schedules.
+**Construction update · December 14.** One local launcher requests the encrypted workspace secret from the current user’s macOS Keychain and stops on denial. One FastAPI process serves the built React UI and API at `https://localhost:8443` on loopback only. Exit if the port is in use. The backend alone calls local Ollama at `127.0.0.1:11434` for Qwen3 4B. Reuse compatible services and stop only launcher-owned children. Unavailable inference permits explicitly labeled structured fallback when the security checks pass. Synthetic transport fixtures stay in isolated tests. See the [deployment architecture](../aidlc-docs/construction/u01/infrastructure-design/deployment-architecture.md).
 
 **Model availability gate:** The designated demo host is the current MacBook Pro with Apple M1 Pro, 16 GB RAM and macOS 27.2.1. Local admin group membership is confirmed. Verify Ollama and Qwen3 4B here independently of the previous machine. Ollama version, structured tool behavior and measured latency remain to be checked during Construction. The code should isolate the LLM behind `LLMClient` so a model change can be made without changing planning logic. The coding agent (Codex/Cursor/etc.) is **distinct** from the product LLM. AI-DLC workflow uses official **v1.0.1** rules.
 
@@ -159,7 +159,7 @@ Content-Type: application/json
 
 - Two mode validation: `cornell` requires campus origin; `general` must clear incompatible fields on mode switch or flag them for correction; General planning must not depend on Cornell data.
 - Trip length ≤5 days; no timezone-naive travel anchors; travel anchors explicitly labeled `user-provided` unless sourced from a valid timetable.
-- No overlapping destination activity blocks; no duplicate venue within a day; venues must belong to selected city's catalog.
+- No overlapping destination activity blocks; no duplicate venue across a newly generated itinerary; venues must belong to selected city's catalog.
 - Every planned activity must fit inside user-selected day window and any **confirmed** arrival/departure constraint, with conservative buffer (proposed 60 minutes after arrival before sightseeing, 90 minutes before travel departure; planning heuristics, **not provider boarding rules**).
 - Connection acceptance criterion: `feeder_arrival_at + boarding_margin <= intercity_departure_at` using aware datetimes and consistent service date; otherwise reject or show unverified.
 - If the GTFS feed doesn't cover target date or stop path, `feeder_arrival_at` **cannot** become a confirmed transport schedule.
@@ -240,3 +240,18 @@ Security, Resiliency and full PBT remain enabled. Hypothesis and fast-check are 
 ## Inception completion record
 
 All Inception artifacts, including generated units, were subsequently approved through the actual workflow. The final instruction is “Approve units and stop before Construction”. See `../aidlc-docs/aidlc-state.md` and `../aidlc-docs/audit.md`. Reconciliation/proposal language above describes earlier inputs/design discussions; it does not mean implementation, exact package compatibility, OS setup or runtime checks have been completed.
+
+
+**Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.
+
+## Planned technical change — discovery and transit
+
+The design selects Photon for destination and named-place search, bounded Overpass queries for nearby OpenStreetMap recommendations, an attributed OSM-compatible map, and evaluation of local OpenTripPlanner using permitted regional GTFS and OSM data. Google Maps direction links are the fallback. These add online dependencies and destination-local IANA zones while keeping Qwen3 and private storage local. Verify public-service policies, rights, resource use, privacy and offline behavior. See the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). These integrations are not yet implemented.
+
+## Time-zone dependency update
+
+The destination design uses locally installed timezonefinder geographic data to resolve an IANA zone from destination coordinates. It avoids a separate online time-zone service and retains saved trip zones. Boundary results are approximate and need verification near borders.
+
+## Proposed final-scope refinement · December 15, 2026
+
+Approved December 15, 2026: continue React/TypeScript, local FastAPI, local Qwen3 through Ollama, deterministic constraints and protected local storage. Extend the existing fixed-source intercity adapter and UI to separate outbound and return lookups and use only explicitly confirmed time-zone-aware anchors for schedule checks. Keep bounded OpenStreetMap discovery, local time-zone resolution, the optional NYC router and labeled external fallback. Preserve secure local sessions, private Keychain/environment credential handling and the existing runtime and model/tool budgets. The proposed scope requires fresh browser, provider, model-tool, backward-compatibility, accessibility, failure and performance evidence; the design is not itself proof that these checks passed.

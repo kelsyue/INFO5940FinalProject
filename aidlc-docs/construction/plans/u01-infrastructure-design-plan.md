@@ -4,7 +4,7 @@
 
 The revised NFR Design is approved. Use the existing macOS login on the 16 GB M1 Pro MacBook Pro. No additional user, collector daemon, cloud service or shared team database is planned. The team confirmed permission for local HTTPS. Installation, trust checks and application tests are still pending.
 
-Fill in the three answer lines with a choice and a short reason. Each option describes future behavior. This worksheet does not install anything or grant permission to change the Mac.
+All three answers reviewed December 14 ET. They select A, A and A by content. The single launcher, Keychain and fixed origin refine NFR-01/05/07/08/09/11. No user story or feature scope changes. This worksheet does not install anything or grant permission to change the Mac.
 
 ## Question 1 · Launch and compute
 
@@ -16,7 +16,7 @@ B) Start Ollama manually, then run the app launcher. Let the launcher report mod
 
 X) Other (describe startup, failure handling and shutdown)
 
-[Answer]:
+[Answer]: Use one local launcher to check the protected workspace, start Ollama if needed, verify Qwen3 4B, launch the app, and open the browser, while reusing any compatible running model service and stopping only processes the launcher started. Consolidating startup into a single repeatable command reduces operator error during demos, guarantees the required model and workspace checks run in order, and safely respects any pre-existing Ollama session.
 
 ## Question 2 · Storage, audit logging and test isolation
 
@@ -28,7 +28,7 @@ B) Have the operator unlock the encrypted workspace through macOS before launch 
 
 X) Other (describe how to unlock, separate test data and protect the audit file)
 
-[Answer]:
+[Answer]: Store the encrypted workspace unlock secret in the current user’s macOS Keychain under local access controls, having the launcher request access and fail safely if declined. Leveraging macOS Keychain streamlines repeated demo launches while keeping the secret protected by native OS security boundaries and enforcing fail-closed behavior if authorization is denied.
 
 ## Question 3 · HTTPS and local connections
 
@@ -40,7 +40,7 @@ B) Use 8443 by default and permit an explicit alternate port through local confi
 
 X) Other (describe the local origin and how to handle a conflict)
 
-[Answer]:
+[Answer]: Bind strictly to https://localhost:8443 and exit with a clear port-in-use message if the port is unavailable, leaving the conflicting process untouched. Fixing a single loopback origin keeps certificate trust, allowed-origin rules, and browser security checks completely deterministic for the MVP without adding extra configuration paths or test cases.
 
 ## Mapping and evidence checklist
 
@@ -58,7 +58,7 @@ X) Other (describe the local origin and how to handle a conflict)
 
 - [x] Record NFR Design approval and the HTTPS permission response. Activate local Infrastructure Design in the execution plan.
 - [x] Review the functional and non-functional design, map all seven infrastructure areas and preserve the approved single-account scope.
-- [ ] Validate the three team choices and record any upstream impact.
-- [ ] Generate infrastructure-design.md with paths, runtime dependencies, access boundaries, setup and verification.
-- [ ] Generate deployment-architecture.md with startup, shutdown, job flow, failure recovery and staged rollback. A separate shared-infrastructure document is inapplicable to the current single unit.
-- [ ] Present both documents for explicit approval before starting the Code Generation plan. No implementation before separate code plan approval.
+- [x] Validate the three team choices and record any upstream impact.
+- [x] Generate infrastructure-design.md with paths, runtime dependencies, access boundaries, setup and verification.
+- [x] Generate deployment-architecture.md with startup, shutdown, job flow, failure recovery and staged rollback. A separate shared-infrastructure document is inapplicable to the current single unit.
+- [x] Both documents approved at 2026-12-14T05:17:03Z. See [audit](../../audit.md). Implementation still requires separate code plan approval.

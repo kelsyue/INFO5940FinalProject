@@ -1,0 +1,322 @@
+[
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 1,
+  "adults": 1,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 2,
+  "adults": 2,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 3,
+  "adults": 3,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 4,
+  "adults": 4,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 5,
+  "adults": 1,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 1,
+  "adults": 2,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 2,
+  "adults": 3,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 3,
+  "adults": 4,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 4,
+  "adults": 1,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 5,
+  "adults": 2,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 1,
+  "adults": 3,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 2,
+  "adults": 4,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 3,
+  "adults": 1,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 4,
+  "adults": 2,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 5,
+  "adults": 3,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 1,
+  "adults": 4,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 2,
+  "adults": 1,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 3,
+  "adults": 2,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "generation",
+  "city": "DC",
+  "days": 4,
+  "adults": 3,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "generation",
+  "city": "NYC",
+  "days": 5,
+  "adults": 4,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 1,
+  "adults": 1,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 2,
+  "adults": 2,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 3,
+  "adults": 3,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 4,
+  "adults": 4,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 5,
+  "adults": 1,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 1,
+  "adults": 2,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 2,
+  "adults": 3,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 3,
+  "adults": 4,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 4,
+  "adults": 1,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 5,
+  "adults": 2,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 1,
+  "adults": 3,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 2,
+  "adults": 4,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 3,
+  "adults": 1,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 4,
+  "adults": 2,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 5,
+  "adults": 3,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 1,
+  "adults": 4,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 2,
+  "adults": 1,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 3,
+  "adults": 2,
+  "pace": "Packed",
+  "start": "2026-12-16"
+ },
+ {
+  "op": "revision",
+  "city": "DC",
+  "days": 4,
+  "adults": 3,
+  "pace": "Relaxed",
+  "start": "2026-12-14"
+ },
+ {
+  "op": "revision",
+  "city": "NYC",
+  "days": 5,
+  "adults": 4,
+  "pace": "Balanced",
+  "start": "2026-12-15"
+ }
+]

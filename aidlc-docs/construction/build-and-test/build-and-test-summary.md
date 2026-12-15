@@ -1,0 +1,118 @@
+# Build and Test results
+
+The team approved generated code and requested Build and Test. On this Mac the frontend compiled, six frontend tests passed, and 53 Python tests passed with one skipped when the locally qualified TCAT index was supplied. Planner-domain coverage was 89.02%. Production npm audit reported zero vulnerabilities and Ruff's selected correctness checks passed. Python tests emitted a FastAPI TestClient deprecation warning.
+
+The live Ollama test was skipped and the benchmark reported blocked because Ollama is missing. The protected workspace, Keychain, append-only audit, browser TLS trust, real launcher, restore drill, second laptop and manual accessibility checks remain unverified. The public TCAT archive was used locally only, and the reviewed schedule covers September 22 through December 19, 2026. Provider boarding walks and interchange minima remain unverified.
+
+The recorded automated checks do not establish all 72 acceptance criteria or full rubric compliance. The code-generation coverage map identifies proposed evidence and outstanding property checks. The recording, demo, public repository verification and individual peer evaluations remain team deliverables. No OS provisioning or public submission was performed. Resolve or explicitly record these gaps before claiming release readiness. Stop before Operations.
+
+## Laptop validation follow-up
+
+The user authorized installation and local verification. The signed official Ollama app was installed at /Applications/Ollama.app, and qwen3:4b was downloaded to the default local model store. Homebrew installation failed because it did not recognize this macOS version. The live model probe failed because the runner could not create a Metal command queue or allocate its backend. An explicit CPU-layer request encountered the same failure in this execution environment. The launcher now locates the installed app bundle when ollama is absent from PATH. Its four isolated launch tests passed after that change.
+
+Protected workspace provisioning failed at hdiutil image creation with “Device not configured.” The diskutil DiskManagement framework is unavailable in this execution environment. The privileged audit destination does not exist, and sudo execution was denied by the environment. Only an empty project runtime.lock was created in the application-support directory. No workspace image, Keychain item, audit file, or TLS trust entry was created. Full protected launch, real-browser verification, live benchmark and second-device accessibility checks remain blocked or unrun. No successful live model result is claimed.
+
+## Mounted-image and model probe fixes
+
+The operator's real Terminal output showed that the image was mounted and `hdiutil isencrypted` could not reopen the mounted file. The workspace verifier now uses the `image-encrypted` field in the `hdiutil info -plist` record for the exact image and mount, while continuing to require the registered volume UUID. Ollama returned a valid `ping` call with an additional `index` field. The probe now validates the name and arguments while accepting provider metadata. The live model probe passed against the operator-started service. The default Python suite passed 54 tests with two live checks skipped and 89.02% planner-domain coverage. A guarded `resume` setup action initializes only an otherwise empty verified workspace and checks the existing Keychain item. Its execution on the actual mounted workspace remains pending because DiskManagement is unavailable in the agent's sandbox. Audit setup and HTTPS trust remain unverified.
+
+## Subsequent interface and scheduling checks · December 14, 2026
+
+After the duplicate-stop and interface changes, the reported automated run passed 56 Python tests with two live integration checks skipped, and nine frontend tests passed. Planner-domain coverage was reported at 90%. A later frontend build and nine frontend tests passed. The live application was switched to candidate-design-06 and its local HTTPS health endpoint returned 200. This verifies startup, not the full browser workflow, visual layout, accessibility, model behavior or rubric acceptance.
+
+Ollama and qwen3:4b were installed on the laptop, and the model probe was reported passing in the operator-started service. The protected workspace was resumed in the operator's Terminal. A later candidate-design-07 containing one additional credited photo was built and staged; it has not been switched on. A comprehensive live benchmark, restore drill, second-device check and manual accessibility review remain unverified.
+
+## Photo update · December 14, 2026
+
+The photo update mapped distinct credited local images to all 24 current venues. The frontend build and nine frontend tests passed, and the staged candidate-design-08 manifest was verified against the checkout. The running candidate-design-06 remains active. Visual inspection in the app has not yet been performed.
+
+## Startup update · December 14, 2026
+
+After the approved startup change, the frontend build succeeded, 11 frontend tests passed, and five targeted backend session and workspace tests passed. The staged candidate-design-09 matches the checkout. The previous release is still running, so the new startup flow and images have not yet been verified in the actual browser.
+
+## Session recovery fix
+
+The current release restores a valid session after browser reload. Twelve frontend tests and two backend session tests passed. Candidate-design-10 started and its HTTPS liveness endpoint returned 200. Browser sign-in could not be visually verified because computer access was denied. Requirements and stories are unaffected by this recovery fix.
+
+## Discovery change in progress
+
+The backend suite passed 61 tests with two skipped, and 14 frontend tests and the frontend build passed. The current checkout includes response-size checks, discovery endpoint authorization tests and a local interest-recommendation carousel. These checks do not establish online destination planning, live Overpass availability, a map or in-app transit. The new checkout has not been released.
+
+## Online discovery and transit continuation
+
+The frontend build and 16 frontend tests passed. The backend suite passed 66 tests with two live checks skipped. These include simulated provider and local-router tests and a test generating, saving and reopening a Paris trip with a user-confirmed attraction window. A live Photon lookup returned results in the prior run; Overpass timed out. The Leaflet map and full browser workflow have not been visually verified. OpenTripPlanner code is disabled by default and has not been validated against a real graph or feed. Current map coverage excludes existing catalog venues without coordinates. Candidate-design-11 was staged and its manifest matched the checkout; candidate-design-10 was still running at staging.
+
+## NYC transit pilot and online discovery follow-up
+
+The team approved local use of the MTA feed under its terms. The regular subway GTFS and a NYC OpenStreetMap extract were used to build a local OpenTripPlanner 2.8.1 graph. Feed calendar rows span November 1, 2026 to May 15, 2027. A live local test for December 15, 2026 returned walking and B/C subway alternatives between Midtown and the Upper West Side. The feed is scheduled service and can omit temporary changes. Router startup took 9.4 seconds in one isolated test; its graph was built with a 4 GB Java heap and the launcher uses a 3 GB heap. This is not a full resource or reliability benchmark.
+
+The latest frontend build and 16 frontend tests passed. The backend suite passed 68 tests with two skipped. A prior real Overpass recommendation request timed out, and a later location-biased Photon fallback returned nine NYC recommendations. The fallback is limited to the first interest and nearby results. Browser interaction, full network behavior, routing alongside active Ollama and second-laptop setup are not verified. Twenty-one of 24 original catalog venues have matched approximate coordinates; three Central Park places remain unmapped. The new build is staged and is not yet active.
+
+## Map travel and time-zone checks
+
+The frontend build and 16 frontend tests passed. The backend suite passed 69 tests with two skipped. Dependency checks passed after updating timezonefinder to a version compatible with the existing encryption dependency. Paris and New York zone lookup tests passed. Map travel is grouped by day. Browser visual verification is pending.
+
+## Travel and model feedback checks
+
+The frontend build and 17 frontend tests passed. The backend suite passed 72 tests with two skipped. The live local model probe passed with a retry-capable readiness check, and a real request for a relaxed pace was interpreted as Relaxed using the schema-constrained repair. This does not establish reliability for all natural-language requests. The daily food path and duplicate filtering have isolated tests; live per-day suggestions and actual bus/flight combinations remain unverified. A locally curated High Line entry cites NYC's free-admission reference; hours remain unknown and require user confirmation. Existing prior catalog hash remains accepted for saved plans.
+
+## Attraction details and intercity continuation
+
+The frontend build and 17 frontend tests passed. The backend suite passed 73 tests with two skipped before the additional two intercity adapter tests, which passed separately. A live OpenStreetMap High Line lookup returned an hours tag and no fee/charge tags. Mocked bus-plus-flight data was accepted and a missing API key produced an explicit unavailable response. Trip Topology was not tested with real credentials, so coverage, result shape and behavior on the demo laptop remain unverified.
+
+## Free scheduled-journey provider live check
+
+The team approved creation of a free Trip Topology account under its terms. An anonymous provider identity and access token were stored in the local Keychain. A live Ithaca-to-New York search for December 15, 2026 returned an empty result; this does not prove service does not exist. A live Cologne-to-Tokyo search for December 20, 2026 returned rail-plus-flight options, demonstrating that the adapter can parse a real multimodal result. Results are best-effort schedules and do not establish availability, price, airport access or guaranteed transfers. The frontend build and 17 tests passed, and the backend suite passed 75 tests with two skipped. Browser end-to-end verification remains outstanding.
+
+## Submission-readiness affected-file checks · December 15, 2026
+
+The frontend build succeeded and 21 frontend tests passed. The full Python test suite passed 85 tests with two skipped and one TestClient deprecation warning. Added coverage exercises return search with reversed endpoints, explicit selection of a returned departure, buffered same-day/time-zone and overnight windows, and single-day addition without silently removing existing visits. These are automated checks, not a complete browser acceptance or fresh-laptop walkthrough.
+
+A real local Qwen request interpreted a relaxed pace and returned a reviewable proposal in 43.3 seconds, but invoked no registered tool despite being asked; it does not establish a working tool-assisted demo or the full NFR-02 benchmark. Live return provider coverage has not been verified, and the tested Ithaca outbound previously returned no provider options. Source schedule/seat/fare limitations remain. The currently active candidate-design-21 answered its local HTTPS liveness check with 200. This proves startup, not end-to-end user acceptance, full 72-story-criteria traceability, accessibility, recovery drill, fresh-laptop installation, recording or submission. Build and Test approval remains pending; Operations is not started.
+
+
+## Grounded single-day model revision · December 15, 2026
+
+The frontend production build succeeded and 21 frontend tests passed. The backend suite passed 87 tests, with two live checks skipped and one existing TestClient deprecation warning. An initial sandboxed backend run had 86 passed, two skipped and one local-socket permission failure; the full suite passed when rerun with local socket permission. Targeted simulated tests cover a returned place ID leading to a validated single-day diff, preservation of the other day and original object, and fallback for no tool, invented ID and no choice. These tests do not prove every security, accessibility or source case.
+
+A real synthetic DC itinerary request to local qwen3:4b asked to add the National Museum of Natural History. After the no-argument tool refinement, Qwen called the registered attractions tool, received real catalog records, selected returned ID natural through one schema repair, and the deterministic revision produced two diff entries with no pending question. Elapsed time was 43.3 seconds. This was a direct orchestration trial with a synthetic baseline, not a browser, API save/reopen, fresh installation or 40-case benchmark. Earlier two trials returned structured fallback without a tool call (46.2 and 28.3 seconds); a diagnostic trial showed Qwen believed IDs were required. One success does not establish reliability or NFR-02. The model is free and local, and the test sent no personal trip details.
+
+The interface includes tool outcomes, returned place provenance and structured place selection; it has not been visually tested in a browser. The lookup currently exposes at most 12 candidates, prioritizing selected online places, and an unresolved or unsupported instruction may require structured correction. Live browser acceptance, save/reopen for this feature, prompt-injection and broader natural-language evaluation, full benchmark, manual accessibility, fresh-laptop setup, restore drill and prior live return journey gaps remain open. The running app has not been switched to this checkout. Build and Test remains open for team review; Operations is not started.
+
+
+## Model-first interface · December 15, 2026
+
+Prominent local Qwen controls were added at the start of new-trip planning and above the saved-trip result, with day-specific revision and model readiness. The frontend production build succeeded and 24 frontend tests passed, including tests for example selection, revision submission and offline status. Five targeted backend model and grounding tests passed. These are automated checks, not browser visual acceptance or a new live Qwen trial. The earlier live synthetic tool-assisted revision and its limitations remain recorded above. Manual accessibility, browser save/reopen, full benchmark and remaining prior Build and Test gaps remain open.
+
+
+## Fuller-day affected-file checks · December 15, 2026
+
+The frontend production build succeeded and 24 tests passed. The Python suite passed 95 tests, with two live checks skipped and one existing TestClient deprecation warning. New focused tests cover pace limits/rest, meal reservation, short windows, disabled meal break, unknown hours, deadline, invalid break rejection and legacy day upgrade. A simulated authenticated API integration exercised preview, unchanged saved state before confirmation, save and reopen with the unrelated day preserved. These do not establish browser acceptance, a real source/restaurant workflow, prompt-injection resistance, comprehensive search optimality or full performance requirements.
+
+A synthetic one-day DC sample with a 09:00–18:00 window ended at 16:55 Relaxed, 18:00 Balanced and 17:50 Packed; source freshness and results are specific to the fixture. Synthetic five-day NYC and DC runs completed in 0.02 and 0.21 seconds respectively, with later empty days after exhausting 6 and 12 distinct eligible venues; this is not a benchmark or proof of broader coverage. The new algorithm samples meal positions and uses bounded candidate and beam sizes; its output is explicitly labeled search-limited. It may miss feasible alternatives, and it cannot claim a complete-day guarantee or global optimum. Existing saved days use legacy rules until a fuller-day preview is explicitly requested. Live Qwen fuller-day interpretation, browser/keyboard acceptance, restaurant break handling against live sources, stress/deadline behavior under load, and NFR-02 benchmark remain unverified. Build and Test remains open; Operations is not started.
+
+
+## Fuller-day Build and Test review · 2026-12-15T06:31:07Z
+
+### Tested checkout and running app
+The automated build and test commands below were run from `/Users/sarah/INFO5940FinalProject`. No commit identifier is recorded with these results. The app identity is unclear in the existing notes. This section records `candidate-fuller-day-01` as running, while the earlier “Fuller-day affected-file checks” section says the app had not been switched to that checkout. Author clarification is needed to establish which exact release was running during testing and whether it contained the tested checkout.
+
+### Build
+Command `npm run build` succeeded. Vite generated `dist/index.html` and JavaScript and CSS bundles. Build time was under one second after TypeScript checking.
+
+### Automated tests
+The frontend command `npm test` passed 24 tests across 12 files. The Python command `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -p no:cacheprovider tests` passed 95 tests, with two skipped and one existing Starlette TestClient/httpx deprecation warning.
+
+The simulated API workflow test is `tests/integration/test_api_journeys.py::test_fuller_day_preview_save_and_reopen`. It checks that a fuller-day preview leaves the saved trip unchanged before confirmation, then saves and reopens the revised trip with the unrelated day preserved. This test is simulated API coverage and does not constitute browser acceptance. It is part of the Python test suite count above.
+
+### Targeted live-model probe
+The separate targeted command `BRR_LIVE_MODEL=yes PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -p no:cacheprovider tests/integration/test_model_live.py` passed in 9.80 seconds against local Ollama with `qwen3:4b`. It verified model availability and that Qwen produced the registered `ping` tool call accepted by the probe. This probe is separate from the 95-test Python suite total. It does not establish a live, end-to-end fuller-day request, preview, confirmation, and save workflow.
+
+### Exploratory planner fixture
+An exploratory synthetic DC fixture with a 09:00–18:00 window produced 3 Relaxed, 4 Balanced and 4 Packed stops. This is an observation for that fixture only. It is not acceptance evidence that a full day meets product requirements. Synthetic five-day runs completed quickly but produced empty later days after exhausting unique eligible venues. Search candidate and beam caps can exclude feasible combinations. Results carry a search-limited indicator.
+
+### Remaining verification
+The 40-case warmed-model performance benchmark was not run. NFR-02's requirement of at least 19/20 valid operations within 120 seconds and a 150-second hard limit remains unverified. Live natural-language fuller-day requests, live restaurant results, browser visual and keyboard acceptance, VoiceOver checks, fresh-laptop setup, encrypted restore drill and source freshness remain unverified. Two Python tests were skipped as configured, and one deprecation warning remains.
+
+### Stage status
+The recorded frontend build and automated test commands passed with the stated skips and warning. The exact tested release versus running app remains unresolved as described above. Performance and device acceptance remain open. Overall Build and Test remains open, and Operations has not started.

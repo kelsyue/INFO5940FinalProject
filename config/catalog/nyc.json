@@ -1,0 +1,267 @@
+[
+  {
+    "id": "met",
+    "name": "The Met Fifth Avenue",
+    "city": "NYC",
+    "tags": [
+      "art",
+      "history"
+    ],
+    "zone": "Uptown",
+    "duration": 120,
+    "hours": [
+      "10:00",
+      "17:00"
+    ],
+    "fee": 3000,
+    "source": {
+      "url": "https://www.metmuseum.org/plan-your-visit",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "moma",
+    "name": "Museum of Modern Art",
+    "city": "NYC",
+    "tags": [
+      "art",
+      "pop culture"
+    ],
+    "zone": "Midtown",
+    "duration": 100,
+    "hours": [
+      "10:30",
+      "17:30"
+    ],
+    "fee": 3000,
+    "source": {
+      "url": "https://www.moma.org/visit/",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "grand",
+    "name": "Grand Central Terminal",
+    "city": "NYC",
+    "tags": [
+      "architecture",
+      "history",
+      "food"
+    ],
+    "zone": "Midtown",
+    "duration": 50,
+    "hours": [
+      "06:00",
+      "23:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://grandcentralterminal.com/visit/",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "chelsea",
+    "name": "Chelsea Market",
+    "city": "NYC",
+    "tags": [
+      "food",
+      "shopping"
+    ],
+    "zone": "Chelsea",
+    "duration": 70,
+    "hours": [
+      "07:00",
+      "22:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.chelseamarket.com/visit",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "nypl",
+    "name": "Schwarzman Building",
+    "city": "NYC",
+    "tags": [
+      "architecture",
+      "history"
+    ],
+    "zone": "Midtown",
+    "duration": 60,
+    "hours": null,
+    "fee": null,
+    "source": {
+      "url": "https://visitorcenter.nypl.org/",
+      "checked": "2026-12-14",
+      "status": "reference-link"
+    }
+  },
+  {
+    "id": "wash",
+    "name": "Washington Square Park",
+    "city": "NYC",
+    "tags": [
+      "nature",
+      "pop culture"
+    ],
+    "zone": "Village",
+    "duration": 45,
+    "hours": null,
+    "fee": 0,
+    "source": {
+      "url": "https://nycgovparks.org/parks/washington-square-park",
+      "checked": "2026-12-14",
+      "status": "reference-link"
+    }
+  },
+  {
+    "id": "bethesda-terrace",
+    "name": "Bethesda Terrace",
+    "city": "NYC",
+    "tags": [
+      "art",
+      "architecture"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/bethesda-terrace",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "bow-bridge",
+    "name": "Bow Bridge",
+    "city": "NYC",
+    "tags": [
+      "nature",
+      "architecture"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/bow-bridge",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "strawberry-fields",
+    "name": "Strawberry Fields",
+    "city": "NYC",
+    "tags": [
+      "nature",
+      "pop culture"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/strawberry-fields",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "the-mall",
+    "name": "The Mall and Literary Walk",
+    "city": "NYC",
+    "tags": [
+      "art",
+      "nature"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/the-mall-literary-walk",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "the-ramble",
+    "name": "The Ramble",
+    "city": "NYC",
+    "tags": [
+      "nature"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/the-ramble",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "the-lake",
+    "name": "The Lake shoreline",
+    "city": "NYC",
+    "tags": [
+      "nature",
+      "history"
+    ],
+    "zone": "CentralPark",
+    "duration": 40,
+    "hours": [
+      "08:00",
+      "17:00"
+    ],
+    "fee": 0,
+    "source": {
+      "url": "https://www.centralparknyc.org/locations/the-lake",
+      "checked": "2026-12-14",
+      "status": "published-schedule"
+    }
+  },
+  {
+    "id": "highline",
+    "name": "The High Line",
+    "city": "NYC",
+    "tags": [
+      "nature",
+      "art",
+      "architecture"
+    ],
+    "zone": "Chelsea",
+    "duration": 60,
+    "hours": null,
+    "fee": 0,
+    "source": {
+      "url": "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page",
+      "checked": "2026-12-14",
+      "status": "reference-link"
+    }
+  }
+]

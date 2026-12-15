@@ -1,0 +1,146 @@
+{
+  "met": {
+    "src": "/images/met.jpg",
+    "credit": "Hugo Schneider",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg"
+  },
+  "moma": {
+    "src": "/images/moma.jpg",
+    "credit": "hibino",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MoMa_NY_USA_1.jpg"
+  },
+  "chelsea": {
+    "src": "/images/chelsea.jpg",
+    "credit": "Ajay Suresh from New York, NY, USA",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chelsea_Market_(49052085186).jpg"
+  },
+  "wash": {
+    "src": "/images/wash.jpg",
+    "credit": "Isabella Ruffalo-Burgat",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Washington_Square_Arch-Isabella.jpg"
+  },
+  "bethesda-terrace": {
+    "src": "/images/bethesda-terrace.jpg",
+    "credit": "Julian Lupyan",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_and_Fountain,_Central_Park,_2025.jpg"
+  },
+  "bow-bridge": {
+    "src": "/images/bow-bridge.jpg",
+    "credit": "Bryan Schorn",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bow_Bridge_in_Central_Park_on_Thanksgiving_2010.jpg"
+  },
+  "lincoln": {
+    "src": "/images/lincoln.jpg",
+    "credit": "Brett Guessford",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Front_of_the_Lincoln_Memorial.jpg"
+  },
+  "grand": {
+    "src": "/images/grand.jpg",
+    "credit": "Fcb981 ; Eric Baetscher (attribution required)",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Image-Grand_central_Station_Outside_Night_2.jpg"
+  },
+  "nypl": {
+    "src": "/images/nypl.jpg",
+    "credit": "ajay_suresh",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Main_Branch_(51396225599).jpg"
+  },
+  "strawberry-fields": {
+    "src": "/images/strawberry-fields.jpg",
+    "credit": "Ingfbruno",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2960-Central_Park-Strawberry_Fields.JPG"
+  },
+  "natural": {
+    "src": "/images/natural.jpg",
+    "credit": "ajay_suresh",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_-_2026_(55255088887).jpg"
+  },
+  "american": {
+    "src": "/images/american.jpg",
+    "credit": "Carol M. Highsmith",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_National_Museum_of_American_History.jpg"
+  },
+  "hirshhorn": {
+    "src": "/images/hirshhorn.jpg",
+    "credit": "Gryffindor",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Hirshhorn_Museum_DC_2007.jpg"
+  },
+  "africa": {
+    "src": "/images/africa.jpg",
+    "credit": "Difference engine",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_African_Art,_2019.jpg"
+  },
+  "mlk": {
+    "src": "/images/mlk.jpg",
+    "credit": "Rachel Hendrix",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Martin_Luther_King_Jr._Memorial_(b0cee633-6c18-4bf7-86c9-d830a55373f9).jpg"
+  },
+  "vietnam": {
+    "src": "/images/vietnam.jpg",
+    "credit": "National Park Service",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Vietnam_Veterans_Memorial_reflection_in_low_light.jpg"
+  },
+  "jefferson": {
+    "src": "/images/jefferson.jpg",
+    "credit": "Brian Hamfeldt",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JeffersonMemorialNightFB.jpg"
+  },
+  "fdr": {
+    "src": "/images/fdr.jpg",
+    "credit": "Carol M. Highsmith",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Franklin_Delano_Roosevelt_Memorial,_15635v.jpg"
+  },
+  "korea": {
+    "src": "/images/korea.jpg",
+    "credit": "Carol M. Highsmith",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Korean_War_Veterans_Memorial.jpg"
+  },
+  "war": {
+    "src": "/images/war.jpg",
+    "credit": "MusikAnimal",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:District_of_Columbia_War_Memorial,_July_2017_(close_up).jpg"
+  },
+  "the-mall": {
+    "src": "/images/the-mall.jpg",
+    "credit": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Central_Park_Mall_and_Literary_Walk_1.jpg"
+  },
+  "the-ramble": {
+    "src": "/images/the-ramble.jpg",
+    "credit": "Ingfbruno",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2887-Central_Park-The_Ramble.JPG"
+  },
+  "the-lake": {
+    "src": "/images/the-lake.jpg",
+    "credit": "Superbass",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2024-11-19-Central_Park-0669.jpg"
+  },
+  "asia": {
+    "src": "/images/asia.jpg",
+    "credit": "APK",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Freer_Gallery_of_Art.jpg"
+  }
+}

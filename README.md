@@ -1,14 +1,8 @@
 # BigRedRoutes — Travel Planning for Cornell and Beyond
 
-<<<<<<< HEAD
-test
-
-> **AI-DLC Mid-semester Milestone | November 24, 2026, 11:59 PM ET | 150 points**  
-=======
 > **AI-DLC Final Project | December 16, 2026, 11:59 PM ET | 350 points**<br>
->>>>>>> 3af9872 (starts work for final project)
 > **Workflow version:** AWS AI-DLC **v1.0.1** only (not v2)  
-> **Project status:** The team approved the [single-account NFR Design](aidlc-docs/construction/u01/nfr-design/nfr-design-patterns.md). The [Infrastructure Design plan](aidlc-docs/construction/plans/u01-infrastructure-design-plan.md) awaits three team choices. No runnable product yet.<br>
+> **Project status:** Generated code was approved and Build and Test is underway. The [39-step plan](aidlc-docs/construction/plans/u01-code-generation-plan.md) is approved. See the current implementation note and Build and Test results below.<br>
 > **Coding agent:** OpenAI Codex; **planned product LLM:** Qwen3 4B through Ollama. These are separate roles.
 
 **Demo host** — M1 Pro MacBook Pro, 16 GB, macOS 27.2.1. Run the app under the existing macOS login without elevation. No extra user or collector daemon. One-time protected log provisioning and local HTTPS trust remain to be verified.
@@ -36,7 +30,7 @@ A large language model is useful because requests combine nuanced intent and mul
 
 For the **final-course MVP**, a user chooses 1–5 consecutive travel days, one of two supported cities, preferred activities and a per-person daily activities budget in **USD**; Cornell Mode adds campus origin, transport type and an optional outbound/return journey. The application generates chronological day cards with attraction IDs from a curated local catalog, indicative activity fees, travel-time buffers, rationale, and a separate transportation panel showing data source and freshness. In the full NYC demo, the user can compare available *types* of travel (OurBus, Campus-to-Campus or flying via ITH) without treating any option as booked. OurBus and airline links open the provider's actual availability and price search. A user can ask “Make day two cheaper” or “Leave more time after arriving,” and the agent revises a draft and reruns validity checks. A Cornell calendar event is informative, not proof of a specific student's free time.
 
-The planned application combines a React/TypeScript frontend, Python/FastAPI backend, structured attraction/provider catalogs, a versioned Cornell calendar snapshot, a **TCAT GTFS importer with service-date checks**, an Ollama client, deterministic validation and pytest/Vitest tests. Inception documented third-party integration limits and an **offline fallback** using reviewed local data; synthetic transport fixtures remain test-only rather than rider schedules. We will *not* promise live OurBus inventory or prices, airline booking, real-time flight status integration, personalized Cornell course timetable access, student login, purchases, or guaranteed transit connections. Consider “My Saturday bus was canceled. I now arrive at noon. Keep the museum, spend less and leave Sunday alone.” The model has to separate a new arrival time, a must-see, a cost preference and a limit on which day may change. After confirmation the earliest sightseeing time is 1 PM with the default buffer. If the museum no longer fits, the planner should explain the conflict and ask what can move. The traveler handles the ticket with the provider.
+The generated application combines a React/TypeScript frontend, Python/FastAPI backend, structured attraction/provider catalogs, a versioned Cornell calendar snapshot, a **TCAT GTFS importer with service-date checks**, an Ollama client, deterministic validation and pytest/Vitest tests. Inception documented third-party integration limits and an **offline fallback** using reviewed local data; synthetic transport fixtures remain test-only rather than rider schedules. We will *not* promise live OurBus inventory or prices, airline booking, real-time flight status integration, personalized Cornell course timetable access, student login, purchases, or guaranteed transit connections. Consider “My Saturday bus was canceled. I now arrive at noon. Keep the museum, spend less and leave Sunday alone.” The model has to separate a new arrival time, a must-see, a cost preference and a limit on which day may change. After confirmation the earliest sightseeing time is 1 PM with the default buffer. If the museum no longer fits, the planner should explain the conflict and ask what can move. The traveler handles the ticket with the provider.
 
 ## Design at a glance
 
@@ -75,12 +69,12 @@ The planned application combines a React/TypeScript frontend, Python/FastAPI bac
 - [`docs/team-review-worksheet.md`](docs/team-review-worksheet.md) — real meeting questions; **not an AI-DLC audit**.
 - [`docs/ai-dlc-runbook.md`](docs/ai-dlc-runbook.md) — official v1.0.1 setup, suggested first prompt, review gates and GitHub submission.
 - [`docs/rubric-checklist.md`](docs/rubric-checklist.md) — 150-point completeness checklist.
-- [`examples/`](examples/) — endpoint, deterministic function and pytest examples required by the technical-environment input. **Illustrative, not a built app.**
+- [`examples/`](examples/) — endpoint, deterministic function and pytest examples required by the technical-environment input. **Illustrative examples, separate from the application.**
 - [`scripts/install-aidlc-v1.0.1.sh`](scripts/install-aidlc-v1.0.1.sh) — installer for **official** AWS v1.0.1 rules on macOS/Linux (Codex by default).
 
 ## Construction and submission
 
-1. Complete Infrastructure Design, then review the Code Generation plan and code separately. Verify local HTTPS trust and protected logging during setup before benchmarking.
+1. Review the full implementation sequence, then review the generated code separately. Verify HTTPS, protected logging, feed coverage and the local model before recording results.
 2. Run Build and Test, record failures as well as passes, stop before Operations and reconcile the design with the implemented behavior. Verify the final install, model, start and test commands on another laptop.
 3. Use the [recording guide](reports/recording-guide.md) for one presentation followed by a live demo. Check public access to the repository and video before one team submission. Each student submits a separate peer evaluation.
 
@@ -93,4 +87,8 @@ The planned application combines a React/TypeScript frontend, Python/FastAPI bac
 - [Cornell C2C official schedules](https://www.fcs.cornell.edu/departments/transportation-delivery-services/campus-campus-bus-service/c2c-departure-schedule-stop-locations)
 - [Ithaca Airport flight status](https://www.flyithaca.com/flights)
 
-**Integrity note:** Inception approvals and the explicit stop before Construction are recorded in the audit. The examples are illustrative; no product code, OS security setup or runtime verification was performed. Commit/push, unauthenticated GitHub access and Canvas submission remain separate unverified delivery tasks.
+**Integrity note:** Inception approvals and the explicit stop before Construction are recorded in the audit. The examples are illustrative. Product code and isolated checks exist. OS security setup and a live demo remain unverified. Commit/push, unauthenticated GitHub access and Canvas submission remain separate unverified delivery tasks.
+
+## Current implementation note · December 15, 2026
+
+The app runs locally with Cornell and General planning, sourced destination discovery, day-by-day itineraries, maps, optional transit and Ollama model interpretation. Outbound and return journey lookups can supply traveler-confirmed time anchors; provider results are scheduled estimates and may be unavailable. The model-assisted revision flow is bounded and requires review. See the [operator guide](docs/operator-guide.md) and [Build and Test results](aidlc-docs/construction/build-and-test/build-and-test-summary.md) for setup, observed checks and unresolved limitations. A fresh-laptop walkthrough and end-to-end browser demo remain to be verified. No final rubric score is claimed.

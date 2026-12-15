@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Cornell calendar",
+    "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+    "checked": "2026-12-14",
+    "status": "reference-link"
+  },
+  {
+    "name": "TCAT",
+    "url": "https://tcatbus.com/",
+    "checked": "2026-12-14",
+    "status": "reference-link"
+  },
+  {
+    "name": "OurBus",
+    "url": "https://www.ourbus.com/routes/ithaca-to-nyc",
+    "checked": "2026-12-14",
+    "status": "reference-link"
+  },
+  {
+    "name": "Campus-to-Campus",
+    "url": "https://www.fcs.cornell.edu/departments/transportation-delivery-services/campus-campus-bus-service/c2c-departure-schedule-stop-locations",
+    "checked": "2026-12-14",
+    "status": "reference-link"
+  },
+  {
+    "name": "ITH Airport",
+    "url": "https://www.flyithaca.com/flights",
+    "checked": "2026-12-14",
+    "status": "reference-link"
+  }
+]

@@ -41,3 +41,6 @@
 ## Suggested demo artifacts (only in final project)
 
 A screen recording showing both modes, source freshness labels, a valid and invalid transfer, an initial plan, one agent revision, and a transparent unsupported-data response. Midterm deliverable is **Inception artifacts**, not a recorded working app.
+
+
+**Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.

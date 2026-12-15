@@ -35,3 +35,23 @@ The non-rollback ledger holds opaque deleted IDs, owner reset generations and un
 ## Data minimization
 
 Drop transient prose after interpretation. Never store prompts, raw conversations, launch tokens or proposals in saved records, browser storage, backups or logs. Keep source caches separate from private plans. A safe event contains a correlation ID, UTC timestamp, severity, stable event code and safe outcome. The OS-protected local file retains security events for at least 90 days. Only safe aggregate health reaches the browser. Reset removes plans without erasing security events.
+
+## Planned online discovery and transit change
+
+The [online discovery and transit design](online-discovery-and-transit.md) extends TripRequest and Attraction with destination identity, coordinates, time zone and provenance, and adds inter-attraction legs with unavailable and link-only states. Existing NYC/DC records require compatible handling. This is not yet implemented.
+
+## Proposed submission-readiness design · December 15, 2026
+
+**Design approved December 15, 2026; implementation status is recorded separately.** Extend the trip model with separately identified outbound and return search inputs, provider results and traveler-confirmed destination anchors. A route option carries direction, source, endpoint identities, zoned departure/arrival instants, coverage/status and caveats; it is not a booking. Separate inferred provider data from a traveler's confirmation and from first/last activity windows. Persist only the structured facts needed to reopen a saved plan and preserve provenance; do not persist raw chat, credentials or transient jobs.
+
+An interpretation or revision proposal records the requested actions, their target day/place, applied and unresolved items, source-backed references, validation issues and explicit confirmation state. Bind saved-plan changes to the current plan version and protect unrelated days. Any migration must preserve existing saved plans, source stamps, security controls and the meaning of existing arrival/departure fields; older plans without new fields remain readable and must not acquire invented confirmed routes.
+
+
+## Proposed fuller-day records · December 15, 2026
+
+A candidate day derives its effective activity window, scheduled visit intervals, estimated travel, disclosed pace breaks, optional user-adjusted meal/personal break, and uncovered intervals. Each interval has a type and start/end; provenance distinguishes a visit from an estimate or user preference. Summaries include known/unknown coverage and supported explanations, without claiming unoccupied time is an activity. If persisted, version and migrate optional break preferences compatibly; saved plans without them remain readable and are not rewritten. Exact wire/storage schema is to be specified and reviewed before affected-file generation.
+
+
+### Approved implementation compatibility clarification
+
+An explicit fuller-day revision can upgrade one day of a legacy saved trip: the trip adopts the new scheduling policy while unmodified days retain coverage version 0 and continue to validate under legacy pace and break rules. The targeted day uses coverage version 1, preserves its existing visits unless otherwise confirmed, and other days and travel anchors remain byte-for-byte unchanged. Mixed-version days must remain readable and validate by each day’s own version. This clarifies existing US-15/FR-17 compatibility without creating a new requirement or story.

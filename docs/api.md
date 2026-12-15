@@ -1,0 +1,26 @@
+# Local API
+
+HTTPS only at localhost port 8443. All API routes start with /api/v1. Bodies are JSON up to 32 KiB. Send the exact origin on mutations. Except for the one-time bootstrap, protected writes require the session cookie and x-csrf. Use integer cents, ISO dates and Eastern HH:MM. See src/backend/contracts and src/frontend/contracts.ts for shapes.
+
+| Method | Relative route | Request and reply |
+|---|---|---|
+| GET | health/live | Public live flag |
+| POST | session/bootstrap | code → owner, csrf and Secure HttpOnly Strict cookie |
+| DELETE | session | Revoke session and cancel associated work |
+| GET | health | Aggregate readiness, queue, alerts and current reset confirmation |
+| GET | academic-events | start, end → overlapping public events up to five days |
+| GET | transport-options | campus, start, city=NYC, optional terminal → references and connection evidence |
+| GET | attractions | city and optional interest → venue records |
+| POST | planning-jobs | trip, optional text and structured → 202 job |
+| POST | itineraries/{id}/revision-jobs | version, day, optional target, cheaper, count, protected, drop or expanded → 202 job |
+| GET | jobs/{id} | State and any unexpired candidate |
+| DELETE | jobs/{id} | Cancel and discard |
+| GET | itineraries | Optional cursor → items and next |
+| GET | itineraries/{id} | Versioned plan |
+| POST | itineraries | job, confirm and accept_partial → id, version and pending backup flag |
+| DELETE | itineraries/{id} | Required version query → deletion |
+| POST | local-plans/reset | confirmation from current health response → owner reset |
+
+The root and compiled assets are public. Setup, feed import, restore and release changes are CLI-only. A wider preview remains pending. Resubmit the same expanded constraints with broader true and proposal equal to the preview job ID before saving the new candidate. A text interpretation requires structured resubmission. A save retry uses its original body and job ID. Candidate expiry is five minutes. A failed backup leaves a committed plan and a pending warning.
+
+Errors carry a safe code and detail. 401 means expired or missing access, 403 denied origin, credential or CSRF, 404 unknown object, 409 stale version or confirmation, 413 body limit, 422 invalid fields, 429 saturation or exchange throttling and 503 dependency failure. Tests live under tests/backend/api and tests/integration/test_api_journeys.py.

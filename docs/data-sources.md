@@ -52,3 +52,13 @@ Each source/snapshot record should have `provider_id`, `source_url`, `captured_a
 - Are user-confirmed intercity arrival/departure times part of MVP, or only estimated planning windows?
 - What minimum buffer makes the UX useful without claiming transit reliability?
 - Who is responsible for checking whether service-date source snapshots changed?
+
+## December 14 catalog baseline
+
+The two city files each contain 12 public destinations. Each record links its reference. Planning hours are conservative subsets of regular hours, with explicit exception filters in the source adapter. Check temporary changes with the provider. Durations and 15/45-minute zone gaps are estimates. Museum prices use standard adult admission, with discounts excluded. Park and public concourse visits cover entry alone. Food and purchases are separate. Calendar coverage is limited to four named breaks. Reference links carry no inventory assertions.
+
+On December 14 the team permitted local use only. The [public feed](https://s3.amazonaws.com/tcat-gtfs/tcat-ny-us.zip) indexed by [Transitland](https://www.transit.land/data/feeds/f-dr997-tompkinsconsolidatedareatransit) passed isolated import. Version 20260922 covers September 22 through December 19, 2026. Twelve members, 1,502,273 compressed bytes, 9,088,319 expanded bytes, longest row 168 bytes, 633 stops, 4,994 trips and 92,332 stop times fit the reviewed ceilings. Mapping in config/catalog/tcat-stops.json applies to that digest only. RPCC, Baker Flagpole and Statler/Sage are representative campus stops. Commons, Airport and Schwartz are reference stops. No verified interchange minima or provider boarding walks were available. Check those independently. Requalify every replacement. Never distribute the archive or derived database.
+
+## NYC transit pilot in progress
+
+The team authorized accessing the public MTA regular subway GTFS under its [data-feed terms](https://www.mta.info/developers/terms-and-conditions). A locally downloaded feed lists calendar dates from November 1, 2026 through May 15, 2027. The regular schedule excludes most temporary changes. A local OpenTripPlanner graph is being built from this feed and a BBBike OpenStreetMap extract. This is not evidence of route validity, realtime information or a right to redistribute raw data. Verify the graph and a route before claiming coverage. This source update implements the proposed transit requirements and stories without adding a new requirement.

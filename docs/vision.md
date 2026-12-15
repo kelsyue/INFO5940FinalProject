@@ -201,3 +201,14 @@ The audit records the subsequent approval of requirements. Exact dependency pins
 ## 12. Primary source links to preserve
 
 Full feasibility and freshness analysis: [`data-sources.md`](data-sources.md). Official links: [Cornell Registrar](https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027), [TCAT GTFS](https://www.transit.land/data/feeds/f-dr997-tompkinsconsolidatedareatransit), [OurBus](https://www.ourbus.com/routes/ithaca-to-nyc), [C2C](https://www.fcs.cornell.edu/departments/transportation-delivery-services/campus-campus-bus-service/c2c-departure-schedule-stop-locations), [ITH airport](https://www.flyithaca.com/flights).
+
+
+**Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.
+
+## Planned scope change — discovery and transit
+
+The team requested online destination and attraction discovery beyond NYC/DC, recommendations tied to interests, must-see search, a map and in-app transit where supported. The selected free-source approach and fallback are described in the [functional design](../aidlc-docs/construction/u01/functional-design/online-discovery-and-transit.md). This expands the earlier two-city scope and introduces online dependencies; it is not yet implemented.
+
+## Proposed final-scope refinement · December 15, 2026
+
+Approved December 15, 2026: retain Cornell and General planning, source-backed destination discovery, readable day-by-day itineraries, maps and locally stored plans. Strengthen the end-to-end experience with separately researched outbound/return travel, explicitly confirmed timing anchors and a limited, inspectable set of model-assisted itinerary changes. Preserve labeled fallback when travel sources, venue hours or the model are unavailable. This approved direction is not proof of complete worldwide coverage, live fares, seat availability or bookings. Earlier Inception and planning notes describe their original stage; use the functional design and current Build and Test results for the implementation status.

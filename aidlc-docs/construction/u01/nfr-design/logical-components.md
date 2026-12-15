@@ -56,3 +56,32 @@ C14 checks exclusive access and protected dependencies before opening private ro
 | Application and tests | Locked build, current and previous format compatibility, negative access tests, property seeds, benchmarks and protected recovery results | Team operator during Construction |
 
 Infrastructure Design should specify concrete filesystem locations, protected file provisioning, certificate lifecycle, startup order and permission verification. Keep OS setup separate from design approval. Implementation stays under the repository root after the Code Generation plan receives approval.
+
+## Requested startup change · December 14, 2026
+
+The user requested removal of repeated macOS password and one-time-code entry. The user approved the stated tradeoffs and the implementation now follows this design. One proposed approach would deliver the one-use credential through a browser URL fragment and keep the encrypted workspace mounted after app exit. This would expose the temporary credential to the browser environment and leave workspace contents accessible to the signed-in macOS account until unmounted. The automatic security review initially rejected the change. The user subsequently explicitly approved these tradeoffs for the demo laptop and implementation proceeded. macOS controls Keychain access and may require authorization after reboot, unmount or policy changes. This amendment affects the local authentication and protected-storage requirements and the stories for local sessions and saved-trip access.
+
+## Session recovery refinement
+
+On a page reload or opening the app without a launch fragment, the browser resumes an existing unexpired session by requesting its CSRF value from an authenticated, same-origin endpoint. The endpoint requires the existing secure session cookie and does not issue a new session. If the cookie is absent, revoked or expired, the launcher must start a fresh session. The requirements and stories remain unchanged by this recovery refinement.
+
+## Proposed submission-readiness design · December 15, 2026
+
+**Design approved December 15, 2026; no execution results are implied by approval.** The existing single-laptop trust boundaries remain: local Qwen inference, registered bounded tools, deterministic validation, protected storage, authenticated local sessions and approved privacy tradeoffs. Both journey directions use the fixed approved provider adapter; only a user-triggered query sends the entered city-level origin, destination, date and earliest departure. Use existing private Keychain/environment credential handling; never expose credentials, raw prompts or trip data in logs. Validate and bound source responses, retain provenance and disclose incomplete or stale data. A provider, router or model outage leaves unrelated structured planning available without fabricating facts.
+
+Implement any new search and interpretation work within the existing request, concurrency, cancellation and deadline limits; do not interpret a passing single example as meeting NFR-02's benchmark. Preserve saved-plan versioning, deletion and recovery fences, previous schema compatibility and source checks. Review security, resiliency and property-based-testing extensions for affected changes. Required evidence includes actual provider/failure behavior, time-zone/overnight boundaries, authorized access, saved-plan compatibility, accessibility and benchmark results; report unrun or failed checks separately.
+
+
+## Approved grounded revision boundary · December 15, 2026
+
+C06 requires a successful C07 attractions result before accepting a model-proposed addition on a saved-plan revision. C07 records successful, rejected and failed calls separately and tracks returned IDs for request-local grounding; source content remains untrusted. C05 checks membership and runs C10 validation after deterministic revision; C01 displays truthful evidence and a confirmation-gated diff. No new external service or model-controlled network access is introduced. Call limits, deadline, access controls, local privacy, structured fallback and saved-state protections remain in force.
+
+
+## Model-first presentation refinement · December 15, 2026
+
+The prominently displayed new-trip and saved-day assistant controls reuse C03/C04 authorization and job paths, C05/C06/C07 model and bounded-tool handling, C10 deterministic validation, and C11 confirmation-protected storage. No additional network destinations, model authority or persisted conversation are introduced. Local model availability, deterministic food handling and failed interpretation remain honestly distinguished.
+
+
+## Proposed fuller-day scheduling NFR refinement · December 15, 2026
+
+C10 computes coverage and explicit break intervals under existing source, cost, travel and window safeguards; C05 preserves targeted revision scope and C01 presents gaps and review. C06/C07 remain optional, bounded and incapable of promoting invented facts. A larger candidate set and visit cap require measured search bounds, timeout/partial behavior and regression/property testing. Existing NFR-02 deadlines, privacy, security and accessibility targets are not relaxed. Existing plans remain compatible and are never silently regenerated.

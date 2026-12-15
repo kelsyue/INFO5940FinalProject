@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Fall break",
+    "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+    "checked": "2026-12-14",
+    "status": "published-schedule",
+    "start": "2026-10-10",
+    "end": "2026-10-13"
+  },
+  {
+    "name": "Thanksgiving break",
+    "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+    "checked": "2026-12-14",
+    "status": "published-schedule",
+    "start": "2026-11-25",
+    "end": "2026-11-29"
+  },
+  {
+    "name": "February break",
+    "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+    "checked": "2026-12-14",
+    "status": "published-schedule",
+    "start": "2027-02-13",
+    "end": "2027-02-16"
+  },
+  {
+    "name": "Spring break",
+    "url": "https://registrar.cornell.edu/calendars-exams/academic-calendar/2026-2027",
+    "checked": "2026-12-14",
+    "status": "published-schedule",
+    "start": "2027-03-27",
+    "end": "2027-04-04"
+  }
+]

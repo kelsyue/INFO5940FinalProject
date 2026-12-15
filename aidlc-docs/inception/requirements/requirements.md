@@ -214,3 +214,84 @@ The current session operator's identity remains unreported; record it when known
 - Exact user response: “Approved and continue”.
 - Approved scope: all requirements in this document, including automated encrypted latest-state local snapshots after successful saves and a restore check, without numeric recovery guarantees or cloud deployment.
 - Next authorized step: User Stories planning; its approach/answer/approval gates remain required.
+
+## Later implementation change · December 14, 2026
+
+The user's request for different places on each day extends FR-12 from within-day uniqueness to trip-wide uniqueness for newly generated itineraries and revisions. Existing saved plans containing repeats remain readable and are not silently modified. When there are too few feasible distinct venues, the result may have fewer stops.
+
+The implemented scheduler also favors an even distribution of visits across days before the selected interest-coverage or travel preference. This affects the ranking clarification above and requires review alongside FR-14 and FR-17. This note records the later user request and implementation; it does not retroactively change the earlier approval.
+
+## Requested startup change · December 14, 2026
+
+The user requested removal of repeated macOS password and one-time-code entry. The user approved the stated tradeoffs and the implementation now follows this design. One proposed approach would deliver the one-use credential through a browser URL fragment and keep the encrypted workspace mounted after app exit. This would expose the temporary credential to the browser environment and leave workspace contents accessible to the signed-in macOS account until unmounted. The automatic security review initially rejected the change. The user subsequently explicitly approved these tradeoffs for the demo laptop and implementation proceeded. macOS controls Keychain access and may require authorization after reboot, unmount or policy changes. This amendment affects the local authentication and protected-storage requirements and the stories for local sessions and saved-trip access.
+
+## Planned scope change — online discovery and inter-attraction transit
+
+The team requested destination search beyond NYC/DC, online interest recommendations and must-see search, a map displaying places together, and in-app transit between stops for supported major regions with external Google Maps directions fallback elsewhere. The selected [functional design](../../construction/u01/functional-design/online-discovery-and-transit.md) evaluates free Photon and Overpass with a local OpenTripPlanner pilot. Local Qwen3 remains the model.
+
+This affects FR-02, FR-10–12, FR-14–20 and NFR-01, NFR-03–07. It changes the two-city boundary and earlier offline-only dependency assumption for discovery and maps. Private storage and model inference stay local; selected online features require the network. Require unambiguous destination selection, local time zone, bounded online search, accessible map with attribution, saved-trip compatibility, honest missing hours and fees, and either an applicable source-backed transit leg or clearly labeled directions fallback. Preserve no repeated venues, protected windows, partial plans, provenance and local security. Provider availability, global coverage and routing support require actual verification. Previous approvals do not imply this change is implemented or tested.
+
+## Online discovery implementation refinement
+
+New destinations use a traveler-selected IANA time zone until coordinate-to-zone resolution is verified. Online places are stored as trip-specific user-selected snapshots with unknown opening hours and admission, and the traveler must confirm a usable window for scheduling. The map displays locations with available coordinates; legacy catalog venues have not yet been assigned verified coordinates. Inter-stop routing is optional and disabled until a local OpenTripPlanner graph and date-covered feed are configured and verified. The Google Maps fallback is available. This refines FR-02, FR-11, FR-12, FR-19 and the proposed scope change; it does not establish complete implementation or acceptance.
+
+## Online discovery and transit verification update
+
+For the planned discovery scope, the current implementation requires traveler selection of a destination time zone, and source availability limits results. US-25 recommendation fallback uses the first selected interest if Overpass is unavailable. NYC has one successfully tested local scheduled subway route; it is not realtime and does not cover all transport modes or cities. For US-26, three original Central Park catalog places remain without matched map coordinates. Planner travel gaps remain estimates and transit route results do not revalidate schedules. This records current limitations affecting FR-02, FR-10–12 and FR-19, not completion of their new acceptance criteria.
+
+## Automatic time-zone update
+
+FR-02 and NFR-03 now use an automatically resolved destination IANA time zone rather than requiring user selection. If resolution fails, the user receives an error rather than an invented default. The geographic lookup is an estimate for coordinates near time-zone boundaries. Existing saved-trip zones remain unchanged.
+
+## Requested travel and discovery refinements
+
+The team requests travel origin, date and earliest departure, and actual bus/flight combinations for Cornell and General trips; deduplicated attraction search; sourced attraction admission/hours; and functioning natural-language food requests. This impacts FR-02, FR-05, FR-11, FR-14, FR-15, FR-18 and FR-19. Actual intercity/flight combinations require source-supported schedules and availability not supplied by the existing application. The implementation must show this as unverified until real providers are integrated. Updated acceptance requires testing the requested end-to-end flows and no fabricated transit or attraction facts.
+
+## Online attraction detail lookup
+
+FR-11 and FR-19 require a bounded source lookup for available admission and opening-hours information when an online place is added. Display source and uncertainty; user confirmation is required before using reported hours. Missing data stays unknown. Online search and source availability do not guarantee complete or current details.
+
+## Optional intercity journey provider
+
+FR-05 and FR-19 are refined to permit a user-initiated query to an optionally configured free scheduled journey provider for bus/rail/flight combinations. Results must identify actual endpoints, source and schedule limitations. Credentials stay private. An API key is required and live fares, seats and schedule guarantees are not provided. An unavailable or uncovered journey is not fabricated.
+
+## Free journey credential refinement
+
+The user approved the free Trip Topology account. The application retrieves the journey access token from the local Keychain when configured, keeping credentials out of the browser and project files. Search results remain scheduled estimates with the previously documented limitations.
+
+
+## Validation, food and transit usability refinement
+
+FR-02 and FR-22 require actionable field-specific validation; FR-15 and FR-18 include recognizable food requests producing sourced daily suggestions or an explicit unavailable state. FR-19 transit results should be readable and preserve provider limitations. Suggestions are not scheduled visits or priced estimates.
+
+
+## Requested activity scheduling and availability warnings
+
+FR-02, FR-11, FR-14, FR-15 and FR-18 are affected: a place card warns when available source data shows that the place cannot fit the selected trip windows, and distinguishes unknown hours. A request for food should add sourced meal visits when the existing scheduling constraints and usable source hours permit; explain unscheduled days. Requests must not be silently represented as applied, and missing hours, prices and exceptions remain disclosed. This supersedes the previous food-links-only refinement.
+
+## Proposed submission-readiness requirements refinement · December 15, 2026
+
+**The team approved this scope December 15, 2026; approval is not evidence of implementation or acceptance.** The scope affects FR-02, FR-05, FR-09–12, FR-14–20 and FR-22, plus NFR-02–06 and the existing persistence, security and recovery obligations. Preserve previous requirements unless refined below.
+
+- A traveler can search outbound and return journeys independently with entered direction-specific date, origin/destination and earliest time. State when a source provides no applicable result and offer a useful fallback. Never promise fare, seats, booking or complete coverage.
+- Traveler-confirmed arrival and departure anchors, not unconfirmed provider estimates, constrain first/last sightseeing windows using the existing minimum buffers. Validate chronological, time-zone and overnight boundaries; display conflicts and ask the traveler how to adjust them. Do not silently change confirmed facts or saved plans.
+- Support inspectable model-assisted pace changes, adding an already source-identified place, and targeted single-day revisions. Show applied, unresolved and confirmation-required instructions. Validate each proposal, preserve unrelated days/anchors and protect the last saved version. Provide labeled structured fallback on model/tool failure.
+- Place selection and requested meals use source-supported hours, date windows, capacity, uniqueness and budgets. Clearly label unknown or unverified source facts and identify unscheduled requests. Map and transit displays distinguish routing guidance from validated itinerary feasibility.
+- Demonstrate the named local LLM's role and a real permitted tool interaction with observed evidence. Existing NFR performance, security, privacy, accessibility, resiliency and PBT targets are not relaxed; any failure, skipped check or incomplete benchmark is recorded honestly.
+
+
+## Approved grounded single-day revision refinement · December 15, 2026
+
+FR-15, FR-16 and FR-18 are refined: for a natural-language request to add an existing catalog or selected place to a saved itinerary, the local model must obtain a successful registered attractions result and propose only an ID returned in that request. The app must accurately identify tool outcomes and source evidence, distinguish unresolved requests and show a deterministic validated before/after preview. Failure to obtain or ground a result offers structured fallback, without saving changes. Existing FR-14 confirmation, FR-12 scheduling and NFR privacy, bounded execution and source-integrity obligations remain applicable. This is a scoped refinement, not a claim that arbitrary online discovery or all natural language is supported.
+
+
+## Model-first interface refinement · December 15, 2026
+
+FR-15/16 and FR-18: expose local-model planning prominently in the new-trip flow and offer a directly accessible day-specific assistant for saved trips, with supported examples and honest readiness, interpretation, tool and fallback status. Existing FR-12/14 validation and explicit confirmation, privacy and structured fallback requirements remain unchanged.
+
+
+## Proposed fuller-day requirements refinement · December 15, 2026
+
+**For team review; not implemented or tested.** FR-09 and FR-10 retain confirmed window, anchor and estimated travel rules; fuller coverage is measured only within that effective window. FR-11 and FR-12 are refined to schedule relevant, source-supported activities across available time where feasible, with disclosed pace-dependent discretionary breaks and a bounded search. The proposed functional design replaces the earlier fixed 2/3/4 limits with reviewed 4/5/6 safety bounds; those older limits remain current implementation behavior until approval and implementation. No activity, duration, hours or price may be fabricated to fill time.
+
+FR-13 and FR-14 are refined to distinguish a flexible meal/personal break from a sourced restaurant and the food allowance, expose unknown costs, and explain meaningful unscheduled gaps and supported limitations without claiming unsupported causes. A proposed 45-minute default break when the full 11:00–14:00 period is available may be adjusted or removed by the traveler. FR-17 requires a fuller-day revision preview with protected stops, unrelated dates and travel anchors retained, and explicit confirmation before saving. FR-15/16/18 retain bounded local-model tool use, truthful evidence and structured fallback. Existing NFR-02 bounded performance and NFR-04/05/06/11/13/14 accessibility, validation, security, resiliency and testing obligations remain in force; no target is relaxed.

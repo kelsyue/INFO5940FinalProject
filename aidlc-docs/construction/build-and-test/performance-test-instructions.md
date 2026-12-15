@@ -1,0 +1,3 @@
+# Performance tests
+
+Install and start the approved local Ollama model when authorized, then run `BRR_LIVE_MODEL=yes python -m pytest tests/integration/test_model_live.py` and `python scripts/benchmark.py --live`. Record all 20 generation and 20 revision cases, including fallback and failures. Each operation requires at least 19 valid results within 120 seconds and a 150-second hard limit. Record cold and saturated trials separately and measure direct reads against two seconds. The live benchmark is blocked because Ollama was not found. No performance target has been established by the isolated suite.

@@ -31,3 +31,6 @@ One video, presentation first, then a live laptop demo. Aim for six minutes per 
 - Record the model name, source dates, tested input, observed outcome and test summary location. Avoid secrets, session tokens, real bookings and private conversations.
 - If a step fails, follow the design correction workflow and rerun it. If unresolved, describe the limitation and show what actually works. Structured fallback alone cannot demonstrate model use.
 - Play the uploaded video signed out. Verify audible narration, readable UI and 5–7 minutes **per part**. Check the GitHub link signed out separately. One team member submits both links. Each student completes the individual peer evaluation.
+
+
+**Code Generation review.** The implementation and isolated checks are recorded in aidlc-docs/construction/u01/code. The live model, secured laptop setup and recorded demo still require verification. See docs/operator-guide.md and the coverage map.

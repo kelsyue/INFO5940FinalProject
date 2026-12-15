@@ -1870,3 +1870,256 @@ Remaining submission steps: commit and push, verify public GitHub access, and su
 **Context**: Step 5 awaits team answers. No choices assumed. No OS changes performed.
 
 ---
+
+## U01 Infrastructure Design — worksheet review and continuation
+**Timestamp**: 2026-12-14T05:14:40Z
+**User Input**: "We've answered all three questions in BigRedRoutes-Infrastructure-Design-Plan.md. Review our answers, let us know if we're missing anything, and continue with Construction."
+**User Input**: "continue from where we left off."
+
+**Worksheet answers in order**
+
+[Answer]: Use one local launcher to check the protected workspace, start Ollama if needed, verify Qwen3 4B, launch the app, and open the browser, while reusing any compatible running model service and stopping only processes the launcher started. Consolidating startup into a single repeatable command reduces operator error during demos, guarantees the required model and workspace checks run in order, and safely respects any pre-existing Ollama session.
+
+[Answer]: Store the encrypted workspace unlock secret in the current user’s macOS Keychain under local access controls, having the launcher request access and fail safely if declined. Leveraging macOS Keychain streamlines repeated demo launches while keeping the secret protected by native OS security boundaries and enforcing fail-closed behavior if authorization is denied.
+
+[Answer]: Bind strictly to https://localhost:8443 and exit with a clear port-in-use message if the port is unavailable, leaving the conflicting process untouched. Fixing a single loopback origin keeps certificate trust, allowed-origin rules, and browser security checks completely deterministic for the MVP without adding extra configuration paths or test cases.
+
+**AI Response**: Confirmed A/A/A by content. All choices include rationale. One launcher reuses compatible Ollama and owns only its children. Keychain denial blocks workspace access. The sole browser origin is https://localhost:8443 with no port fallback. Reconciled the earlier split-port illustration. No functional scope change, stage approval or OS authorization inferred.
+**Context**: All three decisions resolved. Generate both U01 artifacts. No separate shared infrastructure across units.
+
+---
+
+## U01 Infrastructure Design — approval requested
+**Timestamp**: 2026-12-14T05:15:41Z
+**AI Response**: Created infrastructure-design.md and deployment-architecture.md. Verified three exact responses, 15 component mappings, 10 planned checks, 40 rule references, links and table structure. No runtime tests, installation or benchmark performed.
+**Approval prompt**: Request Changes — revise the infrastructure design, or Continue to Next Stage — approve Infrastructure Design and proceed to Code Generation planning.
+**Context**: Team approval pending. The code plan requires separate approval before implementation.
+
+---
+
+## U01 Infrastructure Design — team approval
+**Timestamp**: 2026-12-14T05:17:03Z
+**User Input**: "We've reviewed and approved the Infrastructure Design. Proceed to Code Generation and prepare the detailed implementation plan."
+**AI Response**: Recorded explicit approval of infrastructure-design.md and deployment-architecture.md. Entered Code Generation Part 1 for the single greenfield unit. No approval of implementation inferred.
+**Context**: The current checkout contained committed README conflict markers around a test placeholder and conflicting milestone headings. Retain the final-project heading when synchronizing the workflow status.
+
+---
+
+## U01 Code Generation Part 1 — full plan approval requested
+**Timestamp**: 2026-12-14T05:20:01Z
+**AI Response**: Prepared [the complete implementation plan](construction/plans/u01-code-generation-plan.md). Checked 39 sequential steps, 170 distinct paths (163 new, seven updates), 24 stories with 72 source criteria, 17 public surface entries, 15 component property groups and 10 infrastructure checks. Reconciled the conflicted README heading with the final milestone. Plan review only. No implementation or product test run.
+**Approval prompt**: Do you approve the full 39-step U01 Code Generation plan and its sequence, or would you like changes before implementation?
+**Context**: Await explicit team approval before starting Step 1. A later code review is separate from this decision.
+
+---
+
+## U01 Code Generation — explicit approval
+**Timestamp**: 2026-12-14T05:22:39Z
+**User Input**: "We've reviewed and approved the complete 39-step Code Generation plan. Proceed with implementation and make sure we meet all the requirements on the rubric."
+**AI Response**: Approved sequence recorded. Starting Part 2. No OS configuration or publication inferred.
+---
+
+## U01 TCAT permission review
+**Timestamp**: 2026-12-14T05:28:52Z
+**User Input**: "Yes — use the public TCAT feed locally, without redistributing it"
+**AI Response**: Local qualification only. No archive or derived schedule distributed.
+---
+
+## U01 Code Generation review requested
+**Timestamp**: 2026-12-14T17:50:20Z
+**AI Response**: Generated code and preliminary checks are summarized in construction/u01/code/generation-summary.md. Team code approval is pending before Build and Test. No Operations approval inferred.
+---
+
+## U01 code review approval
+**Timestamp**: 2026-12-14T17:51:06Z
+**User Input**: "We've reviewed and approved the generated code. Proceed to Build and Test and address any issues you find."
+---
+
+## U01 Build and Test results
+**Timestamp**: 2026-12-14T17:51:29Z
+**AI Response**: Automated build, tests and coverage passed as documented in construction/build-and-test/build-and-test-summary.md. Live Ollama and real-device security and accessibility checks remain unverified.
+---
+
+## Laptop validation follow-up
+**Timestamp**: 2026-12-14T17:53:53Z
+**User Input**: "Please address the remaining Build and Test gaps, including installing Ollama and verifying the app on this laptop, so we can meet the rubric."
+**AI Response**: Installed signed Ollama and qwen3:4b. Model runner, disk image provisioning and privileged audit setup encountered environment restrictions. See Build and Test summary for actual outcomes.
+---
+
+## Mounted workspace and model fixes
+**Timestamp**: 2026-12-14T20:35:13Z
+**User Input**: Reported mounted image verification failure and model probe failure. Requested fixes.
+**AI Response**: Corrected mounted-image verification and tool-call metadata handling, verified live model probe and added guarded workspace resume. Real macOS resume and protected audit remain pending.
+---
+
+## Documentation alignment
+**Timestamp**: 2026-12-14T23:01:38Z
+**User Input**: "Align the existing documents with any change we have made post contructing them"
+**AI Response**: "Updated implementation, design, requirements, stories and build status to record later changes and their verification limits."
+**Context**: Post-Construction documentation alignment. Earlier approvals remain historical.
+
+---
+
+## Location photography update
+**Timestamp**: 2026-12-14T23:06:36Z
+**User Input**: "Yes, the requirement and story updates match what we intended. Please continue adding accurate pictures for the remaining locations."
+**AI Response**: "Recorded approval and added distinct credited local photographs for remaining catalog venues."
+**Context**: Post-Construction interface improvement.
+
+---
+
+## Startup change approval
+**Timestamp**: 2026-12-14T23:11:26Z
+**User Input**: "Yes, I approve those tradeoffs for the demo laptop. Please continue with the changes."
+**AI Response**: "Implemented automatic browser credential exchange and reuse of the mounted workspace, and updated the design and requirements notes."
+**Context**: User approved the local browser credential exposure and persistent mount tradeoffs.
+
+---
+
+## Online discovery and transit design change
+**Timestamp**: 2026-12-14T23:43:29Z
+**User Input**: "Proceed with your recommended next steps. p*lease update the design document to reflect the fix. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated."
+**AI Response**: "Updated the functional design and affected requirements, stories, vision, technical environment and state. No implementation or test success is claimed."
+**Context**: Team selected free-source discovery and transit direction.
+
+---
+
+## Online discovery implementation progress
+**Timestamp**: 2026-12-14T23:47:03Z
+**User Input**: "*The design has been updated. Please re-run code generation for the affected files only. please give a markdown for the new handoff in case we run out of credit midway through this code generation first.&#x20;*"
+**AI Response**: "Created a handoff and code-generation plan, began provider adapters and labeled directions links, and recorded tests and incomplete work."
+**Context**: Implementation in progress; no release switched.
+
+---
+
+## Discovery code generation continuation
+**Timestamp**: 2026-12-14T23:55:22Z
+**User Input**: "continue with the code generation"
+**AI Response**: "Implemented bounded provider responses, discovery authorization tests and a local interest-based recommendation carousel. Recorded tests and remaining work."
+**Context**: Code generation remains incomplete.
+
+---
+
+## Online code generation continuation
+**Timestamp**: 2026-12-15T00:02:10Z
+**User Input**: "Continue the code generation and finish connecting online destinations and attractions, the map, and in-app transit. You do not need to worry about the handoff anymore"
+**AI Response**: "Connected online place snapshots, user-selected time zones and a map; added an optional local transit adapter, tested the checkout and staged the release. Real transit data and browser verification remain outstanding."
+**Context**: Implementation and Build and Test in progress.
+
+---
+
+## NYC transit data permission
+**Timestamp**: 2026-12-15T00:04:45Z
+**User Input**: "Yes, use the MTA feed"
+**AI Response**: "Downloaded the public MTA regular subway GTFS for local evaluation after describing its terms; the observed calendar spans November 1, 2026 through May 15, 2027. Building a local routing graph, with actual route validation pending."
+**Context**: User approved MTA feed access and associated terms for the NYC transit pilot.
+
+---
+
+## Online discovery and NYC transit continuation
+**Timestamp**: 2026-12-15T00:17:27Z
+**User Input**: "continue"
+**AI Response**: "Verified a local NYC scheduled subway route, added and tested a bounded recommendation fallback, reran tests and recorded remaining limitations."
+**Context**: Code generation and Build and Test continuation.
+
+---
+
+## Time-zone and map travel refinements
+**Timestamp**: 2026-12-15T00:33:30Z
+**User Input**: "get rid of the destination time zone selection" and "put the transit option for traveling to each location here not within the day."
+**AI Response**: "Implemented offline automatic time-zone detection, moved inter-stop travel options below the map, updated affected design and requirements, and ran tests."
+**Context**: User-requested interface and planning refinements.
+
+---
+
+## Travel and model feedback
+**Timestamp**: 2026-12-15T02:55:33Z
+**User Input**: "Fix these things: User should tell it the days we are travelling from Ithaca (in Cornell Mode, or a different location if not), what time we are available to start travelling from, and the location we want to go to. It should find the combination of bus and flight path needed for the trip. Don’t show the same attraction twice if searched for in must see (ie I looked up high line and it appeared twice). Look for admission information (i.e the highline has no time or price so it could have been added anywhere if it was a must see). Does the anything else actually add anything actually work? I asked for food suggestions for every day and got the message Model unavailable · structured fallback · 8 scheduled visits across 3 day(s) Text could not be verified. Review fields and retry without text"
+**AI Response**: "Implemented travel input fields, duplicate filtering, sourced High Line admission, daily food suggestions and model probe/repair improvements. Real bus/flight combinations and general admission lookup remain outstanding."
+**Context**: User-requested feedback and partial implementation, with limits reported.
+
+---
+
+## Attraction and journey continuation
+**Timestamp**: 2026-12-15T03:00:19Z
+**User Input**: "Please finish the remaining parts so the app finds bus and flight combinations and automatically looks up admission prices and hours for attractions."
+**AI Response**: "Implemented OSM detail retrieval and an optional scheduled journey adapter. Live attraction data was checked, but the journey service requires a key and has not been tested live."
+**Context**: User-requested completion, with provider access and source limits outstanding.
+
+---
+
+## Free journey provider authorization and verification
+**Timestamp**: 2026-12-15T03:51:39Z
+**User Input**: "Use only free sources and keep unavailable flights clearly labeled"; "Yes, create the free account"; "continue"
+**AI Response**: "Created an anonymous free provider identity, stored credentials in Keychain, tested a live covered multimodal route and an empty Ithaca route, and retained explicit schedule limitations."
+**Context**: Provider account and live journey verification.
+
+---
+
+---
+
+## Submission-readiness design and upstream review
+**Timestamp**: 2026-12-15T05:23:31Z
+**User Input**: "address the highest priority improvements. scope out an improved app that will satisfy the rubric requirements and provide a useful user experience. Review the design and help me understand where this needs to be addressed."
+**User Input**: "Please update the design documents to reflect these fixes. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated."
+**AI Response / Actions**: Updated U01 functional and logical design for separately researched outbound/return travel, explicitly confirmed schedule anchors, bounded and inspectable LLM changes, source-supported place and food scheduling, usability and acceptance evidence. Reviewed and updated affected requirements, user stories, vision and technical environment. These are proposed refinements for team review; no new approval, implementation, test result or Build and Test completion is inferred.
+
+---
+
+---
+
+## Submission-readiness design approval and affected-file generation
+**Timestamp**: 2026-12-15T05:25:01Z
+**User Input**: "we approve. Please re-run code generation for the affected files only."
+**Context**: The user approved the proposed design and explicitly instructed affected-file code generation. Existing original code-generation plan approval remains historical; no separate approval response to a new plan is inferred.
+
+---
+
+---
+
+## Submission-readiness affected-file generation results
+**Timestamp**: 2026-12-15T05:28:25Z
+**AI Response / Actions**: Implemented separate outbound and return searches, explicit source-labeled travel anchors, buffered windows and preview, model change review and protected single-day place addition. Updated affected operator and code summaries. Frontend build and 21 frontend tests passed; Python suite passed 85 with two skipped. Candidate-design-21 local HTTPS liveness returned 200. A real local relaxed-pace interpretation took 43.3 seconds and returned no tool calls despite an explicit request to use a tool. Live return-provider coverage, full journey snapshot persistence, browser/fresh-laptop acceptance, full benchmark and Build and Test approval remain open. No approval or unobserved success is inferred.
+
+---
+
+
+## Grounded model revision approval · December 15, 2026
+**User Input**: "We approve this direction. Please update the design first, check and notify us of any impacts to requirements and user stories, then proceed with affected-file code generation and Build and Test."
+**Actions**: Recorded approved functional and logical design first. Identified and notified the user of impacts to model interpretation, tool use and revision requirements and stories; updated those records and the affected-file plan. Implementation and test results remain to be recorded.
+
+
+## Grounded revision generation and checks · December 15, 2026
+**User Input**: "continue"
+**Actions**: Implemented a narrow local model tool-grounded saved-day addition, validated returned IDs, exposed honest tool/source status and a structured selector, and retained confirmation and deterministic revision. Documented the no-argument lookup refinement and notified the user that it refines the already affected requirements and stories. Frontend build and 21 tests passed; full backend suite passed 87 with two skipped and one warning after a sandbox socket failure was rerun with permission. A real synthetic Qwen trial successfully called attractions, chose a returned place after one repair and produced a validated diff in 43.3 seconds; preceding trials did not call a tool and safely fell back. Browser acceptance, save/reopen and the full benchmark remain open. See Build and Test summary. No Operations approval is inferred.
+
+
+## Model-first interface continuation · December 15, 2026
+**User Input**: "Make the website have a much larger focus on the LLM"
+**Action**: Documented a prominent local-model new-trip and saved-day revision interface before generation. Checked and updated affected FR-15/16/18 and US-03/15/17/18/23; existing deterministic validation, source, confirmation, privacy and fallback obligations remain.
+
+
+## Model-first interface implementation · December 15, 2026
+**Actions**: Implemented prominent local-model planning and saved-day revision controls, with readiness, examples and confirmation/fallback guidance. Frontend build and 24 tests passed; five targeted backend model/grounding tests passed. The design refinement affects the previously identified FR-15/16/18 and US-03/15/17/18/23; no additional requirement or story impact identified. Browser visual acceptance, full benchmark and prior gaps remain open.
+
+
+## Fuller-day design and upstream impact review · December 15, 2026
+**User Input**: "Please update identified documents to reflect this fix. Then check whether any upstream documents, such as the requirements or user stories, also need to be updated"
+**Actions**: Updated functional and logical design first for usable-window coverage, proposed revised pace bounds/rest intervals, flexible meal/personal breaks, honest gaps, bounded search and protected revision. Checked and notified the user of upstream impacts, then refined FR-09–14/17 and US-04/10–13/15 while retaining FR-15/16/18 and US-17/18 safeguards. Proposal awaits team review; no code, test pass or new approval is implied.
+
+
+## Fuller-day design approval · December 15, 2026
+**User Input**: "We've approve. Please re-run code generation for the affected files only."
+**Actions**: Recorded approval and scoped generation plan. Documented compatibility, interval and bounded-search choices before implementation. These refine the previously notified FR-09–14/17 and US-04/10–13/15 impacts; no additional upstream impact identified.
+
+
+## Fuller-day affected-file generation checks · December 15, 2026
+**Actions**: Implemented bounded fuller-day planning and deterministic validation, labeled meal/pace breaks and gaps, optional typed local-model fuller-day intent, and legacy-compatible explicit day preview/save. The design clarification and affected FR-09–14/17 and US-04/10–13/15, with FR-15/18 and US-17/18 for the typed intent, were communicated; no additional requirement or story was identified. Frontend build and 24 tests passed; Python suite 95 passed, two skipped, one deprecation warning. One synthetic API preview/save/reopen test passed. Live model intent, browser acceptance, restaurant live-source handling and full benchmark remain open. Bounded search is not exhaustive; see Build and Test.
+
+
+## Fuller-day Build and Test execution · 2026-12-15T06:31:07Z
+**User Input**: "we approve and move onto build and test remains"
+**Build Status**: Frontend production build succeeded.
+**Test Status**: 24 frontend passed. Backend 95 passed, two skipped, one deprecation warning. Live Qwen registered-tool probe passed in 9.80 seconds. Focused API preview/confirmation/save/reopen integration passed during code generation.
+**Files Generated**: None in this execution. Results appended to construction/build-and-test/build-and-test-summary.md.
+**Remaining**: 40-case NFR-02 benchmark and browser/device acceptance remain unverified. Build and Test stays open pending review. Operations not started.

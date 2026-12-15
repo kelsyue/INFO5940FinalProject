@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+pythonpath=["src",".","tests"]
+testpaths=["tests"]
+addopts="--import-mode=importlib"
+[tool.ruff]
+target-version="py311"
+line-length=100

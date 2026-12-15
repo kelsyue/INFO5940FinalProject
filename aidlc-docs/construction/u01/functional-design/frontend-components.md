@@ -28,3 +28,35 @@ Routes below are relative to /api/v1. All private calls require a valid session.
 - Announce job and receipt changes in a polite live region. Reserve immediate alerts for blocking failures. Dialogs name the affected trip or all trips, focus Cancel first, contain focus, support Escape and return focus to the trigger or next remaining heading. No destructive action occurs on dismissal.
 - A 401 clears private views, 403 blocks the action, 404 avoids disclosing other owners, 409 offers reload without overwrite, 422 highlights inputs, 429 offers manual retry and 503 explains the unavailable capability. Never disclose stack traces or private paths. Decline stale responses by generation even if they arrive successfully.
 - Verify keyboard and screen-reader navigation, narrow layouts and zoom. Reflow diffs as labeled Before and After blocks. Keep warnings and controls reachable without hover, color or horizontal scrolling.
+
+## Planned online discovery and transit change
+
+The [online discovery and transit design](online-discovery-and-transit.md) supersedes the fixed city selector and local-only discovery portions above for this planned change. It covers destination and must-see search, interest recommendations, an accessible map, transit legs and fallback. These features are not yet implemented.
+
+## Destination and travel controls refinement
+
+Place destination search in the Destination field at the top of trip details, retain quick choices for the two bundled cities and keep the destination time-zone confirmation there. Present the separate must-see search without calling it online, while retaining a clear source/privacy notice. Group in-app transit and external transit and walking directions together for each successive itinerary stop. Existing route-availability and estimate warnings remain. This changes presentation of US-25 and US-26 and adds no new requirements or stories.
+
+## Travel options beside the map
+
+Place inter-stop transit lookup and external travel links in the map section after the map and place list, grouped by itinerary day. Do not put these controls inside the day cards or imply a connection between different days. The first stop of each day has no assumed origin. Existing US-26 and related routing requirements remain unchanged.
+
+## Proposed submission-readiness design · December 15, 2026
+
+**Design approved December 15, 2026; browser acceptance remains pending.** Trip details retains the uncluttered destination search, quick picks, interests, must-see cards, readable field-specific errors and automatically determined destination time zone. Show date-specific known conflicts or unknown availability on place cards; never use color alone. Retain existing responsive navigation, map, images and source attributions.
+
+JourneyPanel presents distinct outbound and return searches, direction-specific endpoints/date/earliest time, loading and unavailable states, provider provenance, and route cards with dates, local time zones and leg details. A separate explicit action confirms applicable arrival/departure anchors; show derived sightseeing windows and any conflict before replanning. Map-level transit stays grouped by day and clearly labels estimated versus validated travel. Selection is not a purchase or seat confirmation.
+
+Show an interpretation review for supported free-text changes, including applied, unresolved and confirmation-required items. A revision view displays before/after changes and unchanged days; preserve existing saved state until confirmed. Provide text status, accessible names, keyboard operation and focus management for search results, route choice, confirmations and errors. Test loading, no results, unsupported hours, unknown prices, source outage, model fallback, cross-midnight travel and narrow/zoomed layouts.
+
+
+## Model-first planning interface · December 15, 2026
+
+Present the local Qwen assistant prominently at the beginning of new-trip planning, with a visible instruction field, supported examples, local-model status and clear explanation that dates, budgets and other structured fields remain the source of confirmed constraints. The text is interpreted only when the traveler submits the existing planning form; deterministic food handling must not be labeled as a Qwen action.
+
+On a saved itinerary, expose a visible assistant revision form outside the collapsed trip-details panel, with day selection and a supported example for adding an existing catalog or selected place. Reuse the existing revision job, grounded tool requirements, deterministic checks, preview, fallback and explicit save confirmation. Keep structured revision controls available in trip details. Display actual model/tool status and evidence rather than claiming successful model use in advance. This is not a general chatbot or promise of arbitrary instructions.
+
+
+## Proposed fuller-day presentation · December 15, 2026
+
+Show the effective sightseeing window, scheduled activities, estimated transit, clearly labeled meal/personal and discretionary breaks, and meaningful uncovered intervals in each day. Explain when a day cannot be filled and offer concrete choices such as adding interests, confirming venue hours or changing pace/window when applicable; do not claim an unsupported cause. Provide a clear break preference and disclose its default. Allow an existing-day fuller-afternoon request through the assistant and structured controls, with a before/after preview, source status, protected-state disclosure and explicit save confirmation. Make controls and warnings keyboard accessible; retain the structured model-offline path.

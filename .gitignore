@@ -20,3 +20,13 @@ dist/
 # Do not commit downloaded third-party GTFS feeds without license review.
 raw-gtfs/
 *.gtfs.zip
+.hypothesis/
+.ruff_cache/
+*.pem
+*.key
+*.dmg
+*.sparseimage
+*.sqlite*
+*.jsonl
+*.tsbuildinfo
+coverage/

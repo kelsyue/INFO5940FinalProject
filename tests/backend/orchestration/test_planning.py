@@ -1,0 +1,63 @@
+import time
+from tests.backend.strategies import trip
+from backend.contracts.operations import Generate
+from backend.orchestration.planning import run
+from backend.model.gateway import Gateway
+
+
+def test_outage():
+    for t in [trip(), trip(city="NYC", mode="Cornell", campus="Central")]:
+        for text in ["art", ""]:
+            result = run(
+                Generate(trip=t, text=text), Gateway(), time.monotonic() + 5, lambda: False
+            )
+            assert result["pending"] == bool(text)
+            assert bool(result["plan"].evidence["links"]) == (t.mode == "Cornell")
+
+
+def test_typed_model_both_cities():
+    from backend.tools.schemas import Proposal
+
+    for t in [trip(), trip(city="NYC", mode="Cornell", campus="Central")]:
+        responses = iter(
+            [
+                {"tool_calls": [{"function": {"name": "validate", "arguments": {}}}]},
+                {"content": Proposal(trip=t).model_dump_json()},
+            ]
+        )
+        g = Gateway(lambda *args: {"message": next(responses)})
+        g.ready = True
+        result = run(
+            Generate(trip=t, text="Check my constraints"), g, time.monotonic() + 10, lambda: False
+        )
+        assert (
+            result["pending"] and result["tools"] == ["validate"] and result["mode"] == "Local Qwen"
+        )
+
+
+def test_model_cannot_replace_destination():
+    from backend.tools.schemas import Proposal
+    original = trip()
+    changed = original.model_copy(update={"city": "NYC" if original.city == "DC" else "DC"})
+    g = Gateway(lambda *args: {"message": {"content": Proposal(trip=changed).model_dump_json()}})
+    g.ready = True
+    result = run(Generate(trip=original, text="change city"), g, time.monotonic() + 10, lambda: False)
+    assert result["plan"].trip.city == original.city
+    assert "fallback" in result["mode"]
+
+
+def test_daily_food_request_enables_suggestions_without_claiming_model_use(monkeypatch):
+    monkeypatch.setattr("backend.orchestration.meals.add_food", lambda t, p: (t.model_copy(update={"food_suggestions": True}), []))
+    result = run(Generate(trip=trip(), text="food suggestions for every day"), Gateway(), time.monotonic() + 10, lambda: False)
+    assert result["food_suggestions"] and result["mode"] == "Structured"
+    assert not result["pending"]
+
+
+def test_food_suggestions_without_daily_word_and_negation(monkeypatch):
+    monkeypatch.setattr("backend.orchestration.meals.add_food", lambda t, p: (t.model_copy(update={"food_suggestions": True}), []))
+    for text in ("food suggestions", "Find restaurants", "suggest a meal"):
+        result = run(Generate(trip=trip(), text=text), Gateway(), time.monotonic() + 10, lambda: False)
+        assert result["plan"].trip.food_suggestions
+        assert not result["pending"]
+    result = run(Generate(trip=trip(), text="no food suggestions"), Gateway(), time.monotonic() + 10, lambda: False)
+    assert not result["plan"].trip.food_suggestions

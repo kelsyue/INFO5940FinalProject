@@ -1,0 +1,1 @@
+{"type":"object","required":["schema","files"],"additionalProperties":false,"properties":{"schema":{"const":1},"files":{"type":"object","additionalProperties":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}}
