@@ -3962,3 +3962,38 @@ commit and push to kels-version, then merge into main and push.
 **Context**: U01 Code Generation and Build and Test review. No Operations or benchmark qualification implied.
 
 ---
+
+
+## README verification and script comparison request
+**Timestamp**: 2026-12-16T06:10:44Z
+**User Input**: Through AI-DLC v1.0.1, documentation only: update the README verification
+section to match the committed code, latest test results and recorded
+approvals, keeping the benchmark as not passed. Change the sample trip to a
+future date after checking it works with our data and model. Check the
+presentation and demo scripts against the current interface and list
+mismatches. Show me the diff before committing. Record this verbatim.
+**AI Response**: Started a documentation-only comparison of the committed code, recorded approvals and test evidence, and a synthetic future-date local model check. Will show the README and audit diff without committing.
+**Context**: U01 documentation reconciliation; benchmark remains not passed; no new code or Build and Test approval inferred.
+
+---
+
+
+## README verification and current-script comparison — review pending
+**Timestamp**: 2026-12-16T06:12:15Z
+**AI Response / Actions**: Updated the README sample from December 15, 2026 to January 9, 2027 and replaced stale verification status with the recorded approvals and latest 46 frontend/119 Python test results and outstanding checks. On December 16, a synthetic General D.C. architecture/Balanced one-day future-date trip was created and saved via the actual FastAPI TestClient; local Qwen called attractions successfully, produced a feasible museum preview in 37.2 seconds, and confirmation/save/reopen returned an exact preview match with the museum present. Source hours were drawn from the bundled catalog checked December 14; future live opening hours and browser trust were not independently verified. NFR-02 remains blocked and not passed. No application code changed.
+
+Compared `reports/presentation-script.md` and `reports/chrome-demo-script.md` with current frontend source and the future sample. The scripts describe the earlier December 15 recording, not the future-date example; a retake must not describe the old date as future. They assume two successful attractions calls and the old recording’s timing; this current test had one successful attractions call and 37.2 seconds, so narration must match whichever recording is actually shown. Current UI organizes Explore, My Itinerary and Saved alongside a persistent map and uses Review & save / Review & save trip labels, while the old script does not describe that navigation. The current UI presents readable proposed-change labels rather than raw internal names; retake cues need checking against the actual rendered release. The tested future scenario’s deterministic baseline and revised stop times matched the listed four/five-stop schedule, but this is not a promise for other dates or a rendered-browser verification. Existing historical script claims may remain accurate for the earlier recording; neither video nor slides were inspected.
+**Review prompt**: Review the README and audit diff and the listed script differences before any commit.
+**Context**: Documentation-only U01 reconciliation; no new code, user approval, benchmark pass, commit, push or Operations inferred.
+
+---
+
+
+## README documentation review and publication request
+**Timestamp**: 2026-12-16T06:14:29Z
+**User Input**: I reviewed the README diff. Commit README.md and aidlc-docs/audit.md, push to
+kels-version, merge into main and push.
+**AI Response**: Recorded the user’s review and requested publication of the README and audit changes to kels-version followed by a merge and push to main. No new product, code or Build and Test approval is inferred.
+**Context**: U01 documentation reconciliation.
+
+---
