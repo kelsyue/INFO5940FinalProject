@@ -3804,3 +3804,53 @@ Show me the numbered plan and stop for approval. Record this message verbatim.
 **Context**: U01 Construction Code Generation planning; stop before code generation.
 
 ---
+
+
+## U01 model reliability — plan approval with changes
+**Timestamp**: 2026-12-16T05:23:45Z
+**User Input**: I approve this plan and sequence with these changes:
+- Skip step 4 and all optional items. Keep the existing honest "could not fit"
+  message and record this as a limitation.
+- Step 3: only show clear queued, running, success and failure states. Record
+  timings, but don't spend extra time tuning speed.
+- Before changing anything, make a local checkpoint commit of the current work,
+  labeled "pending review". Don't push. This is not an approval of that code.
+- If creation isn't passing by 3 PM, stop, show me the results and options,
+  including how to return to the checkpoint.
+- If design updates require a requirements or scope change, ask me right away.
+**AI Response**: Recorded explicit approval with the stated changes. Created checkpoint a790611 before modifying files, with pending-review label. Skip constraint-explanation work and optional items; retain the honest could-not-fit message. Show only queued, running, success and failure, record timing without extra tuning. Stop at 3 PM America/New_York if creation is not passing and provide checkpoint recovery options. Ask immediately if design work requires a requirements or scope change. No code or Build and Test acceptance or push is inferred.
+**Context**: U01 Code Generation planning approval.
+
+---
+
+
+## U01 model reliability — implementation and review evidence
+**Timestamp**: 2026-12-16T05:31:41Z
+**AI Response / Actions**: Completed the approved reduced scope after local checkpoint a790611. Updated design without changing requirements or scope; implemented bounded schema-based model preference proposals with server-owned protected fields, first-response truncation handling and explicit queued/running/success/failure status. The user-directed step 4 and all optional items were skipped; the existing honest could-not-fit message is unchanged. An intermediate model trial returned unrelated preferences; after clarifying the generic extraction instruction, the final five identical synthetic creation trials succeeded 5/5 with no unrequested or protected changes and exact confirm/save/reopen equality, in 1.04, 1.03, 1.03, 1.03 and 1.03 seconds (one model call each). Five synthetic grounded revisions succeeded 5/5 with original saved plans unchanged before confirmation, no protected-field changes and exact confirm/save/reopen equality, in 36.19, 24.97, 25.08, 24.93 and 24.96 seconds (three calls each). The first creation diagnostic prior to this final gate also returned no change; it is not included in the five final trial results. These identical warm-model trials do not establish broad reliability or the full NFR benchmark. The production build passed; 41 frontend and 119 backend tests passed, with two optional live feed/model skips and one deprecation warning. Full benchmark, broader accessibility, fresh-Mac, restore and rendered browser checks remain open.
+**Review prompt**: Please inspect the generated code and evidence and request changes or explicitly approve the generated code as a separate decision. This is not final Build and Test approval.
+**Context**: U01 Code Generation; no code acceptance, final Build and Test approval, push or Operations inferred.
+
+---
+
+
+## Local review candidate staged
+**Timestamp**: 2026-12-16T05:33:23Z
+**User Input**: Prepare a release from the current code and give me the exact commands to
+switch to it and launch. Don't commit, push or record approvals.
+**AI Response / Actions**: Built the frontend and staged candidate-model-review-20261216-003303 in the local BigRedRoutes releases directory. Verified its manifest and that all 113 release files match the current checkout. The previously active release remains selected. Provided manual switch and launch instructions. No commit, push, switch, launch or approval was performed or inferred.
+**Context**: U01 code review candidate; generated-code and Build and Test decisions remain pending.
+
+---
+
+
+## U01 model reliability — generated-code approval
+**Timestamp**: 2026-12-16T05:37:39Z
+**User Input**: I ran the new release and saw creation work: "make a relaxed fun plan". I have
+not verified that the AI understood "fun". I approve the generated code for the
+model reliability change. This does not approve Build and Test.
+Record this verbatim. Check for secrets, then commit and push to kels-version.
+Don't force push or merge. Tell me the commit ID.
+**AI Response**: Recorded the user’s explicit approval of the model reliability generated code and their observation that creation worked; understanding of “fun” remains unverified. Build and Test approval is not granted. The user requested a secret check and a normal commit and push to kels-version without merging or force pushing.
+**Context**: U01 Code Generation review; final Build and Test remains pending.
+
+---

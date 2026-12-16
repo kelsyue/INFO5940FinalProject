@@ -62,3 +62,7 @@ The keep list accepts up to six distinct IDs drawn from the selected day. A requ
 
 ## Compound instruction review — implementation review
 A result retains the original request in request-local job output, displays known proposed or considered effects, and lists text portions whose interpretation has not been exhaustively verified. Splitting is heuristic, not proof of intent or completeness; the whole original remains visible. Confirmation, grounding, fallback and protected saved-state boundaries remain.
+
+
+## Creation preference proposal — approved continuation design
+The local model proposes only supported preference fields, using a bounded typed response. The server applies validated, explicit suggestions to the existing trip copy; destination, dates, budget, party, confirmed windows and other protected fields remain unchanged. Show the proposal and unresolved original request for explicit review. Invalid, truncated, unavailable and unverified responses remain labeled and do not change stored plans. The existing could-not-fit message remains unchanged. This implements existing FR-15/18 and US-03/17/18; it does not alter requirements or scope.

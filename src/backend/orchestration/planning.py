@@ -84,7 +84,9 @@ def run(req, gateway, until, cancel, base=None):
         try:
             if not gateway.ready:
                 raise OSError()
-            if base and re.search(r"\b(add|include|visit)\b", req.text, re.I):
+            if not base:
+                reply, repairs = gateway.interpret_preferences(req.text, reg, cancel)
+            elif re.search(r"\b(add|include|visit)\b", req.text, re.I):
                 reply, repairs = gateway.interpret_addition(req.text, reg, cancel)
             else:
                 reply, repairs = gateway.interpret(req.text, reg, cancel)
@@ -103,11 +105,8 @@ def run(req, gateway, until, cancel, base=None):
                     update=dict(target=reply.target, cheaper=reply.cheaper, count=reply.count, add=reply.add, fill=reply.fill)
                 )
             else:
-                proposed = reply.trip
-                # Only these fields are suggestions. New contract fields stay locked by default.
-                preferences = {"pace", "interests", "ranking"}
-                if proposed.model_dump(exclude=preferences) != t.model_dump(exclude=preferences):
-                    raise ValueError("Structured trip constraints changed")
+                # Only explicitly returned, schema-validated preference fields can change.
+                proposed = type(t).model_validate(t.model_dump() | reply.model_dump(exclude_none=True))
                 venues = for_trip(proposed)
                 p = plan(proposed, venues, lookup(proposed), v, until, cancel)
                 changes = compare(plan(t, for_trip(t), refs, v), p)

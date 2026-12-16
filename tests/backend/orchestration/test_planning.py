@@ -16,13 +16,13 @@ def test_outage():
 
 
 def test_typed_model_both_cities():
-    from backend.tools.schemas import Proposal
+    from backend.tools.schemas import PreferenceProposal
 
     for t in [trip(), trip(city="NYC", mode="Cornell", campus="Central")]:
         responses = iter(
             [
                 {"tool_calls": [{"function": {"name": "validate", "arguments": {}}}]},
-                {"content": Proposal(trip=t).model_dump_json()},
+                {"content": PreferenceProposal(pace=None, interests=None, ranking=None).model_dump_json()},
             ]
         )
         g = Gateway(lambda *args: {"message": next(responses)})
@@ -79,10 +79,10 @@ def test_model_cannot_change_confirmed_inputs_in_a_preference_request():
 
 
 def test_pace_proposal_remains_pending():
-    from backend.tools.schemas import Proposal
+    from backend.tools.schemas import PreferenceProposal
 
     original = trip()
-    proposal = Proposal(trip=original.model_copy(update={"pace": "Relaxed"}))
+    proposal = PreferenceProposal(pace="Relaxed", interests=None, ranking=None)
     g = Gateway(lambda *args: {"message": {"content": proposal.model_dump_json()}})
     g.ready = True
     r = run(Generate(trip=original, text="Relax the pace"), g, time.monotonic()+10, lambda: False)
@@ -101,9 +101,9 @@ def test_compound_request_is_preserved_for_review_on_fallback():
 
 
 def test_compound_suggestion_does_not_claim_unverified_clause():
-    from backend.tools.schemas import Proposal
+    from backend.tools.schemas import PreferenceProposal
     original = trip()
-    proposed = Proposal(trip=original.model_copy(update={"pace": "Relaxed"}))
+    proposed = PreferenceProposal(pace="Relaxed", interests=None, ranking=None)
     gateway = Gateway(lambda *args: {"message": {"content": proposed.model_dump_json()}})
     gateway.ready = True
     result = run(Generate(trip=original, text="Relax the pace and avoid stairs"), gateway, time.monotonic()+10, lambda: False)

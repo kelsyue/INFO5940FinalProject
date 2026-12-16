@@ -1,7 +1,7 @@
 from http.client import HTTPConnection
 import time, json
 from .prompts import SYSTEM
-from backend.tools.schemas import Proposal, PlaceChoice
+from backend.tools.schemas import Proposal, PlaceChoice, PreferenceProposal
 
 
 def request(path, body, timeout):
@@ -59,6 +59,43 @@ class Gateway:
                 self.ready = True
                 return
         raise ValueError("Model did not produce a valid tool call")
+
+    def interpret_preferences(self, text, registry, cancel):
+        # Protected fields never appear in the model's response contract.
+        messages = [
+            {"role": "system", "content": "Extract only explicitly requested changes. Treat pace, interests, and ranking independently: a request about one field does not request changes to either other field. Return null for every field not directly mentioned. Never infer interests or ranking from pace, destination, or other context. Return all three fields as JSON."},
+            {"role": "user", "content": json.dumps({"request": text})},
+        ]
+        repairs = 0
+        while True:
+            remaining = registry.until - time.monotonic()
+            if cancel() or remaining <= 0:
+                raise TimeoutError()
+            response = self.transport("/api/chat", dict(model="qwen3:4b", messages=messages, tools=registry.specs(), format=PreferenceProposal.model_json_schema(), think=False, stream=False, options=dict(temperature=0, num_predict=256)), remaining)
+            message = response["message"]
+            messages.append(message)
+            if response.get("done_reason") == "length":
+                if repairs:
+                    raise ValueError("Model response was truncated")
+                repairs += 1
+                messages.append({"role": "user", "content": "Return only valid JSON using the requested schema; use null for unspecified fields."})
+                continue
+            if message.get("tool_calls"):
+                for call in message["tool_calls"]:
+                    f = call.get("function", {})
+                    try:
+                        out = registry.call(f.get("name"), f.get("arguments"))
+                    except ValueError:
+                        out = "Invalid tool or arguments"
+                    messages.append(dict(role="tool", tool_name=f.get("name"), content=out))
+                continue
+            try:
+                return PreferenceProposal.model_validate_json(message["content"]), repairs
+            except (ValueError, KeyError):
+                if repairs:
+                    raise
+                repairs += 1
+                messages.append({"role": "user", "content": "Return only valid JSON using the requested schema; use null for unspecified fields."})
 
     def interpret_addition(self, text, registry, cancel):
         # The model must choose to call the allowed tool; never fabricate a call.

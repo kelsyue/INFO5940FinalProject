@@ -95,3 +95,7 @@ The release file inventory excludes nested Python environments from new packages
 
 
 A benchmark generation request asks for a specific different pace with otherwise unchanged confirmed trip fields. A verified pending preference preview is its intended outcome. Unexpected clarification fails. D.C. revisions must decrease the day-two total and preserve a selected stop. Cornell revisions change the day-two count under explicit removal authorization while preserving other days, protected stops and confirmed arrival and departure. A structured oracle checks feasibility before timing. Every D.C. catalog entry currently has zero admission, so savings under a fixed food budget are impossible. Report this blocker without assigning synthetic fees or substituting count changes for savings.
+
+
+## Bounded creation response — approved continuation design
+The local model returns a schema-bound preference proposal; the server owns and validates the original trip and applies only allowed typed fields. Keep existing tool restrictions, deadlines, one-repair limit, explicit fallback and privacy boundaries. Record timing for test evidence without logging user text. NFR-02 targets and scope are unchanged.

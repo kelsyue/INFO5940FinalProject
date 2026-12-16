@@ -69,3 +69,10 @@ it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on 
     vi.unstubAllGlobals();
   }
 });
+
+it.each(["queued", "running", "success", "failure"])("announces the truthful job state %s", async (state) => {
+  const { JobProgress } = await import("../../src/frontend/components/JobProgress");
+  render(<JobProgress state={state} cancel={() => {}} />);
+  expect(screen.getByRole("status")).toHaveTextContent(state);
+  expect(Boolean(screen.queryByTestId("job-cancel"))).toBe(state === "queued" || state === "running");
+});

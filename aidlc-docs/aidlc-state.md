@@ -248,3 +248,12 @@ The team approved the executed map plan's scope and sequence retrospectively. It
 
 ## U01 route and compound-request continuation — code review pending
 The team approved option A and the numbered plan. Implementation and automated checks are recorded in `construction/build-and-test/build-and-test-summary.md`. Route checks assess returned routes against the submitted stop gap only; request fragments remain unverified rather than claimed understood. Generated-code review and final revised Build and Test approval remain pending. Benchmark, broader accessibility, fresh-Mac and restore checks remain open. No Operations work is implied.
+
+
+## U01 model reliability — separate code review pending
+The user approved the modified plan and checkpointed prior work locally as `a790611` without approving its contents. Schema-bound preference generation and truthful request status were implemented. The requested five-by-five local-model gate passed with protected fields unchanged; automated results and limitations are recorded in Build and Test. Constraint-specific explanation and optional items were skipped as directed; the existing could-not-fit message remains. The full benchmark, broader accessibility, fresh-Mac, restore, generated-code review and final Build and Test approval remain open. No push or Operations.
+
+
+## U01 model reliability code review decision
+
+At 2026-12-16T05:37:39Z, the user approved the generated code for the model reliability change and reported that creation worked in the new release. The user has not verified the interpretation of “fun”. This approval does not extend to other code outside that stated scope or the revised Build and Test results, which remain pending.

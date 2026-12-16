@@ -49,6 +49,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     [base, load] = useState<Base>(),
     [draft, show] = useState<Candidate>(),
     [state, progress] = useState(""),
+    [jobOutcome, setJobOutcome] = useState(""),
     [message, say] = useState(""),
     [dialog, ask] = useState<{ label: string; action: () => void }>(),
     [dirty, mark] = useState(false),
@@ -93,6 +94,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     };
   }, [t.city]);
   function cancel() {
+    setJobOutcome("");
     sel.next();
     if (job.current) api("jobs/" + job.current, "DELETE").catch(report);
     job.current = "";
@@ -125,6 +127,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
       live = () => sel.current(n);
     show(undefined);
     progress("queued");
+    setJobOutcome("");
     say("");
     try {
       const r = await api<{ job: string }>(
@@ -144,13 +147,14 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
       const result = await poll(api, r.job, live, progress);
       if (result && live()) {
         show(result);
+        setJobOutcome(result.mode.toLowerCase().includes("fallback") || (result.pending && result.changes.length === 0) ? "failure" : "success");
         setDetailsOpen(!!result.pending && !revision);
         // Keep provisional values out of the form until the traveler accepts them.
         if (!revision && !result.pending) set(result.plan.trip);
         document.getElementById("results")?.focus();
       }
     } catch (e) {
-      if (live()) report(e as Error);
+      if (live()) { setJobOutcome("failure"); report(e as Error); }
     } finally {
       if (live()) {
         progress("");
@@ -364,7 +368,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
           <section tabIndex={-1} id="results" hidden={!p && !state && !message}>
             <small>02 / Itinerary</small>
             <SaveStatus message={message} />
-            <JobProgress state={state} cancel={cancel} />
+            <JobProgress state={state || jobOutcome} cancel={cancel} />
             {p && (
               <>
                 {legacy && (

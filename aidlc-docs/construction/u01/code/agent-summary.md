@@ -7,3 +7,11 @@ The earlier generator note below predates live Qwen trials. Gateway.interpret_ad
 ## Original generation notes
 
 model/gateway.py uses loopback only. tools/registry.py limits six attempts. The synthetic test_repair requests attractions, repairs invalid JSON once and returns a typed trip for confirmation. test_outage leaves the text request pending until structured resubmission. test_swap protects day two and reports the $5 shortfall on a $50 target. test_expanded_scope requires a separate preview and bound confirmation before recomputing wider changes. jobs/coordinator.py runs one worker, checks lineage at publication and poll and discards expired results. A blocked HTTP call can occupy the worker until its timeout. Real Qwen behavior had not yet been exercised at this stage.
+
+
+## Planned creation-model correction
+The team approved a bounded preference-proposal design with server-side protected-field preservation and explicit request status. Implementation and live verification are pending; this note does not establish model success or code acceptance. The existing could-not-fit message remains an acknowledged limitation.
+
+
+## Creation-model correction — code review pending
+The local model now returns a bounded preference proposal on the first schema-constrained call. The server applies validated preferences to its original trip and retains explicit review and visible fallback. Job status distinguishes queued, running, success and failure. Final synthetic real-model trials passed 5/5 creation and 5/5 revision with no protected-field changes; see the plan for timing and limits. The team explicitly deferred constraint-specific explanation; the existing could-not-fit message remains. This is not code or Build and Test approval.

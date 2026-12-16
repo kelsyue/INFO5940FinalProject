@@ -9,10 +9,12 @@ export function JobProgress({
     <div role="status">
       {state && (
         <>
-          Planning · {state}{" "}
-          <button data-testid="job-cancel" onClick={cancel}>
-            Cancel request
-          </button>
+          Request · {state}{" "}
+          {(state === "queued" || state === "running") && (
+            <button data-testid="job-cancel" onClick={cancel}>
+              Cancel request
+            </button>
+          )}
         </>
       )}
     </div>
