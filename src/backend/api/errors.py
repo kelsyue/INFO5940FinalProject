@@ -9,6 +9,10 @@ class Conflict(Exception):
     pass
 
 
+class IncompletePlan(Conflict):
+    pass
+
+
 class Missing(Exception):
     pass
 

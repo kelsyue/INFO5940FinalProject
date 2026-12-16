@@ -71,3 +71,14 @@ The local model proposes only supported preference fields, using a bounded typed
 ## Current model-review status — December 16, 2026
 
 The user approved the generated model-reliability code after observing creation on the staged release. The term “fun” has no dedicated typed field, and the user explicitly has not verified its interpretation. Results show proposed effects and preserve the original request as unverified where complete accounting is not established. This code approval does not approve the final Build and Test results or other work outside its stated scope.
+
+
+## Revision intent routing amendment — 2026-12-16T07:06:29Z
+
+The approved correction distinguishes an explicit addition or a request to visit a named place from a count such as “one visit.” Apply the same classification to gateway selection and the missing-grounded-place check. A named-place addition still requires a successful request-local attractions result and returned ID; uncertain or unsupported instructions remain reviewable or fall back. Preserve protected visits, optional-removal consent, other days, anchors and save confirmation. The underlying reason for absent tool calls in the previous benchmark revision results is undetermined; routing correction alone does not establish a fix.
+
+The routing uses keywords and may still misread other wording; a routed request is not proof that its intent was understood.
+
+## Unsaved itinerary revision — 2026-12-16
+
+The approved stop editing flow can preview changes before first save using an owned, unexpired successful draft job and its confirmation token. The server resolves the source plan; the client never submits a replacement plan. A new revision job validates the target day, scope, protected stops, removal permission, availability, timing and costs before producing a reviewable candidate. The resulting candidate is saved through the existing explicit confirmation and versioned lifecycle. Fuller-day search constrains the requested sequence before beam pruning; other scheduling limits and failure explanations remain. Authentication, session ownership, cancellation and expiration continue to apply. Cross-session behavior uses the existing job ownership guard; endpoint-specific cross-session coverage remains to be added.

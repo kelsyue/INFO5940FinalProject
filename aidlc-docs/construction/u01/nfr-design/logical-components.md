@@ -99,3 +99,7 @@ A benchmark generation request asks for a specific different pace with otherwise
 
 ## Bounded creation response — approved continuation design
 The local model returns a schema-bound preference proposal; the server owns and validates the original trip and applies only allowed typed fields. Keep existing tool restrictions, deadlines, one-repair limit, explicit fallback and privacy boundaries. Record timing for test evidence without logging user text. NFR-02 targets and scope are unchanged.
+
+## Current route-step integration
+
+The local frontend uses MapLibre GL and an explicitly bundled worker over Leaflet, with OpenFreeMap resources and an OSM fallback. Draft stop-order proposals reference an owned, unexpired server job with its confirmation token; scheduling and save validation remain authoritative. The worker's staged and HTTP delivery were observed, while a working live vector map and complete accessibility acceptance are not implied by that observation. Security and dependency changes require their existing scoped CSP and provenance checks; user review of the updated UI/UX and code approval for Build and Test are recorded separately in the audit.

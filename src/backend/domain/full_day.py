@@ -52,7 +52,7 @@ def day_score(t, d):
     return (missing, -occupied, sum(b-a for a,b in d.gaps), sum(x.travel for x in d.visits), tuple(x.venue.id for x in d.visits))
 
 
-def options(t, i, venues, until=None, cancel=None):
+def options(t, i, venues, until=None, cancel=None, requested_order=None):
     d = t.start + timedelta(days=i)
     w = window(t, i)
     if not w or w[0] >= w[1]:
@@ -88,6 +88,8 @@ def options(t, i, venues, until=None, cancel=None):
                 if depth == CAP[t.pace]:
                     continue
                 for v,h in eligible:
+                    if requested_order is not None and (depth >= len(requested_order) or v.id != requested_order[depth]):
+                        continue
                     if v.id in used:
                         continue
                     travel = 0 if not seq else (15 if seq[-1].venue.zone == v.zone else 45)
@@ -109,6 +111,8 @@ def options(t, i, venues, until=None, cancel=None):
     # Preserve diverse place sets to make cross-day uniqueness possible.
     unique = {}
     for day in out:
+        if requested_order is not None and [v.venue.id for v in day.visits] != requested_order:
+            continue
         key = frozenset(x.venue.id for x in day.visits)
         if key not in unique or day_score(t,day) < day_score(t,unique[key]):
             unique[key] = day

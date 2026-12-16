@@ -8,10 +8,10 @@ import { Venue } from "../../src/frontend/contracts";
 import { distance, groupPoints } from "../../src/frontend/components/mapModel";
 
 vi.mock("../../src/frontend/components/MapCanvas", () => ({
-  MapCanvas: ({ places, select }: any) => (
+  MapCanvas: ({ places, select, setHovered, hovered }: any) => (
     <div data-testid="map-surface">
       {places.map((p: any) => (
-        <button key={p.id} onClick={() => select(p.id)}>
+        <button key={p.id} data-hovered={hovered === p.id} onMouseEnter={() => setHovered(p.id)} onMouseLeave={() => setHovered(undefined)} onClick={() => select(p.id)}>
           {p.name} marker
         </button>
       ))}
@@ -49,13 +49,13 @@ const venues: Venue[] = [
   },
 ];
 const api = vi.fn(async () => [] as any);
-function Harness() {
+function Harness({ places = venues }: { places?: Venue[] }) {
   const [t, set] = useState(initial);
   return (
     <MapWorkspace
       t={t}
       set={(d) => set((old) => update(old, d))}
-      venues={venues}
+      venues={places}
       api={api}
       busy={false}
       readOnly={false}
@@ -67,6 +67,19 @@ function Harness() {
     </MapWorkspace>
   );
 }
+it("paginates three destinations and returns to the same page from details", () => {
+  const places = [...venues, ...[1, 2, 3].map((n) => ({ ...venues[0], id: `extra${n}`, name: `Extra place ${n}` }))];
+  render(<Harness places={places} />);
+  expect(document.querySelectorAll(".discovery-card")).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: "Next places" }));
+  expect(screen.getByText("Page 2 of 2")).toBeVisible();
+  const card = document.querySelector(".discovery-card")!;
+  const name = within(card as HTMLElement).getByRole("button", { name: /^View / });
+  fireEvent.click(name);
+  fireEvent.click(screen.getByRole("button", { name: "Back to results" }));
+  expect(screen.getByText("Page 2 of 2")).toBeVisible();
+  expect(document.querySelectorAll(".discovery-card")).toHaveLength(2);
+});
 it("keeps search, planner fields and the same map mounted across tabs", () => {
   render(<Harness />);
   const map = screen.getByTestId("map-surface");
@@ -74,17 +87,39 @@ it("keeps search, planner fields and the same map mounted across tabs", () => {
     screen.getByRole("combobox", { name: "Find a destination" }),
     { target: { value: "Library" } },
   );
-  fireEvent.click(screen.getByRole("tab", { name: /My Itinerary/ }));
+  fireEvent.click(screen.getByRole("tab", { name: /Plan route/ }));
   fireEvent.change(screen.getByLabelText("Existing planner field"), {
     target: { value: "edited" },
   });
-  fireEvent.click(screen.getByRole("tab", { name: "Explore" }));
+  fireEvent.click(screen.getByRole("tab", { name: "1 Choose places" }));
   expect(
     screen.getByRole("combobox", { name: "Find a destination" }),
   ).toHaveValue("Library");
   expect(screen.getByTestId("map-surface")).toBe(map);
-  fireEvent.click(screen.getByRole("tab", { name: /My Itinerary/ }));
+  fireEvent.click(screen.getByRole("tab", { name: /Plan route/ }));
   expect(screen.getByLabelText("Existing planner field")).toHaveValue("edited");
+});
+it("keeps navigation and the external generate control in the fixed footer", () => {
+  render(<Harness />);
+  const next = screen.getByRole("button", { name: "Next: Plan route" });
+  expect(next.closest("footer")).toHaveClass("trip-summary");
+  fireEvent.click(next);
+  const generate = screen.getByRole("button", { name: "Generate itinerary" });
+  expect(generate.closest("footer")).toHaveClass("trip-summary");
+  expect(generate).toHaveAttribute("form", "trip-settings-form");
+});
+it("synchronizes hover without permanently selecting a place", () => {
+  render(<Harness />);
+  const marker = screen.getByRole("button", { name: "New York Public Library marker" });
+  const card = screen.getByRole("button", { name: "New York Public Library" }).closest("article")!;
+  fireEvent.mouseEnter(card);
+  expect(marker).toHaveAttribute("data-hovered", "true");
+  fireEvent.mouseLeave(card);
+  expect(card).not.toHaveClass("is-selected");
+  fireEvent.mouseEnter(marker);
+  expect(card).toHaveClass("is-selected");
+  fireEvent.mouseLeave(marker);
+  expect(card).not.toHaveClass("is-selected");
 });
 it("adds and removes through the trip state and supports undo", () => {
   render(<Harness />);
@@ -103,7 +138,7 @@ it("adds and removes through the trip state and supports undo", () => {
   expect(
     within(card).getByRole("button", { name: "Added to trip" }),
   ).toBeEnabled();
-  fireEvent.click(screen.getByRole("tab", { name: /My Itinerary/ }));
+  fireEvent.click(screen.getByRole("tab", { name: /Plan route/ }));
   expect(screen.getByText("Planner retains 1 selected")).toBeVisible();
 });
 it("shows bookmarked destinations in Saved and can remove them", () => {
@@ -111,7 +146,8 @@ it("shows bookmarked destinations in Saved and can remove them", () => {
   fireEvent.click(
     screen.getByRole("button", { name: "Bookmark New York Public Library" }),
   );
-  fireEvent.click(screen.getByRole("tab", { name: "Saved" }));
+  fireEvent.click(screen.getByLabelText("Profile and saved trips"));
+  fireEvent.click(screen.getByRole("button", { name: "Saved trips and places" }));
   expect(screen.getByText("Protected saved trips")).toBeVisible();
   expect(
     screen.getByText("New York Public Library", { selector: "strong" }),
@@ -144,16 +180,16 @@ it("synchronizes map selection with cards and restores results after details", (
 });
 it("supports keyboard tab navigation and panel resizing", () => {
   render(<Harness />);
-  fireEvent.keyDown(screen.getByRole("tab", { name: "Explore" }), {
+  fireEvent.keyDown(screen.getByRole("tab", { name: "1 Choose places" }), {
     key: "ArrowRight",
   });
-  expect(screen.getByRole("tab", { name: "My Itinerary" })).toHaveAttribute(
+  expect(screen.getByRole("tab", { name: "2 Plan route" })).toHaveAttribute(
     "aria-selected",
     "true",
   );
   const separator = screen.getByRole("separator");
   fireEvent.keyDown(separator, { key: "ArrowRight" });
-  expect(separator).toHaveAttribute("aria-valuenow", "47");
+  expect(separator).toHaveAttribute("aria-valuenow", "37");
 });
 it("filters known costs without treating unknown admission as free", () => {
   render(<Harness />);

@@ -80,19 +80,23 @@ def run(req, gateway, until, cancel, base=None):
     repairs = 0
     evidence = None
     other_request = bool(food_request and re.search(r"\b(?:and|also|plus)\s+(?:please\s+)?(?:add|include|visit|avoid|remove|schedule|make|change)\b", req.text, re.I))
+    addition_request = bool(re.search(
+        r"\b(?:add|include)\b|\bvisit\s+(?!(?:fewer|less|only|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|\d+)\b)[a-z]",
+        req.text, re.I,
+    ))
     if req.text and not getattr(req, "structured", False) and (not food_request or other_request):
         try:
             if not gateway.ready:
                 raise OSError()
             if not base:
                 reply, repairs = gateway.interpret_preferences(req.text, reg, cancel)
-            elif re.search(r"\b(add|include|visit)\b", req.text, re.I):
+            elif addition_request:
                 reply, repairs = gateway.interpret_addition(req.text, reg, cancel)
             else:
                 reply, repairs = gateway.interpret(req.text, reg, cancel)
             mode = "Local Qwen"
             if base:
-                if not reply.add and re.search(r"\b(add|include|visit)\b", req.text, re.I):
+                if not reply.add and addition_request:
                     raise ValueError("No grounded place was proposed")
                 if reply.add:
                     place = reg.grounded.get(reply.add)

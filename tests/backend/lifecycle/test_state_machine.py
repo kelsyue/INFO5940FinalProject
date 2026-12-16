@@ -40,3 +40,16 @@ def test_failed_snapshot(isolated, monkeypatch):
         service.save(req.model_copy(update={"confirm": "y"}), None)
     with pytest.raises(Conflict):
         s.put(p, "b", "data", r["id"], 2)
+
+
+def test_unrecognized_issue_and_empty_day_cannot_be_acknowledged(isolated):
+    s, p = fresh(isolated)
+    service = Plans(s, lambda p: p)
+    req = Save(job="a", confirm="x", accept_partial=True)
+    p.days[0].issues = ["Unknown unexpected issue"]
+    with pytest.raises(Conflict):
+        service.save(req, lambda: (p, None, 0, "x"))
+    p.days[0].issues = []
+    p.days[0].visits = []
+    with pytest.raises(Conflict):
+        service.save(req, lambda: (p, None, 0, "x"))

@@ -18,6 +18,7 @@ class Revision(Record):
     drop: bool = False
     protected: list[ID] = Field(default_factory=list, max_length=6)
     add: ID | None = None
+    order: list[ID] | None = Field(default=None, min_length=1, max_length=6)
     fill: bool = False
     broader: bool = False
     proposal: ID | None = None
@@ -30,10 +31,21 @@ class Revision(Record):
             raise ValueError("Select each protected stop only once")
         return values
 
+    @field_validator("order")
+    @classmethod
+    def distinct_order(cls, values):
+        if values is not None and len(values) != len(set(values)):
+            raise ValueError("Select each stop only once")
+        return values
+
 
 class Save(Record):
     job: ID
     accept_partial: bool = False
+    confirm: ID
+
+
+class DraftRevision(Revision):
     confirm: ID
 
 

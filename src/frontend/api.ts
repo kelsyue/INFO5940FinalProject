@@ -12,7 +12,12 @@ export function client(csrf: string, expired: () => void) {
     });
     if (r.status === 401) expired();
     const data = await r.json();
-    if (!r.ok) throw Error(data.detail || "Request failed. Retry.");
+    if (!r.ok) {
+      const detail = Array.isArray(data.detail)
+        ? data.detail.map((item: { loc?: (string | number)[]; msg?: string }) => `${item.loc?.slice(2).join(" · ") || "Trip"}: ${item.msg || "Invalid value"}`).join("; ")
+        : data.detail;
+      throw Error(typeof detail === "string" ? detail : "Request failed. Retry.");
+    }
     return data;
   };
 }

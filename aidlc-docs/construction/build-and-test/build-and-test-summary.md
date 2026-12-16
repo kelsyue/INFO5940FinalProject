@@ -222,3 +222,78 @@ On the working tree based on `11b7217`, `npm run build` passed, `npm test` passe
 ## Team review of recorded results
 
 At 2026-12-16T06:03:53Z, the user reported running the new release and checking proposed changes, approved the display fix and unused-import changes, and approved the Build and Test results as an accurate record including failures and unverified checks. This is not evidence of a passing benchmark or unrun device tests. The user referred to other browser issues but did not identify them; their details are **Unverified**, and clarification has been requested. Existing limitations including native trust, broader browser/accessibility acceptance, fresh-Mac and restore remain open.
+
+
+## 2026-12-16T06:41:46Z — NFR-02 benchmark continuation — stopped before preflight
+
+Full Python suite on the working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`, including the approved but uncommitted benchmark changes:
+
+`env PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/brr-benchmark-coverage-20261216 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80 -p no:cacheprovider`
+
+Result: exit 1; 128 passed, 1 failed, 2 skipped, 1 warning in 22.83 seconds; domain coverage 94.03%, above the 80% threshold. `tests/integration/test_launch.py::test_conflict` failed when binding `127.0.0.1` with `PermissionError: [Errno 1] Operation not permitted` in `src/backend/runtime/launcher.py:25`; the command ran in the sandbox. The qualified local feed and authorized local model tests were skipped. The warning concerns Starlette's deprecated httpx TestClient integration.
+
+The requested sequence stopped at this failure. The original preflight and targeted-v2 live workload were not run in this sequence, and no benchmark score was obtained. Earlier original-workload evidence remains blocked and not passed; earlier targeted structured feasibility is not a live benchmark. No retry or frozen-input update occurred. Build and Test review remains pending.
+
+
+## 2026-12-16T06:43:23Z — Loopback rerun and original benchmark preflight
+
+With permission for loopback binding, the full Python suite was rerun on the working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`:
+
+`env PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/brr-benchmark-coverage-loopback-20261216 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80 -p no:cacheprovider`
+
+Result: exit 0; 129 passed, 2 skipped, 1 warning in 22.32 seconds; domain coverage 94.03%. Skips require a qualified local feed and an authorized local model; the warning is the Starlette/httpx deprecation. This does not erase the previous sandboxed failure recorded above.
+
+`env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python scripts/benchmark.py --workload original` exited 1: 30 feasible, 10 blocked (cases 4, 8, 12, 16, 20, 24, 28, 32, 36, 40), each because day two has no paid visit to replace. Original fixture SHA-256 `8c5bffb0fc5d9fb839dde4b40f092d9cb75095d833f559e0c196cae64a7cdf4b`; catalog version `743bc2edcbd7c0215937dc4be09f746f508593c26aa77e3456b73676265598a0`. The original workload remains blocked and not passed, with no scored cases. Under the instruction to stop if anything blocks, the targeted-v2 live workload was not run in this sequence; no frozen values were updated and no Build and Test approval is inferred.
+
+
+## 2026-12-16T06:59:38Z — Targeted-v2 live benchmark, failed
+
+The user explicitly authorized proceeding despite the expected original-workload block. Ran `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -u scripts/benchmark.py --workload targeted-v2 --live` once on macOS 26.5.2 arm64, Python 3.11.15, working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`. The hash checks passed and structured preflight reported 40 feasible, zero blocked. Both unscored warmups missed. All 40 scored cases completed; generation 0/20, revision 0/20, both failed the unchanged 19/20 within 120 seconds criterion; exit status 1. All scored cases emitted empty tool outcome lists and the combined reason `fallback or unmet case expectation`. No scored hard-deadline violations were reported. Generation median 1.337 s, p95 1.512 s; revision median 42.444 s, p95 53.907 s. Some records report an internal `repairs: 1`; no manual case retries or substitutions were made. These results do not diagnose each miss. The [full per-case output](nfr02-targeted-v2-live-20261216.md) includes both warmups, every case, timings, tool outcomes and score. The original cheaper workload remains separately blocked and not passed. Build and Test approval remains pending.
+
+## 2026-12-16 — Latest recorded checks and scoped UI review
+
+The local candidate `candidate-map-worker-20261216-review` was staged and served its built MapLibre worker with HTTP 200 and `text/javascript`; the received SHA-256 matched the staged manifest. The recorded frontend production build passed, with a large-chunk warning, and 53 frontend tests passed in 15 files. The last full Python suite, before the subsequent frontend-only correction, returned 148 passed, 2 skipped and one deprecation warning, with 94.09% domain coverage. The skips require a qualified local feed and authorized live model. These are historical observations from the audit, not a new full Build and Test run.
+
+The user now reports manual review and approval of the updated UI/UX. This does not itself establish all accessibility, performance or integration acceptance criteria, or approve the remaining non-UI generated code or final revised Build and Test. Original NFR-02 remains blocked and not passed; the separate targeted-v2 scored 0/20 generation and 0/20 revision; targeted-v3 remains unscored. Fresh-device, native trust, qualified feed, recovery drill and broader accessibility remain open unless separately evidenced. The current working tree is uncommitted and differs from the recorded Git HEAD.
+
+## 2026-12-16 — Targeted-v3 live results
+
+After user authorization, the frozen workload passed hash checks and preflight (40 feasible, zero blocked). Both warmups and all 40 scored cases completed. Generation passed 20/20 within 120 seconds (median 1.414 s, p95 1.775 s). Revision failed 0/20 (median 52.609 s, p95 56.435 s): every scored revision recorded empty tool outcomes and the combined reason `fallback or unmet case expectation`. No scored hard-deadline violation was reported. The overall workload failed its independent 19/20-per-operation criterion. The [full per-case output](nfr02-targeted-v3-live-20261216.md) records environment, hashes and every result; it does not determine why tool calls were absent.
+
+The original cheaper workload remains blocked and not passed because its ten D.C. scenarios have no paid admission to reduce. The earlier separately identified targeted-v2 live run failed generation 0/20 and revision 0/20; it remains unchanged. The targeted-v3 generation pass does not replace or prove either prior workload. Final Build and Test approval remains pending.
+
+## 2026-12-16 — Final continuation checks; approval pending
+
+On macOS 26.5.2 arm64 with Python 3.11.15, Node 26.11.1 and npm 11.20.0, using the uncommitted working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`:
+
+- Frontend production build passed; 53 tests passed across 15 files. Vite reported a roughly 1.79 MB JavaScript chunk and `use client` notices. The fallback test deliberately logs unavailable WebGL.
+- The full Python suite with loopback permission passed: 149 passed, 2 skipped, 1 Starlette/httpx deprecation warning, 23.39 seconds. Backend-domain coverage was 398/423 statements, 94.09%, above the 80% threshold. The skips were the qualified isolated feed and opt-in live model; a separate authorized live-model readiness test passed (1 test, 9.04 seconds). A new cross-session draft-revision regression is included in the 149.
+- `ruff check src/backend tests/backend --select F` passed. `npm audit --audit-level=low` and `pip-audit --require-hashes -r requirements.lock` reported no known vulnerabilities after network-authorized reruns; initial sandboxed dependency-audit attempts failed on network access. A limited pattern scan found no matching common private-key, AWS access-key or long `sk-` token patterns in the scanned tracked and non-ignored files; this is not a comprehensive secrets review.
+- A separate isolated synthetic TestClient check took one sample each for health, catalog, list and retrieval: idle 1.695, 1.870, 1.977 and 2.006 ms; during one actual model inference with one queued job 1.905, 1.850, 1.793 and 1.903 ms. All returned HTTP 200 and inference overlapped all reads. This is not a network, cold-start, multi-user or saturation benchmark.
+- One separate synthetic revision diagnostic, not a scored benchmark case or rerun, fell back in 54.988 seconds with no tool calls. The first model response ended at the length limit and failed proposal-schema validation; a second response also failed proposal validation at `trip`. This observation narrows investigation but does not establish the cause of all 20 scored misses. No product code or frozen benchmark inputs were changed in response.
+
+Original NFR-02 remains blocked, targeted-v2 failed, and targeted-v3 failed overall as detailed above. A qualified private feed, separate fresh-laptop setup, native TLS trust, broader assistive-technology/device review and an observed protected restore drill remain unverified. Current uncommitted files are not established as published submission contents. These results are presented for final Build and Test review; no final approval or Operations activity is inferred.
+
+## 2026-12-16 — Record approval and subsequent diagnostic
+
+The user approved the latest Build and Test results as an accurate record, including failed and unverified checks. This does not pass NFR-02, approve later changes or authorize Operations. A subsequent isolated synthetic revision diagnostic ran the existing code with local Qwen3 4B; it was not a frozen benchmark rerun. The first response used the entire 1,024-token `num_predict` budget, had `done_reason=length`, contained invalid JSON and had zero tool calls (35.992 seconds). The schema-constrained repair used 272 tokens, ended normally, had no tools supplied, and failed Pydantic validation at `trip` with `Select a destination` (20.848 seconds). The request fell back in 56.863 seconds. It reported zero completed repairs because the gateway raised rather than returning the local counter. No raw synthetic request or output was persisted in this record. This reproduces a concrete failure mechanism; the benchmark's aggregate records cannot establish the same individual cause for every scored miss. The [proposed correction plan](../plans/u01-revision-model-correction-plan.md) is pending approval.
+
+## 2026-12-16 — Revision correction Build and Test
+
+The user approved the revision-correction generated code and authorized a new frozen targeted-v3 live benchmark. On macOS 26.5.2 arm64, Python 3.11.15, Node 26.11.1 and npm 11.20.0, with uncommitted changes based on Git HEAD `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`:
+
+- `npm run build` passed (Vite 7.3.8); worker asset was generated. Vite reported ignored `use client` directives and a 1,792.91 kB main chunk warning.
+- `npm test -- --reporter=dot` passed 53 tests in 15 files. The WebGL-unavailable fallback test deliberately emitted its diagnostic.
+- `env COVERAGE_FILE=/private/tmp/brr-correction-final-coverage PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80 -p no:cacheprovider` passed with loopback permission: **156 passed, 2 skipped, 1 warning in 23.47 seconds**, domain coverage **398/423 statements, 94.09%**. Skips: qualified isolated feed and opt-in live model; warning: Starlette/httpx deprecation. Prior separate real synthetic model diagnostics are described above and are not counted in this run.
+- `.venv/bin/ruff check src/backend tests/backend --select F` passed. With network authorization, `npm audit --audit-level=low` reported zero vulnerabilities and `.venv/bin/pip-audit --require-hashes -r requirements.lock` reported no known vulnerabilities. Security and ownership/failure tests executed in the full suite; these checks are not a penetration test.
+- A limited non-printing scan of 352 tracked or non-ignored files under 2 MB for private-key delimiters, AWS AKIA-shaped keys and long `sk-` token patterns found zero file/pattern matches. It does not inspect all secret types, ignored files, Git history or files over the limit and is not a complete secrets review.
+
+The [security](security-test-instructions.md) and [end-to-end](e2e-test-instructions.md) instructions distinguish automated checks from actual physical-device, browser trust, accessible technology, protected storage and restore evidence. The user has reviewed UI/UX, but separate-device and full accessibility checks, qualified-feed acceptance, an observed protected restore and cold-start/saturation measurement remain unverified. The working tree is not yet a published final commit. Final results require the user's separate approval; Operations has not started.
+
+### Targeted-v3 after the approved correction
+
+The user-authorized live run used unchanged fixture, catalog and script identities. Preflight: 40 feasible, zero blocked; both warmups passed. All scored cases completed. Generation passed **20/20**, median **1.215 s**, p95 **1.321 s**. Revision passed **20/20**, median **5.809 s**, p95 **5.953 s**, with a successful constraints call in each case. There were no scored hard-deadline violations; exit 0. [Full raw output, hashes and environment](nfr02-targeted-v3-correction-live-20261216.md) are preserved. This is a pass for the separately amended workload, not the original cheaper-swap requirement, which remains blocked and not passed. The first targeted-v3 and targeted-v2 failures remain separate historical observations. This latest Build and Test record awaits user review.
+
+### Final approval
+
+On 2026-12-16T16:49:13Z the user approved these results as an accurate record, expressly including the successful targeted-v3 result, blocked original workload, historical failures and remaining unverified checks. This is not acceptance of those blocked or unverified requirements as passed. The user authorized preparation, commit and push of the submission; no Operations work was authorized. See [audit](../../audit.md).

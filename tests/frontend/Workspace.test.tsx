@@ -29,6 +29,8 @@ it("keeps navigation usable when collapsed", () => {
 
 
 import AppShell from "../../src/frontend/AppShell";
+// Map rendering is tested independently; jsdom has no WebGL context.
+vi.mock("../../src/frontend/components/MapCanvas", () => ({ MapCanvas: () => <div data-testid="workspace-map" /> }));
 
 it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on %s", async (action) => {
   let submitted: any;

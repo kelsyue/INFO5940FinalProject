@@ -90,3 +90,11 @@ Carry C01–C15 from the functional property matrix into the code plan. Use gene
 ## NFR-14 · Acceptance evidence
 
 Trace all 72 criteria across the 24 stories to test IDs or observed manual checks. Include both modes, unknown costs and hours, stale data, model/tool failures, authorization and recovery. Target at least 80% coverage on pure planner and validator modules. Report executed and total statements by module, the combined percentage and any uncovered critical branches. Keep benchmark, correctness, security and usability outcomes separate. Record pass, fail, blocked or unrun with evidence for each. The eventual Build and Test summary must disclose gaps even if overall coverage meets target.
+
+## NFR-02 workload amendments and original boundary
+
+The scored workload table above remains the original requirement and is blocked, not passed: the ten D.C. cheaper-swap baselines have no paid admission to reduce. The separately approved [targeted workload amendment](nfr02-amended-workload-proposal.md) substitutes a different optional-removal scenario and does not prove cheaper-swap performance. Targeted-v2 was run and failed 0/20 for generation and 0/20 for revision. After that run, targeted-v3 was approved with revised generation preference scoring while retaining revision checks, frozen fixtures, separate operation scores and the 19/20 within 120 seconds and 150-second hard limits. Its live execution was authorized on 2026-12-16 at 15:54:02 UTC: generation passed 20/20, revision failed 0/20, and the [workload failed overall](../../build-and-test/nfr02-targeted-v3-live-20261216.md). No benchmark result weakens or replaces the original requirement.
+
+### Targeted-v3 after correction — 2026-12-16
+
+After explicit code and live-run authorization, a separate run of the same frozen targeted-v3 workload passed 20/20 generation and 20/20 revision under the unchanged thresholds; see the [full output](../../build-and-test/nfr02-targeted-v3-correction-live-20261216.md). The prior failed targeted-v3 and targeted-v2 runs remain valid historical results. The original cheaper-swap workload is still blocked and not passed; the amended scenario is not a substitute for it.

@@ -20,10 +20,16 @@ class Jobs:
             j.state = "expired"
             j.result = None
 
-    def submit(self, p, guard, work, id=None, v=0):
+    def submit(self, p, guard, work, id=None, v=0, fingerprint=None):
         from types import SimpleNamespace
 
         with self.lock:
+            for existing in self.jobs.values():
+                self.expire(existing)
+                if (fingerprint is not None and existing.sid == p.sid
+                        and existing.state in ("queued", "running")
+                        and existing.fingerprint == fingerprint):
+                    raise Conflict()
             if self.count >= 2:
                 raise Busy()
             guard()
@@ -34,7 +40,8 @@ class Jobs:
                 if now > j.until + 360:
                     del self.jobs[k]
             j = SimpleNamespace(
-                sid=p.sid, state="queued", guard=guard, result=None, id=id, v=v, until=now + 150
+                sid=p.sid, state="queued", guard=guard, result=None, id=id, v=v, until=now + 150,
+                fingerprint=fingerprint,
             )
             self.jobs[key] = j
             self.count += 1

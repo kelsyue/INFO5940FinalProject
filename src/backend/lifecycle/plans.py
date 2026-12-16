@@ -2,7 +2,12 @@ import hashlib
 from threading import RLock
 from backend.storage.snapshots import snapshot
 from backend.storage.purge import purge
-from backend.api.errors import Conflict
+from backend.api.errors import Conflict, IncompletePlan
+
+SAFE_WARNINGS = {
+    "Unknown admission. Check total before relying on budget.",
+    "Travel between these places is an unverified estimate. Check directions before relying on this schedule.",
+}
 
 
 class Plans:
@@ -19,10 +24,13 @@ class Plans:
             if prior:
                 return prior
             p, id, v, confirm = resolve()
-            if request.confirm != confirm or (
-                (p.issues or any(d.issues for d in p.days)) and not request.accept_partial
-            ):
+            if request.confirm != confirm:
                 raise Conflict()
+            warnings = [issue for day in p.days for issue in day.issues]
+            if (p.issues or any(not day.visits for day in p.days)
+                    or any(issue not in SAFE_WARNINGS for issue in warnings)
+                    or ((warnings or any(not day.complete for day in p.days)) and not request.accept_partial)):
+                raise IncompletePlan()
             self.validate(p)
             resolve()
             receipt = s.put(p, request.job, digest, id, v)

@@ -5,8 +5,10 @@
 - **Workflow**: Installed AWS AI-DLC v1.0.1 rules in `AGENTS.md` and `.aidlc-rule-details/`
 - **Project Type**: Greenfield (`brownfield = false`)
 - **Start Date**: 2026-11-24T16:25:38Z
-- **Current Stage**: CONSTRUCTION — U01 Build and Test completed with documented limitations. Operations work has not started.
-- **Current Gate**: Baseline Build and Test approved. Corrections are under review. No approval of the corrected version is presumed.
+- **Current Stage**: CONSTRUCTION — final Build and Test results were approved as an accurate record on 2026-12-16T16:49:13Z, including the blocked and unverified items. Final submission preparation is authorized. Operations work has not started.
+- **Current Gate**: The revision correction plan, generated code and final Build and Test results have been separately approved; publication has been authorized. This approval does not resolve the blocked original workload or unverified acceptance checks.
+- **Latest correction**: The initial targeted-v3 run failed revision 0/20. After the approved correction, the newly authorized targeted-v3 run passed 20/20 generation and 20/20 revision. The original workload remains blocked; the user approved the final results as an accurate record.
+- **Route steps**: The user reported manually reviewing and approving the updated UI/UX. Browser-review corrections ran in `candidate-map-worker-20261216-review`; worker delivery and automated checks are recorded in the audit. A cross-session draft-revision regression and separate live-model readiness probe passed; broader accessibility and qualified-feed verification remain open.
 - **Inception Completion Recorded**: 2026-11-24T17:44:20Z
 - **Final Inception Approval**: “Approve units and stop before Construction” (exact raw input in `audit.md`)
 - **Boundary**: Course work ends at Build and Test. Earlier stage entries are chronological records.

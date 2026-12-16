@@ -3,34 +3,56 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { CORNELL, groupPoints, MapPlace } from "./mapModel";
 import { Icon } from "./Icon";
+import { Trees, Utensils, Landmark } from "lucide-react";
+import { renderToStaticMarkup } from "react-dom/server";
+import maplibreGL from "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
+import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import "maplibre-gl/dist/maplibre-gl.css";
+
+setWorkerUrl(mapWorkerUrl);
+
+export function watchMapLoad(map: { once: (type: "load", callback: () => void) => unknown; off: (type: "load", callback: () => void) => unknown }, fallback: () => void, ready: () => void) {
+  const timer = setTimeout(fallback, 12000);
+  const loaded = () => { clearTimeout(timer); ready(); };
+  map.once("load", loaded);
+  return () => { clearTimeout(timer); map.off("load", loaded); };
+}
 
 export function MapCanvas({
   places,
   routes,
   active,
+  hovered,
+  setHovered,
   select,
   focus,
   areaSearch,
   origin,
+  fitRoute,
 }: {
   places: MapPlace[];
   routes: MapPlace[][];
   active?: string;
+  hovered?: string;
+  setHovered?: (id?: string) => void;
   select: (id: string) => void;
   focus?: { lat: number; lon: number };
   areaSearch: (p: { lat: number; lon: number }) => void;
   origin: string;
+  fitRoute?: boolean;
 }) {
   const element = useRef<HTMLDivElement>(null),
     container = useRef<HTMLElement>(null);
   const map = useRef<L.Map | null>(null),
     markers = useRef<L.LayerGroup | null>(null);
+  const markerRefs = useRef(new Map<string, L.Marker>());
   const [moved, setMoved] = useState(false),
     [style, setStyle] = useState("muted"),
     [tileError, setTileError] = useState(false),
     [notice, say] = useState("");
-  const current = useRef({ places, routes, active, select });
-  current.current = { places, routes, active, select };
+  const current = useRef({ places, routes, active, select, origin, setHovered });
+  current.current = { places, routes, active, select, origin, setHovered };
   const renderMarkers = () => {
     const m = map.current,
       layer = markers.current;
@@ -38,6 +60,12 @@ export function MapCanvas({
     const keepFocus =
       document.activeElement?.classList.contains("destination-pin");
     layer.clearLayers();
+    markerRefs.current.clear();
+    if (current.current.origin.trim().toLowerCase() === "cornell university") {
+      L.circleMarker([CORNELL.lat, CORNELL.lon], {
+        radius: 7, color: "#fff", weight: 2, fillColor: "#b31b1b", fillOpacity: 1,
+      }).bindTooltip("Cornell University · starting point", { direction: "top" }).addTo(layer);
+    }
     const {
       places: all,
       routes: paths,
@@ -98,10 +126,9 @@ export function MapCanvas({
           : p.tags.some((t) => /food|cafe|restaurant/.test(t))
             ? "food"
             : "culture";
-        const label = String(
-          numbers.get(p.id) ||
-            { nature: "N", food: "F", culture: "C" }[category],
-        );
+        const number = numbers.get(p.id);
+        const categoryIcon = category === "nature" ? <Trees size={16} /> : category === "food" ? <Utensils size={16} /> : <Landmark size={16} />;
+        const label = number ? String(number) : renderToStaticMarkup(categoryIcon);
         const marker = L.marker([p.lat, p.lon], {
           icon: L.divIcon({
             className: `destination-pin ${category}${selected === p.id ? " selected" : ""}${numbers.has(p.id) ? " numbered" : ""}`,
@@ -116,6 +143,10 @@ export function MapCanvas({
         tooltip.textContent = p.name;
         marker.bindTooltip(tooltip, { direction: "top", offset: [0, -30] });
         marker.on("click", () => choose(p.id));
+        marker.on("mouseover", () => current.current.setHovered?.(p.id));
+        marker.on("mouseout", () => current.current.setHovered?.(undefined));
+        markerRefs.current.set(p.id, marker);
+        marker.getElement()?.classList.toggle("hovered", p.id === hovered);
         if (keepFocus && p.id === selected) marker.getElement()?.focus();
       });
   };
@@ -135,7 +166,44 @@ export function MapCanvas({
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       },
-    ).addTo(m);
+    );
+    let vector: ReturnType<typeof maplibreGL> | undefined;
+    let stopWatching: (() => void) | undefined;
+    try {
+      if (typeof WebGLRenderingContext === "undefined") throw new Error("WebGL unavailable");
+      const probe = document.createElement("canvas");
+      const context = probe.getContext("webgl2") || probe.getContext("webgl");
+      if (!context) throw new Error("WebGL unavailable");
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+      vector = maplibreGL({ style: "https://tiles.openfreemap.org/styles/positron", attributionControl: false });
+      vector.addTo(m);
+      m.attributionControl.addAttribution('© <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+      const gl = vector.getMaplibreMap();
+      // Preserve the provider's error in the browser console for diagnosis.
+      // Individual tile errors are not necessarily fatal to the whole map.
+      gl.on("error", (event) => console.warn("OpenFreeMap resource error:", event.error));
+      // A missing individual tile or glyph is recoverable. Do not replace a
+      // working map on the first resource error; fall back only if the map
+      // never becomes usable.
+      stopWatching = watchMapLoad(gl, () => {
+        if (!m.hasLayer(tiles)) tiles.addTo(m);
+        say("Light map did not finish loading; showing the OpenStreetMap fallback.");
+      }, () => {
+        if (m.hasLayer(tiles)) m.removeLayer(tiles);
+        say("");
+      });
+    } catch (error) {
+      console.warn("OpenFreeMap initialization failed:", error);
+      if (vector && m.hasLayer(vector)) {
+        // The adapter can throw after Leaflet registers a partially initialized layer.
+        // Remove its event handlers without calling its onRemove on a missing GL map.
+        const failed = vector;
+        failed.onRemove = () => { failed.getContainer()?.remove(); return failed; };
+        m.removeLayer(failed);
+      }
+      tiles.addTo(m);
+      say("Light map unavailable; showing the OpenStreetMap fallback.");
+    }
     tiles.on("tileerror", () => setTileError(true));
     tiles.on("load", () => setTileError(false));
     m.on("dragend", () => setMoved(true));
@@ -152,11 +220,15 @@ export function MapCanvas({
     renderMarkers();
     return () => {
       resize.disconnect();
+      stopWatching?.();
       m.remove();
       map.current = null;
     };
   }, []);
-  useEffect(renderMarkers, [places, routes, active]);
+  useEffect(renderMarkers, [places, routes, active, origin]);
+  useEffect(() => {
+    markerRefs.current.forEach((marker, id) => marker.getElement()?.classList.toggle("hovered", id === hovered));
+  }, [hovered]);
   const routeKey = routes.map((r) => r.map((p) => p.id).join(",")).join("|");
   useEffect(() => {
     const points = routes.flat();
@@ -165,14 +237,14 @@ export function MapCanvas({
       map.current.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lon])), {
         padding: [60, 60],
         maxZoom: 15,
-        animate: false,
+        animate: !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
       });
     }
-  }, [routeKey]);
+  }, [routeKey, fitRoute]);
   useEffect(() => {
-    if (focus && map.current) {
+    if (focus && map.current && !routes.some((route) => route.length > 0)) {
       map.current.stop();
-      map.current.setView([focus.lat, focus.lon], 13, { animate: false });
+      map.current.setView([focus.lat, focus.lon], 13, { animate: !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches });
       setMoved(false);
     }
   }, [focus?.lat, focus?.lon]);
@@ -279,16 +351,17 @@ export function MapCanvas({
           <i className="legend-food" />
           Food
         </span>
+        {origin.trim().toLowerCase() === "cornell university" && <span><i className="legend-origin" /> Starting point</span>}
+        {routes.some((r) => r.length > 0) && <span><i className="legend-route" /> Numbered stops</span>}
         {routes.some((r) => r.length > 1) && (
           <span className="route-disclaimer">
-            Dotted lines connect stops, not verified street routes.
+            Approximate connections only — dotted lines are not verified street routes.
           </span>
         )}
       </div>
       {(tileError || notice) && (
         <p className="map-error" role="status">
-          {notice ||
-            "Map tiles are unavailable. Place lists and planning still work."}
+          {tileError ? "Map tiles are unavailable. Place lists and planning still work." : notice}
         </p>
       )}
     </section>

@@ -85,3 +85,13 @@ The map workspace preserves Explore, My Itinerary and Saved panels. It displays 
 ## Readable change review — approved display design
 
 Present proposal differences with readable field labels and before/after values, resolving place IDs to existing names only when reliable. Unknown IDs remain identified rather than guessed; unrecognized details remain visible and escaped. Preserve the original data, day summaries, explicit confirmation, applied-state boundaries and the distinction between proposed and unverified requests. This is presentation only; no planner, model, API or persistence change is implied.
+
+## Route steps and validation amendment — 2026-12-16
+
+The approved flow uses Choose places, Plan route and Review and save, preserving draft values across Back and settings pages. Mark required inputs, connect errors to fields, prevent duplicate submissions and show status. Review includes destination, dates, travelers, budget, scheduled stops, estimated travel and costs, and unknowns before a separate save confirmation. Server validation and deterministic scheduling remain authoritative. Saved access moves to the profile menu. Accessibility at zoom may require scrolling to keep controls reachable; responsive rendered verification remains required.
+
+Draft edits use a server-owned preview reference and confirmation rather than a client-authored schedule. Results remain provisional until the traveler reviews and confirms save. Map provider failure remains explicit; live vector rendering and the reported MapLibre error require user inspection because the in-app browser runtime is unavailable.
+
+## Browser-review corrections — 2026-12-16
+
+MapLibre GL 6.22.0 receives the production-bundled worker URL before map creation. The vector map retains visible attribution and an OSM light fallback. The map and place cards maintain separate hover and selection state; Cornell's marker is shown only for the explicitly identified Cornell University origin. Route fit uses available coordinates, and missing coordinates remain disclosed. Profile navigation, compact cards, footer behavior, required-field feedback and unknown-cost displays were revised. Actual rendered appearance, overlap, provider availability and assistive-technology behavior remain for the user's browser review; serving a worker is not proof of a rendered map.

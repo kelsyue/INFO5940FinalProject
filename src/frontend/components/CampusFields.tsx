@@ -18,9 +18,9 @@ export function CampusFields({ t, set }: Edit) {
         Traveling from
         <input value={t.mode === "Cornell" ? (t.campus ? `${t.campus} Campus, Ithaca` : "Ithaca, NY") : (t.travel_origin || "")} readOnly={t.mode === "Cornell"} onChange={(e) => set({ travel_origin: e.target.value })} placeholder="City or airport" />
       </label>
-      <label>Travel date<input type="date" value={t.travel_date || ""} onChange={(e) => set({ travel_date: e.target.value || null })} /></label>
-      <label>Earliest time you can leave<input type="time" value={t.travel_earliest || ""} onChange={(e) => set({ travel_earliest: e.target.value || null })} /></label>
-      <label>Return travel date (optional)<input type="date" value={t.return_date || ""} onChange={(e) => set({ return_date: e.target.value || null })} /></label>
+      <label>Travel date (optional)<input type="date" value={t.travel_date || ""} onChange={(e) => set({ travel_date: e.target.value || null })} /></label>
+      <label>Earliest time you can leave (optional)<input type="time" value={t.travel_earliest || ""} onChange={(e) => set({ travel_earliest: e.target.value || null })} /></label>
+      <label>Return travel date (optional)<input type="date" aria-invalid={!!(t.return_date && ((t.travel_date && t.return_date < t.travel_date) || (t.start && t.return_date < t.start)))} aria-describedby="return-date-guidance" value={t.return_date || ""} onChange={(e) => set({ return_date: e.target.value || null })} /><small id="return-date-guidance">{t.return_date && ((t.travel_date && t.return_date < t.travel_date) || (t.start && t.return_date < t.start)) ? "Choose a return date on or after outbound travel and itinerary start." : "Optional; must not precede outbound travel or itinerary start."}</small></label>
       <label>Earliest return time (optional)<input type="time" value={t.return_earliest || ""} onChange={(e) => set({ return_earliest: e.target.value || null })} /></label>
       {t.mode === "Cornell" && (
         <>

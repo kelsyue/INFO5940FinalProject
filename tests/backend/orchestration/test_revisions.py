@@ -5,6 +5,20 @@ from backend.contracts.operations import Revision
 from tests.backend.strategies import trip
 
 
+def test_order_is_validated_and_removal_requires_consent():
+    vs = [v.model_copy(update=dict(fee=0, tags=["art"], hours=("09:00", "18:00"), duration=30, zone="A")) for v in catalog("DC")[:2]]
+    for fuller in (False, True):
+        p = plan(trip(days=1, pace="Relaxed", fuller_day=fuller, first=("09:00", "18:00"), last=("09:00", "18:00")), vs, {}, "v")
+        ids = [v.venue.id for v in p.days[0].visits]
+        assert len(ids) == 2
+        out, diff, message = revise(p, Revision(version=1, day=1, order=ids[::-1]), vs)
+        assert not message and diff and [v.venue.id for v in out.days[0].visits] == ids[::-1]
+        unchanged, _, message = revise(p, Revision(version=1, day=1, order=ids[:1]), vs)
+        assert unchanged == p and "Confirm" in message
+        unchanged, _, message = revise(p, Revision(version=1, day=1, order=ids[:1], drop=True, protected=ids[1:]), vs)
+        assert unchanged == p and "protected" in message
+
+
 def test_swap():
     vs = [
         v.model_copy(update=dict(fee=f, tags=["art"], hours=("10:00", "16:00"), duration=30))
@@ -80,3 +94,40 @@ def test_fuller_day_can_protect_five_and_six_stops():
     for bad in ([v.id for v in vs], ["natural", "natural"]):
         with pytest.raises(ValidationError):
             Revision(day=1, version=1, protected=bad)
+
+
+def test_order_rejects_duplicate_ids():
+    import pytest
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        Revision(version=1, day=1, order=["one", "one"])
+
+
+def test_order_permutations_preserve_other_days_and_scope():
+    from hypothesis import given, settings, strategies as st
+    vs = [v.model_copy(update=dict(fee=0, tags=["art"], hours=("09:00", "18:00"), duration=30, zone="A")) for v in catalog("DC")[:4]]
+    original = plan(trip(days=2, pace="Relaxed", first=("09:00", "18:00"), last=("09:00", "18:00")), vs, {}, "v")
+    ids = [v.venue.id for v in original.days[0].visits]
+    assert len(ids) >= 2
+
+    @settings(max_examples=12, deadline=None)
+    @given(st.permutations(ids))
+    def check(order):
+        result, _, message = revise(original, Revision(version=1, day=1, order=list(order)), vs)
+        assert result.days[1] == original.days[1]
+        assert result.trip == original.trip
+        if not message:
+            assert [v.venue.id for v in result.days[0].visits] == list(order)
+        else:
+            assert result == original
+    check()
+
+
+def test_fuller_day_expands_requested_order_before_beam_pruning():
+    from backend.domain.full_day import options
+    vs = [v.model_copy(update=dict(fee=0, tags=["art"], hours=("09:00", "18:00"), duration=30, zone="A")) for v in catalog("DC")[:10]]
+    t = trip(days=1, pace="Packed", fuller_day=True, first=("09:00", "18:00"), last=("09:00", "18:00"))
+    wanted = [v.id for v in vs[-3:]][::-1]
+    choices = list(options(t, 0, vs, requested_order=wanted))
+    assert choices
+    assert all([v.venue.id for v in day.visits] == wanted for day in choices)

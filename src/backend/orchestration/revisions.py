@@ -18,6 +18,23 @@ def revise(p, r, venues):
     protect = (set(p.trip.must) & ids(old)) | set(r.protected)
     if not protect <= ids(old):
         raise ValueError()
+    if r.order is not None:
+        wanted = set(r.order)
+        if not wanted <= ids(old) or not protect <= wanted:
+            return p, [], "Choose only existing stops and retain all protected stops."
+        if wanted != ids(old) and not r.drop:
+            return p, [], "Confirm optional removals first."
+        if p.trip.fuller_day:
+            from backend.domain.full_day import options as full_options
+            choices = full_options(p.trip, i, venues, requested_order=r.order)
+        else:
+            choices = options(p.trip, i, venues)
+        best = next((d for d in choices if [v.venue.id for v in d.visits] == r.order), None)
+        if best is None:
+            return p, [], "The requested order could not be validated within the available hours, window, pace and budget. Choose another order."
+        out = p.model_copy(deep=True)
+        out.days[i] = best
+        return out, changes(p, out), ""
     if r.fill:
         from backend.domain.full_day import options as full_options, day_score
         selected = p.trip.model_copy(update={"fuller_day": True})

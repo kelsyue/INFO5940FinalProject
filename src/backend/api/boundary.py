@@ -46,7 +46,7 @@ def install(app, session, log):
             res = error(503, "Local service unavailable. Check protected storage.")
         res.headers.update(
             {
-                "Content-Security-Policy": "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'",
+                "Content-Security-Policy": "default-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; img-src 'self' data: blob: https://tile.openstreetmap.org https://tiles.openfreemap.org; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'",
                 "X-Frame-Options": "DENY",
                 "X-Content-Type-Options": "nosniff",
                 "Strict-Transport-Security": "max-age=31536000; includeSubDomains",

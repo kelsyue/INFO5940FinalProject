@@ -20,10 +20,10 @@ export function HealthPanel({
         System · {h?.protected ? "Protected" : "Checking"}
       </summary>
       <p>
-        API {h ? "online" : "pending"} · Model{" "}
+        Service {h ? "online" : "checking"} · AI assistant{" "}
         {h?.model ? "ready" : "unavailable"} · TCAT{" "}
         {h?.feed ? "imported" : "unavailable"} · Backup{" "}
-        {h?.backup ? "pending" : "no warning"} · Jobs {h?.queue}
+        {h?.backup ? "pending" : "no warning"} · Requests in progress {h?.queue}
       </p>
       {h?.alerts.map((a) => (
         <p key={a}>{a}</p>

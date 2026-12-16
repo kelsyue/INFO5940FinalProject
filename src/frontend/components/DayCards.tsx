@@ -249,7 +249,7 @@ export function DayCards({
                 {d.complete ? "Estimated daily total" : "Known subtotal"}
               </span>
               <strong>
-                {money(d.known)} <small>per adult</small>
+                {!d.complete && d.known === 0 ? "Unknown" : money(d.known)} <small>per adult</small>
               </strong>
             </div>
             <div>
@@ -258,7 +258,7 @@ export function DayCards({
                 {p.trip.adults === 1 ? "traveler" : "travelers"}
               </span>
               <strong>
-                {money(d.group)} <small>group</small>
+                {!d.complete && d.group === 0 ? "Unknown" : money(d.group)} <small>group</small>
               </strong>
             </div>
           </div>

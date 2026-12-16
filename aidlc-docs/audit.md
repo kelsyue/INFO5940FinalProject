@@ -4024,3 +4024,363 @@ aidlc-docs/audit.md, push to kels-version, merge into main and push.
 **Context**: U01 documentation reconciliation.
 
 ---
+
+
+## NFR-02 amended workload design and plan — review pending
+**Timestamp**: 2026-12-16T06:30:45Z
+**User Input**: My team approves planning around the amended benchmark workload. Keep the
+original cheaper-revision benchmark recorded as blocked and not passed, and
+report the new cases separately. Don't lower the 19/20 or 120-second pass
+mark. Prepare the design amendment and numbered plan, then stop for my
+approval.
+**AI Response**: Recorded team approval to prepare a proposed amended workload, not approval of the amendment or generated code. Prepared `construction/u01/nfr-requirements/nfr02-amended-workload-proposal.md` and `construction/plans/u01-nfr02-amended-workload-plan.md` for ten D.C. targeted optional-removal revisions with the original cases retained as blocked and not passed. A prior read-only structured check found all ten proposed baseline reductions feasible; this was not a model or timing test. The proposal retains separate 19/20 within 120 seconds rules, tool-call and protected-scope checks, and explicitly does not claim cheaper-swap coverage. No benchmark code, fixture, prices or existing approved NFR requirement changed.
+**Approval prompt**: Do you approve the complete proposed design amendment and numbered implementation plan, or request changes before implementation?
+**Context**: U01 NFR-02 design and Code Generation planning. No code, Build and Test or Operations approval inferred.
+
+---
+
+
+## NFR-02 amended workload — design and plan approval
+**Timestamp**: 2026-12-16T06:32:13Z
+**User Input**: I approve the design amendment and complete numbered plan, with these
+conditions. Change only benchmark scripts, fixtures, tests and documents, not
+application code. Stop after step 4 and show me the diff for code approval.
+**AI Response**: Recorded explicit approval of the design amendment and full numbered plan with the stated restriction to benchmark scripts, fixtures, tests and documents. Will stop after step 4 for separate code review; no application code or live benchmark changes are authorized by this decision. Original cheaper workload remains blocked and not passed; scores and requirements are unchanged.
+**Context**: U01 NFR-02 Code Generation, steps 1–4 only. No generated-code, Build and Test, push or Operations approval inferred.
+
+---
+
+### 2026-12-16T06:37:19Z — NFR-02 amended workload implementation presented for review
+
+Implemented plan steps 2–4 in the benchmark script, a separate targeted-v2 fixture, focused tests and planning documents. The original cheaper workload remains blocked and not passed. Structured preflight reported 30 feasible and 10 blocked original cases, and 40 feasible targeted-v2 cases. The focused command `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q tests/integration/test_benchmark_workloads.py tests/integration/test_model_live.py -p no:cacheprovider` returned 13 passed and 1 skipped. No live model benchmark was run. Generated-code approval and subsequent Build and Test review remain pending; no approval is inferred.
+
+### 2026-12-16T06:41:05Z — Benchmark code and fixture review
+
+**User (verbatim):**
+
+> I reviewed the benchmark.py changes with an AI assistant's help and approve the
+> benchmark code and fixture changes. First run the full Python tests. Then run
+> the original preflight, and the targeted-v2 workload with --live. No retries,
+> dropped cases or tuning. If anything blocks, including a baseline hash, stop
+> and tell me why without updating frozen values. Record all results, then stop
+> for my Build and Test review.
+
+This approves the benchmark code and fixtures; Build and Test approval remains pending.
+
+
+## 2026-12-16T06:41:46Z — Python suite blocked benchmark sequence
+
+Full Python suite on the working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`, including the approved but uncommitted benchmark changes:
+
+`env PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/brr-benchmark-coverage-20261216 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80 -p no:cacheprovider`
+
+Result: exit 1; 128 passed, 1 failed, 2 skipped, 1 warning in 22.83 seconds; domain coverage 94.03%, above the 80% threshold. `tests/integration/test_launch.py::test_conflict` failed when binding `127.0.0.1` with `PermissionError: [Errno 1] Operation not permitted` in `src/backend/runtime/launcher.py:25`; the command ran in the sandbox. The qualified local feed and authorized local model tests were skipped. The warning concerns Starlette's deprecated httpx TestClient integration.
+
+The requested sequence stopped at this failure. The original preflight and targeted-v2 live workload were not run in this sequence, and no benchmark score was obtained. Earlier original-workload evidence remains blocked and not passed; earlier targeted structured feasibility is not a live benchmark. No retry or frozen-input update occurred. Build and Test review remains pending.
+
+
+## 2026-12-16T06:43:23Z — Loopback rerun and original benchmark preflight
+
+With permission for loopback binding, the full Python suite was rerun on the working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`:
+
+`env PYTHONDONTWRITEBYTECODE=1 COVERAGE_FILE=/tmp/brr-benchmark-coverage-loopback-20261216 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -m pytest -q -rs --cov=backend.domain --cov-fail-under=80 -p no:cacheprovider`
+
+Result: exit 0; 129 passed, 2 skipped, 1 warning in 22.32 seconds; domain coverage 94.03%. Skips require a qualified local feed and an authorized local model; the warning is the Starlette/httpx deprecation. This does not erase the previous sandboxed failure recorded above.
+
+`env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python scripts/benchmark.py --workload original` exited 1: 30 feasible, 10 blocked (cases 4, 8, 12, 16, 20, 24, 28, 32, 36, 40), each because day two has no paid visit to replace. Original fixture SHA-256 `8c5bffb0fc5d9fb839dde4b40f092d9cb75095d833f559e0c196cae64a7cdf4b`; catalog version `743bc2edcbd7c0215937dc4be09f746f508593c26aa77e3456b73676265598a0`. The original workload remains blocked and not passed, with no scored cases. Under the instruction to stop if anything blocks, the targeted-v2 live workload was not run in this sequence; no frozen values were updated and no Build and Test approval is inferred.
+
+
+## 2026-12-16T06:59:38Z — Targeted-v2 live benchmark continuation
+
+**User instruction (verbatim, recorded at result time):**
+
+> Yes, proceed. The original workload's ten-case block is expected: keep it
+> recorded as blocked and not passed. Run targeted-v2 --live now. If targeted-v2
+> itself blocks on a hash, catalog or preflight check, stop and tell me without
+> changing frozen values. No retries, dropped cases or tuning. Record every
+> result, then stop for my Build and Test review.
+
+The user explicitly authorized proceeding despite the expected original-workload block. Ran `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src:$PWD" .venv/bin/python -u scripts/benchmark.py --workload targeted-v2 --live` once on macOS 26.5.2 arm64, Python 3.11.15, working tree based on `f0e03aeefcfd7cb02ff2d6705abbbef06dada478`. The hash checks passed and structured preflight reported 40 feasible, zero blocked. Both unscored warmups missed. All 40 scored cases completed; generation 0/20, revision 0/20, both failed the unchanged 19/20 within 120 seconds criterion; exit status 1. All scored cases emitted empty tool outcome lists and the combined reason `fallback or unmet case expectation`. No scored hard-deadline violations were reported. Generation median 1.337 s, p95 1.512 s; revision median 42.444 s, p95 53.907 s. Some records report an internal `repairs: 1`; no manual case retries or substitutions were made. These results do not diagnose each miss. The [full per-case output](construction/build-and-test/nfr02-targeted-v2-live-20261216.md) includes both warmups, every case, timings, tool outcomes and score. The original cheaper workload remains separately blocked and not passed. Build and Test approval remains pending.
+
+
+## 2026-12-16T07:06:29Z — Approval of routing fix and workload amendment
+
+**User (verbatim):**
+
+> I approve this design direction and plan with these changes. (1) Fix both "visit" checks in planning.py, not only the routing, and test that "I want to visit the Met" still works as an addition. (2) Do not assume this fixes revisions; record why they recorded no tool calls as undetermined. (3) State that the workload was amended after the failed run, and keep that 0/20 and 0/20 result visible. Keep the 19/20 threshold and time limit. Show me the code diff before anything is approved, and do not run the benchmark yet.
+
+Design and plan approved with these conditions; generated code and Build and Test remain unapproved.
+
+## 2026-12-16T07:23:05Z — Targeted-v3 continuation presented for review
+
+**User input (verbatim):**
+
+> Continue our AI-DLC workflow. The last session hit its usage limit during the approved targeted-v3 change. Read AGENTS.md, aidlc-state.md, the latest audit.md entries, the plan and git diff. Do not restart or redo completed edits. Also check that "visit MoMA" and "visit Central Park" route as additions; if that needs a change to the approved plan, ask me first. Finish the approved changes, run the relevant tests, show me the results and diff, then stop. Do not run the benchmark.
+
+Continued the approved named-place routing correction; both phrases route to grounded addition and a missing grounded place is rejected. This is within the approved named-place design. Completed the targeted-v3 performance instructions and focused tests. `env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. .venv/bin/python -m pytest -q tests/backend/orchestration/test_grounded_revision.py tests/integration/test_benchmark_workloads.py tests/integration/test_model_live.py -p no:cacheprovider` returned 22 passed, 1 skipped in 8.89 seconds; the live-model test was not authorized. No benchmark was run. Generated code and Build and Test remain unapproved; the targeted-v2 failure and undetermined revision miss cause remain recorded.
+
+## 2026-12-16T07:29:17Z — Narrow reduction routing fix and verification
+
+**User input (verbatim):**
+
+> Run the frontend build, frontend tests and full Python suite. Also test how these route: "visit MoMA", "Reduce day two to one visit", "visit fewer places on day two" and "I only want to visit one place". Only the first should be an addition. Show me the results and the planning.py diff. If anything fails, propose a fix and wait.
+
+The frontend build and 46 frontend tests passed. The sandboxed Python suite had 133 passed, 1 failed and 2 skipped; `test_conflict` could not bind loopback. Routing sent “visit fewer places on day two” to addition; the other three phrases routed as requested. A narrow fix and loopback rerun were proposed.
+
+**User input (verbatim):**
+
+> I approve a narrow fix: treat "visit" followed by reduction wording (such as fewer, less, only or a number) as a revision, while keeping named places as additions. Add regression tests for the four phrases and the grounded-place check. Record that keyword routing may still misread other wording. Rerun the full Python suite with loopback permission, plus the frontend tests and build.
+
+Implemented the approved keyword correction and regression tests; documented the remaining routing limitation. On the final code, the full Python suite with loopback permission returned 140 passed, 2 skipped, 1 warning, with 94.03% domain coverage in 22.91 seconds. The skipped tests require a qualified local feed and an authorized local model; the warning is a Starlette/httpx deprecation. Frontend build passed; frontend tests passed 46/46. No benchmark was run. Code and Build and Test approval are not inferred.
+
+## 2026-12-16T07:30:50Z — Continuation and review request
+
+**User input (verbatim):**
+
+> Continue our existing AI-DLC v1.0.1 workflow. Read AGENTS.md, aidlc-docs/aidlc-state.md, the latest audit.md entries, the relevant plan and git diff. Do not restart or redo completed edits.
+>
+> Context: the approved targeted-v3 changes are implemented and awaiting code review. Frontend build and 46 frontend tests passed. The Python suite had 1 failure from a denied loopback bind. "visit fewer places on day two" wrongly routes as an addition.
+>
+> I approve a narrow fix: treat "visit" followed by reduction wording (such as fewer, less, only or a number) as a revision, while keeping named places such as "visit MoMA" as additions. Add regression tests for "visit MoMA", "Reduce day two to one visit", "visit fewer places on day two", "I only want to visit one place" and the grounded-place check. Record that keyword routing may still misread other wording. Rerun the full Python suite with loopback permission, plus the frontend tests and build. Show me the results and diff, then stop. This is not code or Build and Test approval. Do not run the benchmark.
+
+The prior entry records this same fix and the requested successful reruns, completed before this repeated request. Reviewed the current diff and retained those results without repeating completed work. No benchmark was run; code and Build and Test approval remain pending.
+
+## 2026-12-16T07:48:04Z — Route steps design and code plan proposed
+
+**User input (verbatim):**
+
+> Using AI-DLC v1.0.1, inspect the app at https://localhost:8443, the code, requirements, stories and design documents. Give me one combined design update and one code-generation plan for all of this:
+>
+> Flow and layout
+>
+> Replace the three tabs with route steps: (1) Choose places, map shows pins; (2) Plan route, numbered stops joined by lines labeled approximate; (3) Review and save, whole route framed. Keep choices on Back. Move Saved into the profile menu.
+> Full screen, 35% panel and 65% map, small header, fewer headings. No scrolling on laptop screens; use Next/Back and pages.
+>
+> Screens
+>
+> Explore and details: clear city and starting point, filter chips, three compact cards per page, clean detail view, Back keeps my place.
+> AI: prominent "Plan with AI" or "Build your own," with example prompts, only real model features.
+> Itinerary: short step-by-step settings, required fields marked, errors beside fields, timeline with add, remove and reorder, unknown costs never shown as $0.
+>
+> Look
+>
+> Map: Apple Maps-inspired light style (not Apple's service or assets), soft land, pale blue water, muted parks, few labels. Free, no new key, with attribution. Start on Cornell/Ithaca, zoom smoothly, 3D only if low-risk.
+> Visual reference only: https://github.com/nexron171/SimVirtualLocation (README screenshot). Don't copy its code or assets.
+> Markers: Lucide category icons instead of C/F/N, numbered stops, red selected state, linked to cards.
+> Style: keep branding and light mode, Cornell red #B31B1B, Inter, consistent spacing.
+>
+> Don't invent data. Separate visual changes from new functionality (such as reordering or "No car" filtering). List affected documents, tests, effort and risks. Then stop and wait for my approval.
+
+Read existing workflow records, relevant code and prior design. Local endpoint returned HTTP 200, but the browser runtime was unavailable, so neither the rendered interface nor reference screenshot was visually inspected. Prepared `construction/u01/functional-design/route-steps-design-proposal.md` and `construction/plans/u01-route-steps-code-generation-plan.md` for review, with provider, reorder, accessibility and data limitations. No application code or benchmark was run. The pending targeted-v3 code and Build and Test approvals remain separate. Review prompt: approve the proposed combined design and full code-generation plan, or request changes before implementation.
+
+## 2026-12-16T07:57:53Z — Route steps design and plan approved
+
+**User input (verbatim):**
+
+> approve the combined design update and code-generation plan. Given our submission deadline, please proceed efficiently by reusing existing components, APIs, validation mechanisms, and dependencies. Prioritize the OpenFreeMap integration, three-step planning interface, 35/65 panel-to-map layout, improved destination markers, and prominent AI planning functionality. Parallelize independent implementation tasks where appropriate while maintaining a single, consistent AI-DLC workflow.
+>
+> Please also implement comprehensive UI guardrails throughout the itinerary planning process. Before users proceed to the next step or generate an itinerary, validate that all necessary information has been provided, including travel dates, budget, number of travelers, starting location, and destination preferences where required. If information is missing or invalid, highlight the relevant fields, display clear inline error messages, and explain exactly what users need to correct. Prevent users from submitting incomplete or infeasible itineraries, selecting invalid date ranges, exceeding applicable constraints without acknowledgment, or accidentally submitting duplicate requests. Preserve all previously entered information when users navigate backward or correct errors. Required fields should be visually identifiable, and optional fields should be clearly distinguished.
+>
+> The interface should guide users through each step intuitively, with contextual instructions, clear progress indicators, appropriate disabled button states, loading feedback, and confirmation before saving an itinerary. Before final submission, provide a review screen summarizing the selected destinations, dates, travelers, budget, schedule, transportation assumptions, estimated costs, and any unverified information. Allow users to return to the relevant step to make corrections without losing their progress. Ensure these guardrails are supported by backend validation so invalid requests cannot bypass the interface.
+>
+> Please verify the actual rendered application, test valid and invalid user journeys, and resolve visual and functional issues before presenting the generated code for review. Maintain accurate AI-DLC documentation and audit records throughout implementation, including the new validation requirements and corresponding tests. This message authorizes the agreed design and code-generation plan, while generated-code approval and final Build and Test approval remain separate gates.
+
+Combined design and plan approved, with additional guardrails and rendered verification. Code generation is in progress; generated-code and final Build and Test approvals remain separate. Existing benchmark restrictions remain in force.
+
+## 2026-12-16T08:06:23Z — Route-step implementation, verification incomplete
+
+Implemented the draft three-step workspace, three-card discovery pages, profile Saved access, paged trip settings, AI/manual choice, required-field feedback and review summary; added OpenFreeMap/MapLibre with Lucide icons and OpenStreetMap fallback; added target-day ordered revision validation, duplicate active-request protection and save guards for incomplete plans. Unknown-admission and estimated-travel warnings remain reviewable and require explicit acknowledgment; other unrecognized issues block save. Previous targeted-v3 changes remain in the tree. Reordering currently applies to saved itineraries through revision, and the compact settings and results can still scroll; no claim of fully meeting the no-scroll requirement is made.
+
+After an earlier run exposed five integration failures from newly required inputs, updated those test requests; after a frontend integration run exposed navigation and no-WebGL failures, fixed those paths. Full Python suite on integrated backend: 144 passed, 2 skipped, 1 warning, 94.06% domain coverage in 24.44 seconds; the two subsequent added property/duplicate-order tests passed in the 9-test revision suite. Frontend build passed, with Vite's large-chunk warning (1.79 MB JS before compression); frontend suite passed 49 tests in 15 files. `git diff --check` passed. The live feed and local model tests were skipped. No benchmark was run.
+
+The in-app browser and Node REPL browser control were unavailable. The running local endpoint was not visually verified, and no responsive screenshots, live map rendering, keyboard/screen-reader walkthrough or real end-to-end user-journey evidence were obtained. These and uncompleted plan checks remain open; do not treat automated results as generated-code approval or final Build and Test approval.
+
+## 2026-12-16 — Manual review requested corrections
+
+**User input (verbatim):**
+
+> Request Changes. I am not approving the generated code or Build and Test yet. I tested the app at https://localhost:8443/. The features I tried work, but:
+>
+> 1. The destination photo under "Where to next?" is far too large. It pushes the places off screen and forces scrolling. Replace it with compact place cards with small thumbnails, so at least 3 places are visible on my laptop without scrolling.
+> 2. The page still scrolls. At 100% zoom the page should not scroll, and Next and Generate should stay visible. Long lists can scroll inside their own panel.
+> 3. The map shows "Light map unavailable; showing the OpenStreetMap fallback," so OpenFreeMap is not working. Find the cause and fix it, or tell me why it can't be fixed. Update the design first, then regenerate only the affected code and run the affected tests. Log this in audit.md, including that I tested it manually. You can also check on my local browser: https://localhost:8443/
+
+The user reports manually testing the local app and that the features tried work, while identifying the three issues above. This is a request for changes, not generated-code or Build and Test approval. Updated the combined functional design first; code correction and focused verification follow.
+
+### 2026-12-16T08:18:47Z — Manual-review corrections, verification limits
+
+Updated the design before code. Reduced discovery card thumbnail sizing and desktop spacing, constrained document scrolling while retaining scrollable internal content, and placed Generate in the fixed footer using the existing validated form. Replaced the map's unconditional fallback on every MapLibre error with a load timeout and recovery on a later successful load; WebGL initialization failure still falls back. The earlier handler is a confirmed possible cause of premature fallback, but the specific cause observed in the user's browser is not established: browser/console control was unavailable. OpenFreeMap style and tile metadata returned HTTP 200 through the available network check; that is not proof of browser rendering. The local service currently serves the earlier release; these source/build changes were not switched into it.
+
+`npm run build` passed with the existing large-chunk warning. Focused frontend tests covering workspace, trip editor, map fallback and workspace integration: 29 passed in 4 files. `git diff --check` passed. Actual laptop viewport fit, absence of document scroll, live OpenFreeMap rendering and the reported fallback require rendered retesting. No benchmark ran and no generated-code or Build and Test approval is inferred.
+
+## 2026-12-16T08:26:30Z — Route-step continuation and local launch authorized
+
+**User input (verbatim):**
+
+> Approve & Continue. Proceed with the approved design and code-generation plan under AI-DLC v1.0.1. Act as a senior UI/UX designer and frontend engineer, using Apple Maps, Airbnb, and Google 3D Area Explorer as design references. I want a cohesive, polished redesign, not isolated CSS adjustments.
+>
+> Implement all previously specified requirements, including the 35/65 panel-to-map layout, modern light vector basemap, recognizable map icons, smooth camera transitions, three-step navigation, three compact destination cards per page, minimal page scrolling, persistent footer actions, Saved in the profile menu, prominent AI planning, and preservation of user inputs when navigating backward. Include validated itinerary reordering, adding and removing destinations, and a review before saving. Resolve the underlying MapLibre issue rather than simply reverting to the old map.
+>
+> Implement UI guardrails throughout the user journey, including required-field validation, inline errors, contextual instructions, disabled states, loading feedback, duplicate-submission prevention, and backend validation. Maintain consistent typography, spacing, subtle Cornell branding, and visual hierarchy across every screen.
+>
+> Since you cannot access my browser, complete the implementation and available automated testing without waiting for manual visual verification. Safely rebuild and launch the latest version at https://localhost:8443/ and verify that it is serving the updated implementation. I will personally inspect and test the application afterward.
+>
+> Cross-check all previously approved requirements before handing it back to me. Do not request intermediate approvals for minor visual decisions within the approved scope. Maintain accurate audit records and requirements traceability, and request approval for material scope changes. Generated-code acceptance and final Build and Test approval must remain pending until my review. Proceed with implementation now.
+
+The user authorizes continuing the approved plan and explicitly authorizes rebuilding and launching the latest local release for personal inspection. Generated-code acceptance and final Build and Test approval remain pending; no benchmark is authorized.
+
+### 2026-12-16T08:29:38Z — Route-step implementation and local release
+
+Continued the approved work, preserving earlier uncommitted changes. Added server-owned, confirmation-bound unsaved draft revision jobs so target-day reorder, eligible addition and consented removal can be previewed before first save; fuller-day search now follows the requested order before beam pruning. The route workspace uses the existing three-step, paged settings and review flow, compact cards, fixed footer, profile Saved, AI/manual choice, and map components. Improved map initialization/resource diagnostics; the previous any-error fallback had already been replaced with a delayed fallback and recovery. The user's specific MapLibre failure remains undiagnosed without their browser console and actual live vector rendering remains unverified. The fallback remains available.
+
+Frontend build and suite: 52 passed in 15 files; Vite reported a large 1.79 MB JS chunk. Full Python suite: 148 passed, 2 skipped, one Starlette/httpx deprecation warning, domain coverage 94.09% in 26.61 seconds. Skips require a qualified local feed and authorized live model. The draft endpoint uses existing session-owned job lookup and has source-confirmation, expiration and save-path tests; a separate cross-session endpoint regression remains open. No benchmark was run.
+
+Staged and verified `/Users/jellies/Library/Application Support/BigRedRoutes/releases/candidate-route-steps-20261216-0829` against the tested working build, gracefully stopped the prior local app, switched to the staged release and launched it. Localhost returned HTTP 200 with the staged asset names and `/api/v1/health/live` returned `{"live":true}`. This establishes the selected app is serving, not visual layout, map rendering, accessibility or end-to-end user acceptance. The user will personally inspect it. Generated-code and final Build and Test approval remain pending.
+
+## 2026-12-16T08:44:43Z — Browser-review corrective work authorized
+
+**User input (verbatim):**
+
+> Approve & Continue with the corrective work under AI-DLC v1.0.1. Address the actual root causes identified in my browser review rather than implementing superficial workarounds. Specifically, inspect the installed MapLibre version and configure Vite to bundle its worker using the appropriate `?url` import and `maplibregl.setWorkerUrl()` configuration, or the equivalent supported by the installed version. Verify that the generated worker exists in the production build, is included in the staged release, and returns HTTP 200 with the correct JavaScript content type from FastAPI. Do not consider the map fixed simply because the fallback works or the frontend builds.
+>
+> Implement every remaining finding from my browser review, including the light fallback basemap, Cornell starting marker, automatic map bounds, category-specific markers, synchronized hover and selection states, accurate legends and attribution, label overlap, required-selection guardrails, unknown-cost displays, removal of developer-facing terminology, styled profile navigation, removal of redundant information, genuine sourced destination photographs where available, footer overlap corrections, and accessibility improvements.
+>
+> Assign independent map, UI/UX, and validation/accessibility workstreams where possible, then conduct an integrated review. Cross-check every reported defect against its actual correction and test evidence. Run the applicable automated tests, rebuild and stage the updated application, and verify that https://localhost:8443/ serves the latest assets, including the MapLibre worker. Since you cannot access my browser, I will perform final rendered verification myself.
+>
+> Record my feedback, corrective authorization, implementation decisions, and actual verification results in the AI-DLC audit. Do not claim that an issue is resolved without supporting evidence. Keep generated-code acceptance and final Build and Test approval pending until my manual review. Proceed with the corrections now.
+
+The user authorized the specified corrective work and local staged-release verification, with manual rendered verification reserved to them. Generated-code and Build and Test acceptance remain pending. Map, interface, and validation/accessibility workstreams proceed under one workflow; the prior benchmark restriction remains in force.
+
+**User follow-up (verbatim):** `contiune`
+
+### 2026-12-16T15:43:41Z — Browser-review corrections and worker delivery
+
+Inspected installed `maplibre-gl` 6.22.0: it exports `setWorkerUrl`. Added `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url` and configured the URL before map construction. Production output contains `assets/maplibre-gl-worker-Q4qRJNbH.js`, 521,352 bytes. Staged release manifest includes its SHA-256 `9d2d033deaf868468dc13659ca8eaa04002d9eb643ae011e8720109deb7c1b88`; release verification passed and the staged hashes match the working build. After gracefully restarting the local service with the staged release, FastAPI returned the worker with HTTP 200, `Content-Type: text/javascript; charset=utf-8`, and the same SHA-256. The app root served `index-DhXTSTyg.js` and `index-DgWN2JUM.css`, and health returned `{"live":true}`. Worker delivery is verified; successful live WebGL map rendering is not.
+
+Cross-check of the requested findings:
+
+| Finding | Correction/evidence | Remaining verification |
+|---|---|---|
+| MapLibre worker | Vite worker URL and `setWorkerUrl`; build, manifest, HTTP status/type and response hash verified as above | User must check actual vector rendering and browser console; no visual pass is claimed |
+| Light fallback and attribution | Existing OSM fallback and provider attribution retained; no-WebGL fallback test passed | Color and attribution placement require rendered review |
+| Cornell marker, bounds and category markers | Explicit Cornell University origin marker; route fit, category icons and numbered route markers implemented | Geographic presentation, label overlap and fit require browser review; no marker is invented for an unlocated origin |
+| Hover and selection | Separate hover and selected state; workspace regression covers card-to-map and map-to-card hover without persistent selection | Actual map interaction, keyboard and visual feedback require browser review |
+| Legends, labels and footer overlap | Origin/numbered-stop legend entries, distinct map notice placement, styled profile and bounded/wrapping footer | Rendered overlap/fit at the user's viewport remains unverified |
+| Required choices and accessibility | Required inputs and interests retain validation; optional must-sees labeled, errors focus the summary and navigate to affected settings page | End-to-end screen-reader and keyboard testing remains open |
+| Unknown costs | Incomplete zero totals display Unknown; existing cost and warning tests retained | Actual combinations and presentation require browser review |
+| Developer wording and redundancy | Status and guidance language revised, without hiding actual readiness or source limitations | User-facing copy needs rendered review |
+| Sourced photos | Existing locally stored photos retain recorded source/license links; no photo is invented where none is available | Individual photo correspondence and rendered presentation not independently reverified |
+
+`npm run build` passed with the 1.79 MB main-chunk warning. Frontend suite returned 53 passed across 15 files, including the WebGL-unavailable fallback simulation and hover regression. No backend code changed in this correction; the preceding full Python suite recorded 148 passed, 2 skipped and 94.09% domain coverage. `git diff --check` passed. No benchmark was run. User browser inspection, generated-code acceptance and final Build and Test approval remain pending.
+
+## 2026-12-16T15:47:57Z — UI/UX review approval and final reconciliation request
+
+**User input (verbatim):**
+
+> Approve & Continue. I have manually reviewed and approved the updated UI/UX. Present any remaining non-UI generated-code issues requiring acceptance, and record my actual review and approval in audit.md.
+>
+> Prioritize completing all outstanding AI-DLC v1.0.1 requirements based on the final submission rubric and previous grading audit. Resolve remaining audit inconsistencies, missing approval records, incomplete traceability, outdated documentation, open acceptance criteria, benchmark requirements, and applicable testing obligations. Ensure audit.md, aidlc-state.md, requirements, user stories, design documents, code-generation plans, test reports, and README accurately reflect the final implementation.
+>
+> Complete the remaining applicable Build and Test activities and present the final results for my approval. Do not fabricate historical approvals, timestamps, test results, or completed requirements. Ask me only for necessary decisions or required approval gates. Our goal is to satisfy all repository rubric criteria for 105/105. Do not introduce unnecessary features or start Operations.
+
+The user reports personally reviewing and approving the updated UI/UX. This is recorded at the actual time of this message and is scoped to UI/UX; no approval of non-UI generated code or final revised Build and Test is inferred. The user requests a review of remaining non-UI code and eventual Build and Test under the existing gates. Operations remains outside scope.
+
+### 2026-12-16T15:51:04Z — Final-evidence reconciliation and non-UI review prepared
+
+Located the user-supplied final rubric text in this audit beginning near line 2780; the separate earlier grading audit's complete findings and exact IDs remain unavailable. Updated the reconciliation review to distinguish those facts, without altering or reconstructing historical records. Updated README, API documentation, benchmark proposal clarification, coverage map, route-step plan, state and Build and Test summary with the current scoped UI review, actual prior results and remaining limitations. Prepared `docs/final-submission-evidence.md` and `construction/plans/u01-non-ui-generated-code-review.md`; the local non-UI diff is `/private/tmp/brr-non-ui-code-review.diff`. A local link check across seven updated documents found zero missing file targets; `git diff --check` passed.
+
+Presented two decisions: whether to approve the described non-UI generated code before final Build and Test, and whether to lift the earlier no-new-benchmark instruction for the frozen targeted-v3 live workload. Neither approval is inferred from the UI review or the current request. Original NFR-02 remains blocked, targeted-v2 failed 0/20 for both operations, and targeted-v3 remains unscored. No new test or benchmark was run during this reconciliation. Final Build and Test approval and Operations remain pending/out of scope respectively.
+
+## 2026-12-16T15:54:02Z — Non-UI code approval and targeted-v3 live authorization
+
+**User input (verbatim):**
+
+> Approve & Continue. I authorize the non-UI generated code to proceed to Build and Test and approve the targeted-v3 live benchmark using the existing frozen inputs and limits. Preserve the failed targeted-v2 results and document why the original workload remains blocked.
+>
+> Complete all remaining applicable AI-DLC v1.0.1 Build and Test activities, reconcile the audit and state records, and cross-check the repository against every final rubric criterion. Identify and resolve any remaining submission blockers within the approved scope. Present the final test results, benchmark results, outstanding limitations, and rubric compliance checklist for my final approval.
+
+The user explicitly approves the presented non-UI generated code for Build and Test and authorizes the targeted-v3 live benchmark with its existing frozen inputs and limits. This does not approve final Build and Test results, alter thresholds, approve changes to frozen data, or authorize Operations. The original workload remains blocked and not passed; the targeted-v2 failure remains historical evidence.
+
+## 2026-12-16T16:14:18Z — Targeted-v3 scored run
+
+Ran the user-authorized targeted-v3 live workload once with the existing frozen inputs and limits. Fixture/catalog hash checks passed and structured preflight found 40 feasible, zero blocked. Generation warmup hit; revision warmup missed. All 40 scored cases completed with no substitutions or manual retries. Generation passed 20/20, median 1.414 s, p95 1.775 s. Revision failed 0/20, median 52.609 s, p95 56.435 s; every revision had empty tool outcomes and the combined miss `fallback or unmet case expectation`. No scored hard-deadline violations were recorded. Exit status 1; the overall workload failed because both operations must pass. The observations do not establish why the calls were absent. The [full per-case record](construction/build-and-test/nfr02-targeted-v3-live-20261216.md) preserves all raw lines and output SHA-256 `ed2a22c532f7e5cb24b36db8f5c1633368330966497cef34df68c56b20e707d7`.
+
+The original cheaper workload is still blocked and not passed: the ten D.C. scenarios have no paid admission to reduce. The prior targeted-v2 live result remains 0/20 generation and 0/20 revision. Targeted-v3 is a different workload and its generation pass does not establish original or overall NFR-02 compliance. Final Build and Test approval remains pending.
+
+## 2026-12-16T16:20:06Z — Build and Test continuation evidence
+
+Following the user's recorded UI/UX approval and explicit authorization of non-UI generated code and the frozen targeted-v3 live run, the current working-tree frontend production build passed and 53 frontend tests passed. The full Python suite rerun with loopback access passed 149 tests, skipped the qualified-feed and opt-in model tests, and reported one Starlette/httpx deprecation warning and 94.09% backend-domain coverage; the newly added cross-session draft-revision test is included. A separate authorized model-readiness test passed. F-class Ruff and npm/Python dependency vulnerability audits passed; the dependency audits required network-authorized reruns after sandboxed attempts failed. The build emitted a large-chunk warning and `use client` notices. See the [Build and Test summary](construction/build-and-test/build-and-test-summary.md) for commands, environment, limitations, and diagnostic observations.
+
+One additional synthetic revision diagnostic was not a scored benchmark run: it returned no tool calls and fell back after proposal validation failures, with the first model response reaching its length limit. It does not establish the cause of each benchmark miss. A single-sample in-process lookup check under one actual inference and one queued job returned HTTP 200 for each read; it is not a production load or network benchmark. The original workload remains blocked, targeted-v2 remains failed, and targeted-v3 failed overall (generation 20/20, revision 0/20). Private-feed, fresh-device, native trust, comprehensive accessibility and observed restore evidence remain open. User approval of these final Build and Test results remains pending; no Operations or publication is authorized by this record.
+
+## 2026-12-16T16:26:43Z — Build and Test record approved; revision diagnosis requested
+
+User input (verbatim):
+
+> Approve. Prioritize resolving the remaining rubric and AI-DLC v1.0.1 submission blockers. Diagnose why targeted-v3 revision failed 0/20 despite generation passing 20/20, particularly the invalid model responses, missing tool calls, schema validation failures, and output-length limits. Identify the root cause and propose a focused corrective code-generation plan for approval. Preserve the frozen benchmark inputs, acceptance thresholds, and all previous failed results.
+>
+> Complete any remaining feasible verification activities, requirements traceability, acceptance criteria, documentation, and audit reconciliation. For checks requiring my physical laptop or another teammate, provide exact instructions so we can complete them quickly. Do not modify the approved UI unnecessarily.
+>
+> Cross-check every final rubric criterion and distinguish completed, failed, unverified, and historically missed requirements. Follow the applicable AI-DLC approval gates, then prepare the final tested repository for publication. Our priority is maximizing rubric compliance without fabricating evidence or starting Operations.
+
+The approval applies to the just-presented Build and Test results as an accurate record, including failures and unverified checks. It does not convert any failed or blocked criterion to a pass, approve proposed revision code, authorize a new scored benchmark, or establish that uncommitted changes are published. Continue the existing U01 workflow; prepare a corrective code-generation plan and request its explicit approval before implementation. No Operations.
+
+## 2026-12-16T16:28:40Z — Revision diagnostic and plan approval request
+
+The isolated synthetic live-model diagnostic used the existing revision path without changing benchmark inputs or code. The initial response exhausted its 1,024-token output budget, ended with invalid JSON and made no tool calls. The second response was constrained to the full Proposal schema, but that repair request did not expose tools and its `trip` failed the Pydantic cross-field check `Select a destination`. The request safely fell back. These are observed facts for one synthetic request; the original scored run only recorded combined misses and empty tool outcomes, so this is not proof that every case failed identically. The existing generation path uses a compact schema and different approved targeted-v3 scoring. See the [Build and Test record](construction/build-and-test/build-and-test-summary.md) and [proposed corrective plan](construction/plans/u01-revision-model-correction-plan.md).
+
+Approval prompt: Approve the complete proposed U01 revision correction plan and its execution sequence, or request changes. Explicit approval is required before affected code generation; generated-code and subsequent Build and Test approval remain separate. Frozen benchmark inputs, thresholds and historical failed results are preserved. A new scored live run is not yet authorized.
+
+## 2026-12-16T16:30:18Z — Revision correction plan approved
+
+User input (verbatim):
+
+> Approve & Continue. I approve the complete corrective code-generation plan and its execution sequence under AI-DLC v1.0.1. Implement the compact revision intent, server-side trip preservation, genuine tool-call requirements, and associated validation safeguards. Preserve the approved UI, frozen benchmark inputs, acceptance thresholds, and historical results.
+>
+> Complete the implementation and present the generated code for approval before proceeding to final Build and Test. Prioritize resolving NFR-02 and completing all remaining feasible rubric requirements. Record all decisions and evidence accurately in the audit.
+
+The user approves the complete [U01 correction plan](construction/plans/u01-revision-model-correction-plan.md). Their explicit instruction to present generated code before final Build and Test controls the timing of the plan's full-suite/build step; focused code-generation verification may precede code review. Generated-code acceptance, any new scored live benchmark and final Build and Test remain separate decisions. Historical results and frozen workloads remain unchanged.
+
+## 2026-12-16T16:37:09Z — Revision correction generated for review
+
+Implemented the approved compact revision intent in `src/backend/tools/schemas.py` and `src/backend/model/gateway.py`, plus focused tests in `tests/backend/model/test_gateway.py` and `tests/backend/orchestration/test_grounded_revision.py`; `planning.py` required no edit for this correction. A requested constraints call must actually succeed through the existing registry; tool results do not enter the separate bounded intent extraction, and the server constructs the proposal with the original trip. Invalid/truncated responses, tool failures, timeouts and cancellation do not claim a successful revision. No frontend, benchmark fixture, benchmark script, score threshold or historical result was changed in this correction.
+
+Focused command `env PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q tests/backend/model/test_gateway.py tests/backend/orchestration/test_grounded_revision.py tests/backend/orchestration/test_revisions.py tests/backend/orchestration/test_planning.py tests/backend/tools -p no:cacheprovider` passed 47 tests in 0.68 seconds. F-class Ruff on the affected files and `git diff --check` passed; the first Ruff run found an unused test import, which was removed before the passing rerun. Property-based integer-boundary coverage was added; this does not complete all broader PBT obligations.
+
+Separate unscored synthetic live checks informed the correction. Two early tool-prompt versions exhausted 256-token limits twice without calls and fell back (17.521 and 15.612 seconds). A simplified tool prompt succeeded but its first compact-intent prompt guessed unwanted flags and changed the wrong aspect of the test trip; a following attempt kept the trip but omitted the count and remained pending. The final version required all four fields and separated tool output from extraction: one synthetic check made one genuine successful constraints call, returned a valid count-one intent, reduced the first day from two visits to one, preserved the trip and the other day, and completed in 5.781 seconds. A single example does not prove model reliability or pass NFR-02. No scored benchmark was run.
+
+The user directed review of the [generated code](construction/plans/u01-revision-correction-generated-code-review.md) before final Build and Test. Approval of generated code is requested; full Python/frontend tests, build and any newly authorized scored benchmark remain later steps, as does their separate results review. Security, resiliency and property-testing applicability and residual limits are summarized in the review. No Operations or publication.
+
+## 2026-12-16T16:39:05Z — Revision correction generated code approved for Build and Test
+
+User input (verbatim):
+
+> Approve & Continue. I approve the generated code for the revision correction and authorize proceeding to Build and Test under AI-DLC v1.0.1. Run the full frontend and Python test suites, production build, security checks, and targeted-v3 live benchmark using the unchanged frozen inputs and acceptance thresholds. Preserve all historical failures and diagnostic results.
+>
+> Complete all remaining feasible verification and rubric requirements, reconcile audit.md and aidlc-state.md, and present the final results and outstanding submission blockers for my approval. Do not change the approved UI, weaken acceptance criteria, fabricate evidence, or start Operations.
+
+The generated correction is approved for Build and Test and one new targeted-v3 live run is authorized. This does not approve the forthcoming results, modify NFR-02 criteria, approve any unrelated new code, or authorize Operations. Earlier benchmark failures and diagnostic records remain preserved. Current fixture and benchmark-script SHA-256 values match the earlier targeted-v3 run.
+
+## 2026-12-16T16:43:22Z — Revision correction Build and Test results
+
+After the user's generated-code approval and explicit live-run authorization, the current working-tree frontend production build passed and all 53 frontend tests passed. The full Python suite with loopback permission passed 156 tests, skipped the qualified-feed and opt-in live-model checks, and reported one Starlette/httpx warning and 94.09% domain coverage. F-class Ruff passed. The network-authorized npm and locked Python dependency audits reported zero known vulnerabilities. A limited scan of 352 tracked or non-ignored files below 2 MB found no matches for three specified secret patterns; it is not a complete secret or Git-history review. The build's main chunk warning and ignored `use client` notices remain. The security and E2E test instruction files were added to document executable checks and separate physical-device evidence.
+
+One authorized targeted-v3 live run on unchanged frozen inputs, catalog and script passed preflight (40 feasible), both warmups and all 40 scored cases. Generation was 20/20 (median 1.215 s, p95 1.321 s); revision 20/20 (median 5.809 s, p95 5.953 s), each scored revision recording a successful constraints call. No scored hard-deadline violation was reported. Exit 0. Raw output SHA-256 `7cd57499efdcb87e988ef6aa682e2b8e3bdba79634982c0a194470637c5262aa`; [full report](construction/build-and-test/nfr02-targeted-v3-correction-live-20261216.md). This amended result does not establish the original blocked cheaper-swap requirement. Prior targeted-v2 and targeted-v3 failures and diagnostic results remain preserved.
+
+Fresh-device installation and native browser trust, qualified feed, broad assistive-technology checks, protected restore drill, production saturation and the final presentation/demo/peer-evaluation submissions remain unverified. The working tree remains uncommitted. The user is asked to review this latest [Build and Test record](construction/build-and-test/build-and-test-summary.md), including all limitations; no approval of it, publication or Operations is inferred.
+
+## 2026-12-16T16:49:13Z — Final Build and Test approval and submission authorization
+
+User input (verbatim):
+
+> Approve & Continue. I approve the final Build and Test results as accurately recorded, including the successful targeted-v3 benchmark, original blocked workload, historical failures, and remaining unverified checks. Record my final approval in audit.md and aidlc-state.md.
+>
+> Perform a final AI-DLC v1.0.1 and rubric compliance review, resolve any remaining documentation or audit inconsistencies, and ensure all applicable Construction approval gates are complete. Prepare, commit, and push the final submission to GitHub, then verify that the public repository matches the tested implementation and contains all required artifacts. Provide a final submission checklist identifying anything that still requires human action. Do not fabricate evidence or start Operations.
+
+The user approves the final Build and Test results as an accurate record, explicitly including the original blocked requirement, failures and unverified checks. The user authorizes a submission commit and push. This does not turn blocked or unverified items into passes, repair the historically missed map-plan gate, establish that the repository is publicly accessible, or authorize Operations. Publication and remote verification will be reported only after observation.
+
+## Final Construction submission review — 2026-12-16
+
+The current U01 revision plan, generated correction, and final Build and Test record each have separate user approval. The prior map pre-generation gate remains historically missed despite retrospective scope review. No previously blocked or unverified requirement was converted to a pass. The original NFR-02 remains blocked; the amended targeted-v3 pass and previous failures remain separately recorded. The final rubric evidence and human handoff were reconciled with the approval and preserve the remaining fresh-device, accessibility, recovery, qualified-feed, presentation, demo, peer-evaluation and audit-history limitations. Security and resiliency checks are scoped to the recorded tests and dependency scans; not all live protected-machine controls are established. PBT evidence is partial and does not establish every C01–C15 obligation. Operations is outside the authorized course boundary.
+
+GitHub reported repository `kelsyue/INFO5940FinalProject` as public, default branch `main`, with remote main at the tested working-tree base `f0e03aeefcfd7cb02ff2d6705abbbef06dada478` before publication. The user authorized a submission commit and push. The resulting remote commit and artifact verification must be observed separately; they are not asserted here in advance.

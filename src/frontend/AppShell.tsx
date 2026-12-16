@@ -42,6 +42,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
   const api = useMemo(() => client(csrf, exit), [csrf]);
   const sel = useRef(new Selection()).current,
     job = useRef(""),
+    submitting = useRef(false),
     [t, set] = useState(campusTrip),
     [venues, list] = useState<Venue[]>([]),
     [h, health] = useState<Health>(),
@@ -123,7 +124,10 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     if (sel.current(n)) refresh();
   }
   async function run(text: string, revision?: object) {
-    if (state || saving) return;
+    if (state || saving || submitting.current) return;
+    const sourceDraft = draft;
+    if (revision && !base && (!sourceDraft || sourceDraft.pending)) return;
+    submitting.current = true;
     const n = sel.next(),
       live = () => sel.current(n);
     show(undefined);
@@ -133,11 +137,11 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     try {
       const r = await api<{ job: string }>(
         revision
-          ? "itineraries/" + base!.id + "/revision-jobs"
+          ? base ? "itineraries/" + base.id + "/revision-jobs" : "planning-jobs/" + sourceDraft!.job + "/revision-jobs"
           : "planning-jobs",
         "POST",
         revision
-          ? { ...revision, version: base!.version }
+          ? base ? { ...revision, version: base.version } : { ...revision, version: 1, confirm: sourceDraft!.confirm }
           : { trip: t, text, structured: !text },
       );
       if (!live()) {
@@ -157,6 +161,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     } catch (e) {
       if (live()) { setJobOutcome("failure"); report(e as Error); }
     } finally {
+      submitting.current = false;
       if (live()) {
         progress("");
         job.current = "";
@@ -194,6 +199,10 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     }
   }
   const p = draft?.plan || base?.plan;
+  const incomplete = !!p && (p.issues.length > 0 || p.days.some((day) => !day.visits.length || day.issues.some((issue) =>
+    issue !== "Unknown admission. Check total before relying on budget." &&
+    issue !== "Travel between these places is an unverified estimate. Check directions before relying on this schedule."
+  )));
   const ids =
     base?.plan.days.flatMap((d) => d.visits.map((x) => x.venue.id)) || [];
   const legacy = ids.length !== new Set(ids).size;
@@ -228,7 +237,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
         api={api}
         busy={!!state || saving}
         readOnly={!!base}
-        canSave={!!draft && !draft.pending}
+        canSave={!!draft && !draft.pending && !incomplete}
         saved={
           <SavedTrips
             rows={rows}
@@ -286,7 +295,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
             <details className="planner-disclosure">
               <summary>
                 Ask Qwen to revise a day ·{" "}
-                {h?.model ? "local model ready" : "model unavailable"}
+                {h?.model ? "AI assistant ready" : "AI assistant unavailable"}
               </summary>
               <AssistantRevision
                 key={base.id}
@@ -294,6 +303,12 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                 ready={h?.model}
                 run={(data) => run("", data)}
               />
+            </details>
+          )}
+          {!base && draft && !draft.pending && !state && (
+            <details className="planner-disclosure">
+              <summary>Edit stops before saving</summary>
+              <RevisionReview key={draft.job} plan={draft.plan} venues={venues} allowExpanded={false} run={(data) => run("", data)} />
             </details>
           )}
           <section
@@ -353,7 +368,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                 compact
                 api={api}
                 modelReady={h?.model}
-                key={sel.n + "-" + Boolean(state)}
+                key="new-trip"
                 t={t}
                 set={(d) => {
                   set(update(t, d));
@@ -402,12 +417,12 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                 {draft && (
                   <>
                     <p>
-                      {draft.mode} · {draft.summary}
+                      {draft.mode.toLowerCase().includes("fallback") ? "Manual planning" : draft.mode === "Local Qwen" ? "AI-assisted planning" : "Trip plan"} · {draft.summary}
                     </p>
 
                     {!!draft.tool_outcomes?.length && (
                       <p>
-                        Model tool activity:{" "}
+                        Place and preference checks:{" "}
                         {draft.tool_outcomes
                           .map((x) => `${x.tool} · ${x.status}`)
                           .join(", ")}
@@ -415,13 +430,13 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                     )}
                     {draft.mode.includes("fallback") && (
                       <p>
-                        No grounded model change was applied. Use the structured
-                        trip or revision controls.
+                        The assistant could not verify a change. Use the trip
+                        or revision controls to continue.
                       </p>
                     )}
                     {draft.grounded_place && (
                       <p>
-                        Place returned by attractions tool:{" "}
+                        Place verified against the available list:{" "}
                         {draft.grounded_place.name}. Source:{" "}
                         <a
                           href={draft.grounded_place.source.url}
@@ -504,16 +519,16 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                           Apply preferences to trip details
                         </button>
                       )}
-                    {!draft.pending && (
+                    {!draft.pending && !incomplete && (
                       <button
                         className="primary"
                         data-testid="plan-save"
+                        hidden
                         onClick={() =>
                           ask({
                             label:
-                              p.issues.length ||
-                              p.days.some((d) => d.issues.length)
-                                ? "Accept partial plan and save?"
+                              p.days.some((d) => d.issues.length || !d.complete)
+                                ? "Acknowledge the unverified information and save?"
                                 : base
                                   ? "Accept changes and save?"
                                   : "Save this itinerary?",
@@ -524,6 +539,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                         Review & save
                       </button>
                     )}
+                    {incomplete && <p role="alert">This itinerary is incomplete or infeasible. Adjust the highlighted constraints and generate a complete plan before saving.</p>}
                     <button
                       data-testid="plan-discard"
                       onClick={() => show(undefined)}

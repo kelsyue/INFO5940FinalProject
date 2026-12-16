@@ -5,7 +5,7 @@ import time
 
 def test_journeys(tmp_path):
     c = client(tmp_path)
-    for t in [trip(), trip(city="NYC", mode="Cornell", campus="West")]:
+    for t in [trip(travel_origin="Ithaca"), trip(city="NYC", mode="Cornell", campus="West")]:
         ticket = c.post("planning-jobs", json=dict(trip=t.model_dump(mode="json")))
         assert ticket.status_code == 202
         key = ticket.json()["job"]
@@ -15,7 +15,13 @@ def test_journeys(tmp_path):
                 break
             time.sleep(0.01)
         payload = dict(job=key, confirm=result["confirm"], accept_partial=True)
-        receipt = c.post("itineraries", json=payload).json()
+        response = c.post("itineraries", json=payload)
+        from backend.lifecycle.plans import SAFE_WARNINGS
+        if result["plan"]["issues"] or any(not d["visits"] or any(i not in SAFE_WARNINGS for i in d["issues"]) for d in result["plan"]["days"]):
+            assert response.status_code == 409
+            continue
+        assert response.status_code == 200
+        receipt = response.json()
         assert c.post("itineraries", json=payload).json() == receipt
         path = "itineraries/" + receipt["id"]
         assert c.get(path).json()["version"] == 1
@@ -45,7 +51,7 @@ def test_expanded_scope(tmp_path):
             "itineraries", json=dict(job=x["job"], confirm=x["confirm"], accept_partial=True)
         )
 
-    t = trip(days=3).model_dump(mode="json")
+    t = trip(days=3, travel_origin="Ithaca").model_dump(mode="json")
     base = result("planning-jobs", dict(trip=t))
     path = "itineraries/" + save(base).json()["id"]
     url = path + "/revision-jobs"
@@ -73,7 +79,7 @@ def test_fuller_day_preview_save_and_reopen(tmp_path):
         raise AssertionError("job did not complete")
     def save(x):
         return c.post("itineraries", json=dict(job=x["job"], confirm=x["confirm"], accept_partial=True))
-    t=trip(days=2,first=("09:00","18:00"),last=("09:00","18:00"))
+    t=trip(days=2,travel_origin="Ithaca",first=("09:00","18:00"),last=("09:00","18:00"))
     initial=result("planning-jobs",dict(trip=t.model_dump(mode="json")))
     receipt=save(initial); assert receipt.status_code == 200
     path="itineraries/"+receipt.json()["id"]
@@ -85,3 +91,61 @@ def test_fuller_day_preview_save_and_reopen(tmp_path):
     reopened=c.get(path).json()["plan"]
     assert reopened["days"][1] == old["days"][1]
     assert reopened["days"][0]["coverage_version"] == 1
+
+
+def test_draft_revision_uses_owned_confirmed_job(tmp_path):
+    c = client(tmp_path)
+    initial = c.post("planning-jobs", json={"trip": trip(days=1, travel_origin="Ithaca").model_dump(mode="json")})
+    assert initial.status_code == 202
+    job = initial.json()["job"]
+    for _ in range(200):
+        state = c.get("jobs/" + job).json()
+        if state["state"] == "succeeded":
+            break
+        time.sleep(.01)
+    draft = state["result"]
+    assert draft and not draft["pending"]
+    order = [v["venue"]["id"] for v in draft["plan"]["days"][0]["visits"]]
+    assert order
+    path = f"planning-jobs/{job}/revision-jobs"
+    payload = {"version": 1, "day": 1, "order": order, "confirm": draft["confirm"]}
+    assert c.post(path, json={**payload, "confirm": "incorrect"}).status_code == 409
+    revised = c.post(path, json=payload)
+    assert revised.status_code == 202
+    for _ in range(200):
+        result = c.get("jobs/" + revised.json()["job"]).json()
+        if result["state"] in ("succeeded", "failed", "expired"):
+            break
+        time.sleep(.01)
+    assert result["state"] == "succeeded"
+    assert result["result"]["plan"]["trip"] == draft["plan"]["trip"]
+    assert not result["result"]["pending"]
+    saved = c.post("itineraries", json={"job": revised.json()["job"], "confirm": result["result"]["confirm"], "accept_partial": True})
+    assert saved.status_code == 200
+    c.app.state.context.jobs.jobs[job].expires = 0
+    assert c.post(path, json=payload).status_code in (404, 409)
+
+
+def test_draft_revision_rejects_another_session(tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.identity.sessions import Principal
+    from backend.runtime.settings import ORIGIN
+    c = client(tmp_path)
+    initial = c.post("planning-jobs", json={"trip": trip(days=1, travel_origin="Ithaca").model_dump(mode="json")})
+    assert initial.status_code == 202
+    job = initial.json()["job"]
+    for _ in range(200):
+        state = c.get("jobs/" + job).json()
+        if state["state"] == "succeeded":
+            break
+        time.sleep(.01)
+    draft = state["result"]
+    assert draft and not draft["pending"]
+    order = [v["venue"]["id"] for v in draft["plan"]["days"][0]["visits"]]
+    auth = c.app.state.context.sessions
+    now = auth.clock()
+    other = Principal("me", "other-session", "other-csrf", now, now)
+    auth.sessions[other.sid] = other
+    other_client = TestClient(c.app, base_url=ORIGIN + "/api/v1/", headers={"origin": ORIGIN, "x-csrf": other.csrf}, cookies={"brr": other.sid})
+    response = other_client.post(f"planning-jobs/{job}/revision-jobs", json={"version": 1, "day": 1, "order": order, "confirm": draft["confirm"]})
+    assert response.status_code == 404

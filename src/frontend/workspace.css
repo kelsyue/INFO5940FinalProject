@@ -302,6 +302,9 @@ body:has(.map-workspace) {
 .destination-pin b {
   transform: rotate(45deg);
 }
+.destination-pin b svg {
+  display: block;
+}
 .destination-pin.nature span {
   background: #668569;
 }
@@ -316,7 +319,7 @@ body:has(.map-workspace) {
 .destination-pin.numbered b {
   transform: none;
 }
-.destination-pin.selected span {
+.destination-pin.selected span, .destination-pin.hovered span {
   background: var(--red);
   box-shadow:
     0 0 0 7px #b31b1b24,
@@ -365,6 +368,7 @@ body:has(.map-workspace) {
 .map-legend .legend-food {
   background: #bc8648;
 }
+.map-legend .legend-origin, .map-legend .legend-route { background: #b31b1b; }
 .route-disclaimer {
   flex-basis: 100%;
 }
@@ -2061,3 +2065,88 @@ dialog::backdrop {
 .card-distance {
   font-size: 10px;
 }
+
+/* Route steps and concise, accessible validation. */
+.workspace-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 16px; }
+.workspace-tabs button { white-space: normal; line-height: 1.2; }
+.route-step-actions, .settings-actions, .planning-choice { display: flex; gap: 8px; align-items: center; }
+.route-step-actions > *, .settings-actions > *, .planning-choice > * { flex: 1; }
+.planning-choice { margin-bottom: 12px; }
+.planning-choice button[aria-pressed="true"] { color: #b31b1b; border-color: #b31b1b; background: #fff5f5; }
+.field-error { display: block; color: #a20f1a; margin-top: 4px; font-weight: 600; }
+[aria-invalid="true"] { outline: 2px solid #b31b1b; outline-offset: 2px; }
+.settings-progress { font-size: 12px; color: #545e5a; }
+.review-content dt { font-weight: 700; }
+.review-content dd { margin: 0 0 10px; }
+.profile-menu { position: relative; font-size: 12px; }
+.profile-menu summary { cursor: pointer; padding: 6px 8px; }
+.profile-menu[open] > button { position: absolute; z-index: 5; right: 0; top: 100%; width: 180px; padding: 10px; background: white; border: 1px solid #d9dedb; border-radius: 8px; box-shadow: 0 4px 14px #0002; }
+
+/* Keep the document fixed; lists and long forms own their scrolling. */
+html:has(.map-workspace), body:has(.map-workspace), body:has(.map-workspace) #root {
+  height: 100%;
+  overflow: hidden;
+}
+.map-workspace .planning-panel, .map-workspace .workspace-view { min-height: 0; }
+.map-workspace .trip-summary { flex: 0 0 auto; }
+@media (min-width: 769px) and (min-height: 680px) {
+  .map-workspace .panel-toolbar { min-height: 32px; padding: 5px 16px; }
+  .map-workspace .workspace-tabs { margin: 2px 16px 5px; }
+  .map-workspace .starting-point { margin: 0 16px 5px; padding-bottom: 5px; }
+  .map-workspace .explore-top { padding: 0 16px 5px; }
+  .map-workspace .section-heading { margin-bottom: 4px; }
+  .map-workspace h1 { font-size: 21px; margin: 0; }
+  .map-workspace .explore-search input { min-height: 34px; }
+  .map-workspace .city-switch { margin: 5px 0; }
+  .map-workspace .city-switch button { padding-bottom: 4px; }
+  .map-workspace .discovery-filters button { padding: 4px 8px; }
+  .map-workspace .tab-scroll { padding: 0 16px 12px; }
+  .map-workspace .results-heading { padding: 5px 0; }
+  .map-workspace .discovery-card { gap: 10px; padding: 4px 0; min-height: 72px; }
+  .map-workspace .discovery-thumbnail { flex: 0 0 54px; width: 54px; height: 58px; max-width: 54px; max-height: 58px; }
+  .map-workspace .discovery-thumbnail img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: cover; }
+  .map-workspace .card-category, .map-workspace .card-distance { display: none; }
+  .map-workspace .place-name { padding: 0; line-height: 1.2; }
+  .map-workspace .card-meta { line-height: 1.2; }
+  .map-workspace .card-actions { margin-top: 2px; }
+  .map-workspace .card-actions .add-button, .map-workspace .card-actions .added-button { padding: 3px 6px; }
+  .map-workspace .trip-summary { padding: 6px 16px 8px; }
+  .map-workspace .trip-summary details { margin: 2px 0 4px; }
+}
+
+/* Route-workspace visual system: compact cards and calm map-side controls. */
+.map-workspace {
+  --ink: #202723;
+  --secondary: #59655f;
+  --line: #e3e9e5;
+  --soft: #f6f8f6;
+}
+.map-workspace .planning-panel { box-shadow: 4px 0 20px #263b2b0d; }
+.map-workspace .workspace-tabs { background: #f1f5f2; border: 1px solid #e6ece7; }
+.map-workspace .workspace-tabs button[aria-selected="true"] { color: #8f1818; border-color: #ead5d3; }
+.map-workspace .explore-search { border-radius: 10px; background: #f4f7f5; }
+.map-workspace .discovery-card { border-radius: 8px; padding-inline: 4px; }
+.map-workspace .discovery-card.is-selected { background: #fbf1f0; box-shadow: inset 3px 0 #b31b1b; }
+.map-workspace .discovery-thumbnail { border-radius: 8px; }
+.map-workspace .place-name { color: #202723; }
+.map-workspace .discovery-list + nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0; font-size: 11px; }
+.map-workspace .discovery-list + nav button { padding: 4px 7px; font-size: 11px; border-radius: 7px; }
+.map-workspace .route-step-actions button, .map-workspace .settings-actions button { min-height: 40px; }
+@media (min-width: 769px) and (min-height: 680px) {
+  .map-workspace .card-category { display: block; line-height: 1.15; }
+  .map-workspace .discovery-card { min-height: 76px; }
+}
+
+/* Profile and footer stay usable as the panel gets shorter. */
+.map-workspace .profile-menu summary { display:flex; align-items:center; gap:6px; list-style:none; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); padding:3px 8px 3px 3px; }
+.map-workspace .profile-menu summary::-webkit-details-marker { display:none; }
+.map-workspace .profile-avatar { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#f8e8e7; color:#9b1b1b; font-size:9px; font-weight:700; }
+.map-workspace .profile-menu summary .icon { width:12px; height:12px; transform:rotate(90deg); }
+.map-workspace .profile-menu[open] > button { display:flex; align-items:center; gap:8px; text-align:left; z-index:1200; }
+.map-workspace .profile-menu[open] > button .icon { width:16px; height:16px; }
+.map-workspace .trip-summary details[open] { max-height:min(25dvh, 170px); overflow:auto; }
+.map-workspace .route-step-actions { flex-wrap:wrap; }
+.map-workspace .route-step-actions > button { min-width:0; }
+/* Keep map notices separate from the legend and provider attribution. */
+.map-error { top: 88px; bottom: auto; width: max-content; max-width: min(340px, calc(100% - 100px)); }
+.map-legend { max-width: min(440px, calc(100% - 100px)); bottom: 32px; }

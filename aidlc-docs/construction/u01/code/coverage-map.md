@@ -116,3 +116,23 @@ US-26.2 has a server-side check of each returned route against the submitted adj
 ## Pushed-code evidence — December 16, 2026
 
 Commit `11b7217` passed an isolated-copy frontend build, 41 frontend tests and 119 Python tests with two skips and 94.05% backend-domain coverage. One separate real-model synthetic creation and one grounded revision completed API preview/confirmation/save/exact reopen. The qualified-feed and ordinary live-model tests were skipped; a separate model ping probe passed. Route validation against a live feed, complete per-story acceptance, broad accessibility, fresh-laptop setup, restore and the scored performance benchmark remain unverified. Do not mark those cases accepted from aggregate coverage.
+
+## Route-step continuation and evidence limits — 2026-12-16
+
+US-02–04 and US-24: frontend regressions cover settings validation, retained values and navigation; the user reported manually reviewing and approving the updated UI/UX. This report does not establish exhaustive keyboard, screen-reader or device acceptance. US-15–16 and US-19: unsaved and saved target-day changes use server-validated previews; `tests/backend/orchestration/test_revisions.py` and `tests/integration/test_api_journeys.py` cover ordering, protected scope, source confirmation, expiration and saving a derived preview. An endpoint-specific cross-session test remains open. US-12: unknown-cost regressions and explicit warnings are present, but source completeness is not guaranteed. US-18: targeted-v2 failed 0/20 for both operations and targeted-v3 is unscored; none of these observations establishes NFR-02 compliance. US-25/26: map synchronization has component tests; route checks cover the submitted gap, and live provider/whole-itinerary validation is not established. This supplements historical evidence and does not imply acceptance of non-UI code or the final Build and Test.
+
+### Later Build and Test evidence
+
+The targeted-v3 run subsequently completed: generation 20/20 and revision 0/20, with all revision cases missing the specified criterion. See `../../build-and-test/nfr02-targeted-v3-live-20261216.md`; it does not establish an overall or original NFR-02 pass. `tests/integration/test_api_journeys.py::test_draft_revision_rejects_another_session` now checks the previously open endpoint-specific cross-session boundary and passed in isolation. The user approved the non-UI generated code for Build and Test and later approved the reported test results as an accurate record, including failure; this does not approve a future correction or establish that NFR-02 passed.
+
+## Approval and corrective planning — December 16, 2026
+
+The user approved the latest Build and Test record as accurate, including failures and skips. This decision is not formal acceptance of each story or a performance pass. US-03, US-15–18 and NFR-02 remain relevant to the requested revision diagnosis and proposed corrective plan; changes require the plan and later code/test gates. The original 72 and six discovery scenarios above retain individual evidence candidates and explicitly pending formal acceptance. See the [rubric cross-check](../../../../docs/final-submission-evidence.md) and [manual verification handoff](../../../../docs/submission-verification-handoff.md) for remaining evidence.
+
+## Revision correction generated-code review
+
+US-03 and US-15–18: the approved correction now proposes a compact revision intent while preserving the original trip server-side and requiring an actual constraints call when explicitly requested. Focused tests and one unscored synthetic live-model success are recorded in the [generated-code review](../../plans/u01-revision-correction-generated-code-review.md); model reliability across the frozen benchmark remains unproven. The initial unsuccessful diagnostic variants are also preserved in the audit. The user approved generated code on 2026-12-16; the later Build and Test results were separately approved as an accurate record. No story or NFR-02 criterion is promoted to passed by the focused check alone.
+
+## Revision correction Build and Test — 2026-12-16
+
+The user approved the correction. The latest full Python suite passed 156 with two skips; frontend build and 53 tests passed. A new authorized frozen targeted-v3 live run passed generation 20/20 and revision 20/20, with genuine successful constraints calls in every scored revision. This is evidence for those amended scenarios and does not establish the original blocked cheaper-swap NFR-02 or all natural-language, story or accessibility acceptance. See the [per-case report](../../build-and-test/nfr02-targeted-v3-correction-live-20261216.md). The user approved this Build and Test record as accurate, including its limitations.

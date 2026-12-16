@@ -21,6 +21,7 @@ export function DestinationCard({
   bookmarked,
   choose,
   hover,
+  unhover,
   add,
   bookmark,
   disabled,
@@ -31,6 +32,7 @@ export function DestinationCard({
   bookmarked: boolean;
   choose: () => void;
   hover: () => void;
+  unhover: () => void;
   add: () => void;
   bookmark: () => void;
   disabled?: boolean;
@@ -42,7 +44,9 @@ export function DestinationCard({
       className={`discovery-card${active ? " is-selected" : ""}`}
       data-place-id={v.id}
       onMouseEnter={hover}
+      onMouseLeave={unhover}
       onFocus={hover}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) unhover(); }}
     >
       <button
         className="discovery-thumbnail"
@@ -108,6 +112,8 @@ export function ExplorePanel({
   api,
   points,
   active,
+  hovered,
+  setHovered,
   select,
   bookmarked,
   bookmark,
@@ -124,6 +130,8 @@ export function ExplorePanel({
   api: Api;
   points: (places: MapPlace[]) => void;
   active?: string;
+  hovered?: string;
+  setHovered: (id?: string) => void;
   select: (id: string) => void;
   bookmarked: Venue[];
   bookmark: (v: Venue) => void;
@@ -150,6 +158,8 @@ export function ExplorePanel({
     [status, say] = useState(""),
     [undo, restore] = useState<Partial<Trip>>();
   const [adding, addPending] = useState(false);
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [query, cost, duration, category, radius, sort, t.city, area?.key]);
   const scroll = useRef(0),
     detailBack = useRef<HTMLButtonElement>(null),
     sequence = useRef(0);
@@ -381,18 +391,19 @@ export function ExplorePanel({
       avoid: t.avoid.filter((id) => id !== v.id),
       places,
     });
-    say(`${v.name} added. Review dates and verified hours in My Itinerary.`);
+    say(`${v.name} added. Review dates and hours when planning your route.`);
     select(v.id);
   }
   const card = (v: Venue) => (
     <DestinationCard
       key={v.id}
       venue={v}
-      active={active === v.id}
+      active={active === v.id || hovered === v.id}
       selected={t.must.includes(v.id)}
       bookmarked={bookmarked.some((p) => p.id === v.id)}
       choose={() => details(v)}
-      hover={() => select(v.id)}
+      hover={() => setHovered(v.id)}
+      unhover={() => setHovered(undefined)}
       add={() => toggle(v)}
       bookmark={() => bookmark(v)}
       disabled={busy || adding}
@@ -799,7 +810,14 @@ export function ExplorePanel({
                 </p>
               </div>
             )}
-            <div className="discovery-list">{matches.map(card)}</div>
+            <div className="discovery-list">{matches.slice(Math.min(page, Math.max(0, Math.ceil(matches.length / 3) - 1)) * 3, (Math.min(page, Math.max(0, Math.ceil(matches.length / 3) - 1)) + 1) * 3).map(card)}</div>
+            {matches.length > 3 && (
+              <nav aria-label="Destination pages">
+                <button type="button" disabled={page <= 0} onClick={() => setPage((n) => Math.max(0, n - 1))}>Previous places</button>
+                <span aria-live="polite"> Page {Math.min(page + 1, Math.ceil(matches.length / 3))} of {Math.ceil(matches.length / 3)} </span>
+                <button type="button" disabled={page >= Math.ceil(matches.length / 3) - 1} onClick={() => setPage((n) => n + 1)}>Next places</button>
+              </nav>
+            )}
             <p className="discovery-note">
               Admission estimates exclude food and travel. Online data may be
               incomplete. No discounts or transit schedules are assumed.

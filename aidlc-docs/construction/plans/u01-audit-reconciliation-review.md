@@ -28,3 +28,9 @@ After this decision, record the exact response and actual time. Resolve requeste
 ## Corrective control for future work
 
 Before implementing any further affected code, document the changes, impacted requirements and stories, verification steps and limitations in a code-generation plan or amendment. Present that complete plan and sequence for explicit approval, record the prompt and exact response at their actual times, and begin only after approval. Any material plan change returns to review. Separately review generated code and final Build and Test after applicable issues are resolved. This control and the retrospective review address the process going forward; neither changes the historical sequence or establishes acceptance of existing code or tests.
+
+## Current evidence correction — 2026-12-16
+
+The final rubric text is present in `aidlc-docs/audit.md` beginning with the user-supplied review request near line 2780 and Criterion A near line 2898. The earlier statements that the final rubric was not found describe the prior review's search and are superseded for the rubric text only. The separate previous grading audit's complete findings and exact IDs, and the intentionally omitted professor feedback, remain unavailable; the rubric itself is not a completed grading audit. Historical skipped or unverifiable approvals, timestamps, and the fuller-day running-release conflict are not reconstructed.
+
+On December 16 the user reported manually reviewing and approving the updated UI/UX. That present-day scoped review is not a retroactive plan gate and does not approve the non-UI generated changes or final revised Build and Test. See the latest audit entry for the verbatim input and actual recording time.

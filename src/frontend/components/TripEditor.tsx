@@ -33,6 +33,10 @@ export function TripEditor({
 }) {
   const [text, write] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
+  const errorSummary = useRef<HTMLDivElement>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [aiMode, setAiMode] = useState(false);
+  const [settingsPage, setSettingsPage] = useState(0);
   const [availability, setAvailability] = useState<Record<string, string>>({});
   useEffect(() => {
     let active = true;
@@ -104,11 +108,22 @@ export function TripEditor({
   };
   return (
     <form
+      id="trip-settings-form"
       className={compact ? "compact-trip-editor" : undefined}
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
         const issues: string[] = [];
+        const fields: Record<string, string> = {};
+        if (!t.travel_origin?.trim()) fields.origin = "Enter your starting location above.";
+        if (!t.city?.trim() || !t.timezone) fields.destination = "Choose a destination with a known time zone.";
+        if (!t.start || !Number.isFinite(Date.parse(t.start))) fields.start = "Choose a valid start date.";
+        if (!Number.isInteger(t.days) || t.days < 1 || t.days > 5) fields.days = "Enter 1–5 days.";
+        if (!Number.isInteger(t.adults) || t.adults < 1 || t.adults > 4) fields.adults = "Enter 1–4 travelers.";
+        if (!Number.isFinite(t.budget) || t.budget < 2500 || t.budget > 30000) fields.budget = "Enter a daily budget between $25 and $300 per adult.";
+        if (!Number.isFinite(t.food) || t.food < 0 || t.food > t.budget) fields.food = "Enter a food allowance within the daily budget.";
+        if (!t.interests.length || t.interests.length > 4) fields.interests = "Choose 1–4 interests.";
+        issues.push(...Object.values(fields));
         for (const input of Array.from(
           e.currentTarget.querySelectorAll<
             HTMLInputElement | HTMLSelectElement
@@ -160,15 +175,20 @@ export function TripEditor({
             );
         });
         setErrors([...new Set(issues)]);
-        if (issues.length) return;
+        setFieldErrors(fields);
+        if (issues.length) {
+          if (fields.start || fields.days || fields.adults || fields.budget || fields.food || fields.destination || fields.origin) setSettingsPage(0);
+          else if (fields.interests) setSettingsPage(1);
+          requestAnimationFrame(() => errorSummary.current?.focus());
+          return;
+        }
         if (!busy) {
           submit(text);
-          write("");
         }
       }}
     >
       {errors.length > 0 && (
-        <div className="form-errors" role="alert">
+        <div className="form-errors" role="alert" tabIndex={-1} ref={errorSummary}>
           <strong>Please update your trip details:</strong>
           <ul>
             {errors.map((issue) => (
@@ -199,9 +219,15 @@ export function TripEditor({
         </div>
       </div>
       <fieldset disabled={busy}>
+        <p className="settings-progress">Trip settings {settingsPage + 1} of 3 · Required fields are marked *</p>
+        <div hidden={compact && settingsPage !== 0}>
+        <div className="planning-choice" role="group" aria-label="Choose planning method">
+          <button type="button" aria-pressed={aiMode} onClick={() => setAiMode(true)}>Plan with AI</button>
+          <button type="button" aria-pressed={!aiMode} onClick={() => setAiMode(false)}>Build your own</button>
+        </div>
         <details
           className="planner-disclosure"
-          open={compact ? undefined : true}
+          open={aiMode || !compact}
         >
           <summary>
             <Icon name="edit" />
@@ -271,14 +297,17 @@ export function TripEditor({
             </>
           )}
           <label>
-            Start date
+            Start date <span aria-hidden="true">*</span>
             <input
               required
               data-testid="trip-start"
               type="date"
+              aria-invalid={!!fieldErrors.start}
+              aria-describedby={fieldErrors.start ? "error-start" : undefined}
               value={t.start}
               onChange={(e) => set({ start: e.target.value })}
             />
+            {fieldErrors.start && <small id="error-start" className="field-error">{fieldErrors.start}</small>}
           </label>
           {(["days", "adults", "budget", "food"] as const).map((k) => {
             const money = k === "food" || k === "budget",
@@ -296,10 +325,13 @@ export function TripEditor({
                   )[k]
                 }
                 {money ? " ($ / adult)" : ""}
+                <span aria-hidden="true"> *</span>
                 <input
                   data-testid={"trip-" + k}
                   required
                   type="number"
+                  aria-invalid={!!fieldErrors[k]}
+                  aria-describedby={fieldErrors[k] ? `error-${k}` : undefined}
                   min={k === "food" ? 0 : money ? 25 : 1}
                   max={
                     k === "food"
@@ -316,6 +348,7 @@ export function TripEditor({
                     set({ [k]: Math.round(e.target.valueAsNumber * scale) })
                   }
                 />
+                {fieldErrors[k] && <small id={`error-${k}`} className="field-error">{fieldErrors[k]}</small>}
               </label>
             );
           })}
@@ -329,7 +362,10 @@ export function TripEditor({
             </div>
           </details>
         )}
-        <h3>Interests · choose 1–4</h3>
+        </div>
+        <div hidden={compact && settingsPage !== 1}>
+        <h3>Interests · choose 1–4 *</h3>
+        {fieldErrors.interests && <p className="field-error" role="alert">{fieldErrors.interests}</p>}
         <div className="chips">
           {[
             "art",
@@ -392,7 +428,7 @@ export function TripEditor({
           open={compact ? undefined : true}
         >
           <summary>
-            Places, preferences & verified hours · {t.must.length} selected
+            Optional places & verified hours · {t.must.length} selected
           </summary>
           <OnlineDiscovery
             hideMap={compact}
@@ -475,7 +511,7 @@ export function TripEditor({
           <section className="venue-picker" aria-label="Must-sees">
             <div className="picker-head">
               <h3>
-                Must-sees <span>{t.must.length} selected</span>
+                Must-sees (optional) <span>{t.must.length} selected</span>
               </h3>
               <div className="search-box">
                 <Icon name="search" />
@@ -723,6 +759,8 @@ export function TripEditor({
             )}
           </section>
         </details>
+        </div>
+        <div hidden={compact && settingsPage !== 2}>
         <details
           className="planner-disclosure"
           open={compact ? undefined : true}
@@ -754,9 +792,31 @@ export function TripEditor({
         {Object.values(t.confirmed).some((w) => w.some((x) => !x)) && (
           <p role="alert">Complete the hours for each place you verified.</p>
         )}
-        <button data-testid="trip-run" className="primary">
+        </div>
+        <div className="settings-actions">
+          {compact && settingsPage > 0 && <button type="button" onClick={() => setSettingsPage(settingsPage - 1)}>Previous settings</button>}
+          {compact && settingsPage < 2 && <button type="button" onClick={() => {
+            const issues: Record<string, string> = {};
+            if (settingsPage === 0) {
+              if (!t.travel_origin?.trim()) issues.origin = "Enter your starting location above.";
+              if (!t.city?.trim() || !t.timezone) issues.destination = "Choose a destination with a known time zone.";
+              if (!t.start || !Number.isFinite(Date.parse(t.start))) issues.start = "Choose a valid start date.";
+              if (!Number.isInteger(t.days) || t.days < 1 || t.days > 5) issues.days = "Enter 1–5 days.";
+              if (!Number.isInteger(t.adults) || t.adults < 1 || t.adults > 4) issues.adults = "Enter 1–4 travelers.";
+              if (!Number.isFinite(t.budget) || t.budget < 2500 || t.budget > 30000) issues.budget = "Enter a daily budget between $25 and $300 per adult.";
+              if (!Number.isFinite(t.food) || t.food < 0 || t.food > t.budget) issues.food = "Enter a food allowance within the daily budget.";
+              if (t.travel_date && t.return_date && t.return_date < t.travel_date) issues.dates = "Return travel date must be on or after outbound date.";
+              if (t.return_date && t.start && t.return_date < t.start) issues.dates = "Return travel date cannot be before the itinerary starts.";
+              if (t.arrival_instant && t.departure_instant && Date.parse(t.arrival_instant) >= Date.parse(t.departure_instant)) issues.dates = "Confirmed arrival must be before return departure.";
+            } else if (!t.interests.length || t.interests.length > 4) issues.interests = "Choose 1–4 interests.";
+            setFieldErrors(issues);
+            setErrors(Object.values(issues));
+            if (!Object.keys(issues).length) setSettingsPage(settingsPage + 1);
+          }}>Next settings</button>}
+        <button hidden={compact} data-testid="trip-run" className="primary">
           {text ? "Review interpretation" : "Create itinerary"} →
         </button>
+        </div>
       </fieldset>
     </form>
   );

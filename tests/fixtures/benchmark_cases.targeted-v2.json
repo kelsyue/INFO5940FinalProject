@@ -1,0 +1,312 @@
+[
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-08",
+    "pace": "Relaxed",
+    "budget": 9000
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-08",
+    "pace": "Relaxed",
+    "budget": 9000
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-08",
+    "pace": "Relaxed",
+    "budget": 9000
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-08",
+    "pace": "Relaxed",
+    "budget": 9000,
+    "scenario": "targeted-removal",
+    "protected": "fdr",
+    "baseline_sha256": "c465252e9e32d2dc1a8b902a2554de3bb4b13d1ba557a9580fb6be2deda77d03"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-09",
+    "pace": "Balanced",
+    "budget": 9100
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-09",
+    "pace": "Balanced",
+    "budget": 9100
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-09",
+    "pace": "Balanced",
+    "budget": 9100
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-09",
+    "pace": "Balanced",
+    "budget": 9100,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "0fcca7a87e795fcbbe36b7c8af6fa327f46c8a589816dce6be623b5325593975"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-10",
+    "pace": "Packed",
+    "budget": 9200
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-10",
+    "pace": "Packed",
+    "budget": 9200
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-10",
+    "pace": "Packed",
+    "budget": 9200
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-10",
+    "pace": "Packed",
+    "budget": 9200,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "af78ec542966b27e644202ae010a77975c25ea967fbb3360af7c6ffd6e1d01ca"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-11",
+    "pace": "Relaxed",
+    "budget": 9300
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-11",
+    "pace": "Relaxed",
+    "budget": 9300
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-11",
+    "pace": "Relaxed",
+    "budget": 9300
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-11",
+    "pace": "Relaxed",
+    "budget": 9300,
+    "scenario": "targeted-removal",
+    "protected": "fdr",
+    "baseline_sha256": "127c0020cb35a821b449d3946e2877db1edcebfe25323d4a9c19074e4257d185"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-12",
+    "pace": "Balanced",
+    "budget": 9400
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-12",
+    "pace": "Balanced",
+    "budget": 9400
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-12",
+    "pace": "Balanced",
+    "budget": 9400
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-12",
+    "pace": "Balanced",
+    "budget": 9400,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "4e62a8c3d20e03d4a524027102e2bc848bbed39b5a91ca58283f923d6b9c7458"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-13",
+    "pace": "Packed",
+    "budget": 9500
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-13",
+    "pace": "Packed",
+    "budget": 9500
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-13",
+    "pace": "Packed",
+    "budget": 9500
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-13",
+    "pace": "Packed",
+    "budget": 9500,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "a89e73487b891acccb761727a8e29d7f7afbcb1f7e4385ecb373221281f4ef4c"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-14",
+    "pace": "Relaxed",
+    "budget": 9600
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-14",
+    "pace": "Relaxed",
+    "budget": 9600
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-14",
+    "pace": "Relaxed",
+    "budget": 9600
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-14",
+    "pace": "Relaxed",
+    "budget": 9600,
+    "scenario": "targeted-removal",
+    "protected": "fdr",
+    "baseline_sha256": "fbf1a2fe7a28dbe3a33196b0eba5a71ccc2c83085c06c366f80d3453643df254"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-15",
+    "pace": "Balanced",
+    "budget": 9700
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-15",
+    "pace": "Balanced",
+    "budget": 9700
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-15",
+    "pace": "Balanced",
+    "budget": 9700
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-15",
+    "pace": "Balanced",
+    "budget": 9700,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "13181dd54776314b32fef9f9834b542297e0c2071413c5b07ca08e2644af7d49"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-16",
+    "pace": "Packed",
+    "budget": 9800
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-16",
+    "pace": "Packed",
+    "budget": 9800
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-16",
+    "pace": "Packed",
+    "budget": 9800
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-16",
+    "pace": "Packed",
+    "budget": 9800,
+    "scenario": "targeted-removal",
+    "protected": "asia",
+    "baseline_sha256": "deaa15cdb46f8e14dd6f56da375a7cfff556ded9ae2633a158a0b93e267ac0fe"
+  },
+  {
+    "op": "generation",
+    "city": "DC",
+    "start": "2027-01-17",
+    "pace": "Relaxed",
+    "budget": 9900
+  },
+  {
+    "op": "revision",
+    "city": "NYC",
+    "start": "2027-01-17",
+    "pace": "Relaxed",
+    "budget": 9900
+  },
+  {
+    "op": "generation",
+    "city": "NYC",
+    "start": "2027-01-17",
+    "pace": "Relaxed",
+    "budget": 9900
+  },
+  {
+    "op": "revision",
+    "city": "DC",
+    "start": "2027-01-17",
+    "pace": "Relaxed",
+    "budget": 9900,
+    "scenario": "targeted-removal",
+    "protected": "fdr",
+    "baseline_sha256": "4c3814a725c0e2c92ff46acc68c21a96fa381ba8cf149210cda11a2ca95d3930"
+  }
+]

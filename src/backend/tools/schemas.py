@@ -24,6 +24,13 @@ class PlaceChoice(Record):
     add: ID | None = None
 
 
+class RevisionIntent(Record):
+    count: int | None = Field(ge=1, le=6, strict=True, description="Requested number of visits, or null if not specified.")
+    target: int | None = Field(ge=0, le=30000, strict=True, description="Requested cost target in cents, or null if not specified.")
+    cheaper: bool = Field(strict=True, description="True only if the request asks for lower cost.")
+    fill: bool = Field(strict=True, description="True only if the request asks for a fuller day.")
+
+
 class PreferenceProposal(Record):
     pace: Literal["Relaxed", "Balanced", "Packed"] | None = Field(description="Requested trip pace, or null when not requested.")
     interests: list[Tag] | None = Field(min_length=1, max_length=4, description="Requested interests, or null when not requested.")

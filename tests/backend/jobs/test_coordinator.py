@@ -35,3 +35,17 @@ def test_result_expiry():
     assert q.poll(p, key)["state"] == "succeeded"
     now[0] = 300
     assert q.poll(p, key) == dict(state="expired", result=None)
+
+
+def test_duplicate_active_request_is_rejected_per_session():
+    from backend.api.errors import Conflict
+    q = Jobs(RLock())
+    event = Event()
+    p = N(sid="a")
+    key = q.submit(p, lambda: None, lambda *a: event.wait(2) and {}, fingerprint="same")["job"]
+    with pytest.raises(Conflict):
+        q.submit(p, lambda: None, lambda *a: {}, fingerprint="same")
+    q.poll(p, key, True)
+    q.submit(p, lambda: None, lambda *a: {}, fingerprint="same")
+    event.set()
+    q.pool.shutdown()

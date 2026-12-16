@@ -46,7 +46,7 @@ def test_saturated_reads(tmp_path):
         for i in range(2):
             ctx.jobs.submit(sid, lambda: None, lambda *args: hold.wait(5) and {})
         assert (
-            c.post("planning-jobs", json=dict(trip=trip().model_dump(mode="json"))).status_code
+            c.post("planning-jobs", json=dict(trip=trip(travel_origin="Ithaca").model_dump(mode="json"))).status_code
             == 429
         )
         for path in ["health", "itineraries", "attractions?city=DC"]:

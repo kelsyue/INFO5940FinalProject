@@ -3,7 +3,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from types import SimpleNamespace
 from backend.api import sessions, jobs, lookups, itineraries, boundary
-from backend.api.errors import Conflict, Missing, Busy, error
+from backend.api.errors import Conflict, IncompletePlan, Missing, Busy, error
 from backend.runtime.settings import ROOT
 from backend.identity.sessions import token
 from backend.jobs.coordinator import Jobs
@@ -88,6 +88,7 @@ def create(store, identity, log, gateway, check):
     app.add_exception_handler(ValueError, value_error)
     app.add_exception_handler(RequestValidationError, validation_error)
     for exc, status, msg in [
+        (IncompletePlan, 409, "Resolve incomplete itinerary issues or acknowledge the displayed cost and travel warnings before saving."),
         (Conflict, 409, "Refresh the current plan and try again"),
         (Missing, 404, "Plan or request unavailable"),
         (Busy, 429, "Busy. Retry shortly"),

@@ -21,7 +21,7 @@ import {
   onlineVenue,
 } from "./mapModel";
 
-type Tab = "explore" | "itinerary" | "saved";
+type Tab = "explore" | "itinerary" | "review" | "saved";
 export function MapWorkspace({
   t,
   set,
@@ -47,10 +47,12 @@ export function MapWorkspace({
 }) {
   const [tab, switchTab] = useState<Tab>("explore"),
     [collapsed, collapse] = useState(false),
-    [width, resize] = useState(45);
+    [width, resize] = useState(35);
+  const [stepError, setStepError] = useState("");
   const [sheet, expand] = useState(1),
     [points, setPoints] = useState<MapPlace[]>([]),
-    [active, select] = useState<string>();
+    [active, select] = useState<string>(),
+    [hovered, setHovered] = useState<string>();
   const [bookmarks, storeBookmarks] = useState<Venue[]>([]),
     [bookmarkNotice, notify] = useState("");
   const [area, searchArea] = useState<{
@@ -146,6 +148,9 @@ export function MapWorkspace({
     }
   }
   const go = (next: Tab) => {
+    if (next === "itinerary" && !origin.trim()) { setStepError("Enter a starting location before planning your route."); return; }
+    if (next === "review" && !plan) { setStepError("Create an itinerary before reviewing it."); return; }
+    setStepError("");
     switchTab(next);
     collapse(false);
     if (sheet === 0) expand(1);
@@ -181,6 +186,8 @@ export function MapWorkspace({
           places={points}
           routes={routes}
           active={active}
+          hovered={hovered}
+          setHovered={setHovered}
           select={(id) => {
             select(id);
             if (id)
@@ -192,6 +199,7 @@ export function MapWorkspace({
           }}
           focus={focus}
           origin={origin}
+          fitRoute={tab === "review"}
           areaSearch={(p) => {
             searchArea({ ...p, key: Date.now() });
             go("explore");
@@ -244,6 +252,10 @@ export function MapWorkspace({
               <Icon name="map" />
               <span>YOUR NEXT WAY OUT</span>
             </div>
+            <details className="profile-menu">
+              <summary aria-label="Profile and saved trips"><span className="profile-avatar" aria-hidden="true">BR</span><span>Profile</span><Icon name="chevron" /></summary>
+              <button type="button" onClick={(e) => { go("saved"); e.currentTarget.closest("details")?.removeAttribute("open"); }}><Icon name="bookmark" /> Saved trips and places</button>
+            </details>
             <button
               className="icon-button"
               aria-label="Collapse planning panel"
@@ -260,9 +272,9 @@ export function MapWorkspace({
           >
             {(
               [
-                ["explore", "Explore", "search"],
-                ["itinerary", "My Itinerary", "trip"],
-                ["saved", "Saved", "bookmark"],
+                ["explore", "1 Choose places", "search"],
+                ["itinerary", "2 Plan route", "trip"],
+                ["review", "3 Review & save", "check"],
               ] as const
             ).map(([id, label, icon], i) => (
               <button
@@ -271,6 +283,7 @@ export function MapWorkspace({
                 role="tab"
                 aria-selected={tab === id}
                 aria-controls={`view-${id}`}
+                disabled={id === "review" && !plan}
                 tabIndex={tab === id ? 0 : -1}
                 onClick={() => go(id)}
                 onKeyDown={(e) => {
@@ -278,7 +291,7 @@ export function MapWorkspace({
                     ["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)
                   ) {
                     e.preventDefault();
-                    const tabs: Tab[] = ["explore", "itinerary", "saved"];
+                    const tabs: Tab[] = ["explore", "itinerary", "review"];
                     const n =
                       e.key === "Home"
                         ? 0
@@ -301,9 +314,12 @@ export function MapWorkspace({
           <div className="starting-point">
             <Icon name="locate" />
             <label>
-              <span>Starting from</span>
+              <span>Starting from *</span>
               <input
                 aria-label="Starting location"
+                required
+                aria-invalid={!!stepError && !origin.trim()}
+                aria-describedby={stepError && !origin.trim() ? "starting-location-error" : undefined}
                 list="cornell-starts"
                 value={origin}
                 disabled={busy || readOnly}
@@ -336,6 +352,8 @@ export function MapWorkspace({
               </datalist>
             </label>
           </div>
+          {stepError && !origin.trim() && <p id="starting-location-error" className="field-error">Enter a starting location.</p>}
+          {stepError && <p role="alert" className="inline-error">{stepError}</p>}
           <section
             id="view-explore"
             role="tabpanel"
@@ -350,6 +368,8 @@ export function MapWorkspace({
               api={api}
               points={setPoints}
               active={active}
+              hovered={hovered}
+              setHovered={setHovered}
               select={select}
               bookmarked={bookmarks}
               bookmark={bookmark}
@@ -402,10 +422,32 @@ export function MapWorkspace({
               {children}
             </div>
           </section>
+          <section id="view-review" role="tabpanel" aria-labelledby="tab-review" hidden={tab !== "review"} className="workspace-view">
+            <div className="tab-scroll review-content">
+              <h1>Review your itinerary</h1>
+              <p>Review the details and any unverified information before saving. Go back to make changes.</p>
+              {plan && <>
+                {routes.flat().length < plan.days.reduce((n, day) => n + day.visits.length, 0) && <p role="status">Some stops have no verified coordinates and are not shown on the map.</p>}
+                <dl>
+                  <div><dt>Destination</dt><dd>{cityName(plan.trip)}</dd></div>
+                  <div><dt>Starting location</dt><dd>{plan.trip.travel_origin || origin || "Not provided"}</dd></div>
+                  <div><dt>Dates</dt><dd>{plan.trip.start} · {plan.trip.days} days</dd></div>
+                  <div><dt>Travelers</dt><dd>{plan.trip.adults}</dd></div>
+                  <div><dt>Daily budget per traveler</dt><dd>{money(plan.trip.budget)}</dd></div>
+                  <div><dt>Estimated costs</dt><dd>{!complete && known === 0 ? "Unknown" : `${money(known)} per traveler`}{!complete && " · incomplete; some admission is unknown"}</dd></div>
+                  <div><dt>Transportation</dt><dd>Connections and travel times are estimates; transport and lodging costs are excluded.</dd></div>
+                </dl>
+                {plan.days.map(day => <section key={day.date}><h2>{day.date}</h2><ol>{day.visits.map(v => <li key={v.venue.id}>{String(Math.floor(v.start / 60)).padStart(2, "0")}:{String(v.start % 60).padStart(2, "0")}–{String(Math.floor(v.end / 60)).padStart(2, "0")}:{String(v.end % 60).padStart(2, "0")} {v.venue.name} · {v.venue.fee === null ? "admission unknown" : money(v.venue.fee)} · {v.travel} min estimated travel</li>)}</ol>{day.issues.map(issue => <p key={issue}>{issue}</p>)}</section>)}
+                {plan.issues.map(issue => <p key={issue}>{issue}</p>)}
+                <p>Check opening hours, travel and any unknown costs before relying on this plan.</p>
+                {canSave && <button type="button" className="primary" onClick={() => document.querySelector<HTMLButtonElement>('[data-testid="plan-save"]')?.click()}>Confirm and save</button>}
+              </>}
+            </div>
+          </section>
           <section
             id="view-saved"
             role="tabpanel"
-            aria-labelledby="tab-saved"
+            aria-label="Saved trips and places"
             hidden={tab !== "saved"}
             className="workspace-view"
           >
@@ -474,8 +516,8 @@ export function MapWorkspace({
                 {plan ? "scheduled stops" : "selected places"}
               </span>
               <span>
-                {plan ? "Trip estimate" : "Known admission"}{" "}
-                <strong>{money(known)}</strong>
+                {complete ? (plan ? "Trip estimate" : "Known admission") : "Known subtotal · costs incomplete"}{" "}
+                <strong>{!complete && known === 0 ? "Unknown" : money(known)}</strong>
                 <small>/ person</small>
               </span>
             </div>
@@ -510,7 +552,7 @@ export function MapWorkspace({
                 </div>
                 <div>
                   <dt>Group subtotal ({t.adults})</dt>
-                  <dd>{money(known * t.adults)}</dd>
+                  <dd>{!complete && known === 0 ? "Unknown" : money(known * t.adults)}</dd>
                 </div>
               </dl>
               <p>
@@ -519,48 +561,13 @@ export function MapWorkspace({
                 {!plan && " Food is added by the planner."}
               </p>
             </details>
-            <button
-              className="primary summary-action"
-              disabled={busy}
-              onClick={() => {
-                go("itinerary");
-                requestAnimationFrame(() => {
-                  if (tab !== "itinerary") return;
-                  if (canSave)
-                    document
-                      .querySelector<HTMLButtonElement>(
-                        '[data-testid="plan-save"]',
-                      )
-                      ?.click();
-                  else if (!plan)
-                    document
-                      .querySelector<HTMLFormElement>(".planner-content form")
-                      ?.requestSubmit();
-                  else {
-                    const toggle = document.querySelector<HTMLButtonElement>(
-                      '[data-testid="details-toggle"]',
-                    );
-                    if (toggle?.getAttribute("aria-expanded") === "false")
-                      toggle.click();
-                    document
-                      .getElementById("trip-details-panel")
-                      ?.scrollIntoView({ block: "start", behavior: "smooth" });
-                  }
-                });
-              }}
-            >
-              <Icon name="trip" />
-              {busy
-                ? "Planning…"
-                : tab === "itinerary" && canSave
-                  ? "Review & save trip"
-                  : tab === "itinerary"
-                    ? plan
-                      ? "Edit trip details"
-                      : "Create itinerary"
-                    : "Build my itinerary"}
-              <Icon name="chevron" />
-            </button>
+            <div className="route-step-actions">
+              {tab !== "explore" && <button type="button" disabled={busy} onClick={() => go(tab === "review" ? "itinerary" : "explore")}>Back</button>}
+              {tab === "explore" && <button type="button" className="primary summary-action" disabled={busy} onClick={() => go("itinerary")}>Next: Plan route</button>}
+              {tab === "itinerary" && !plan && !readOnly && <button type="submit" form="trip-settings-form" className="primary summary-action" disabled={busy}>{busy ? "Planning…" : "Generate itinerary"}</button>}
+              {tab === "itinerary" && plan && <button type="button" className="primary summary-action" disabled={busy} onClick={() => go("review")}>Next: Review & save</button>}
+              {tab === "saved" && <button type="button" onClick={() => go("explore")}>Return to planning</button>}
+            </div>
           </footer>
         </section>
         <div

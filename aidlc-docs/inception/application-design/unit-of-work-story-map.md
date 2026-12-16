@@ -136,3 +136,7 @@ Review this map with `unit-of-work.md` and `unit-of-work-dependency.md`. Request
 ## Discovery extension to U01
 
 US-25 belongs to the existing source and UI packages M02 and M06. M03 checks eligibility and M05 retains selected snapshots. US-26 uses the same M02 and M06 packages for map attribution, travel options and unverified links. M03 retains its own travel allowances. Validating proposed routes against the schedule remains an open US-26.2 criterion. See the [current evidence map](../../construction/u01/code/coverage-map.md).
+
+## Route-step guardrail amendment
+
+U01 owns the three-step workspace, validated planning inputs and preview-only stop ordering under US-02–04, 10–20 and 23–26. Input, scheduling, authorization, confirmation, duplicate-request and source boundaries remain server enforced; visual work does not imply verified travel facts. Generated code and Build and Test review remain pending.
