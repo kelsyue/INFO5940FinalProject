@@ -111,3 +111,8 @@ INF-01–08 have isolated checks in tests/integration/test_launch.py, test_relea
 
 ## Route and compound-request continuation — review pending
 US-26.2 has a server-side check of each returned route against the submitted adjacent-stop gap, not a whole-trip or real-time service validation. Synthetic boundary, conflict, missing data, midnight, coverage, ambiguous departure and stale UI checks were added. Live configured router and full acceptance remain unverified. US-03/15/18 results now expose the original request, known proposed/considered effects and unverified portions; clause splitting is heuristic, not complete semantic interpretation. Model/feed live checks, benchmark, broader accessibility, fresh-Mac and restore remain open. Generated-code and revised Build and Test approval are pending.
+
+
+## Pushed-code evidence — December 16, 2026
+
+Commit `11b7217` passed an isolated-copy frontend build, 41 frontend tests and 119 Python tests with two skips and 94.05% backend-domain coverage. One separate real-model synthetic creation and one grounded revision completed API preview/confirmation/save/exact reopen. The qualified-feed and ordinary live-model tests were skipped; a separate model ping probe passed. Route validation against a live feed, complete per-story acceptance, broad accessibility, fresh-laptop setup, restore and the scored performance benchmark remain unverified. Do not mark those cases accepted from aggregate coverage.

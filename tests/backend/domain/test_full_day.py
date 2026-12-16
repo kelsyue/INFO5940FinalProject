@@ -1,4 +1,3 @@
-from datetime import timedelta
 import pytest
 from backend.contracts.operations import Revision
 from backend.domain.schedule import plan

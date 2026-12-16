@@ -257,3 +257,23 @@ The user approved the modified plan and checkpointed prior work locally as `a790
 ## U01 model reliability code review decision
 
 At 2026-12-16T05:37:39Z, the user approved the generated code for the model reliability change and reported that creation worked in the new release. The user has not verified the interpretation of “fun”. This approval does not extend to other code outside that stated scope or the revised Build and Test results, which remain pending.
+
+
+## Pushed-code Build and Test — review pending
+
+The user approved the generated model-reliability code only; understanding “fun” remains unverified. The subsequent Build and Test run targeted pushed commit `11b7217` and its observed results, failures, skipped checks and environment are recorded in `construction/build-and-test/build-and-test-summary.md`. The benchmark preflight is blocked, seven unused-import Ruff findings remain, and live feed, fresh-Mac, restore and broader device acceptance are not established. The team has not approved the revised Build and Test results. Documentation reconciliation is local and uncommitted. No Operations.
+
+
+## Limited import cleanup — separate reviews pending
+
+User authorized cleanup and verification only, skipped benchmark fixture and full-run steps, and directed that the benchmark remain blocked and not passed. Seven unused imports were removed and checks recorded in Build and Test. A rendered browser check was not run; manual instructions await team execution. Generated-code and Build and Test review are separate and pending. No push or Operations.
+
+
+## Readable proposed changes — code review pending
+
+The team approved the display-only plan. The frontend change, requested automated checks and staged candidate are recorded in Build and Test. No planner, model, API or stored-data behavior changed in this continuation. Generated-code review, final revised Build and Test and the blocked benchmark remain pending. No release switch, push or Operations.
+
+
+## Code and Build and Test record review
+
+At 2026-12-16T06:03:53Z, the user approved the readable-display fix and seven unused-import removals, and approved the Build and Test results as an accurate record including failures and unverified checks. The 40-case benchmark remains blocked and not passed; unrun browser, accessibility, fresh-Mac, native-trust and restore checks remain open. The user mentioned other browser issues without identifying them; clarification has been requested and their details remain unverified. No unrelated code approval or Operations work is inferred.

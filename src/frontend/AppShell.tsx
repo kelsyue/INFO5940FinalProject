@@ -8,6 +8,7 @@ import { SavedTrips } from "./components/SavedTrips";
 import { HealthPanel, Health } from "./components/HealthPanel";
 import { TripEditor } from "./components/TripEditor";
 import { JobProgress } from "./components/JobProgress";
+import { ChangeSummary } from "./components/ChangeSummary";
 import { JourneyPanel } from "./components/JourneyPanel";
 import { DayCards } from "./components/DayCards";
 import { AssistantRevision } from "./components/AssistantRevision";
@@ -446,16 +447,19 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                         <strong>Your request</strong>
                         <p>{draft.instruction_review.original}</p>
                         <strong>Proposed or considered</strong>
-                        {draft.instruction_review.effects.length ? <ul>{draft.instruction_review.effects.map((effect, i) => <li key={i}>{effect}</li>)}</ul> : <p>No verified changes were proposed.</p>}
+                        <ChangeSummary changes={[...new Set([...draft.instruction_review.effects, ...draft.changes])]} before={base?.plan.trip || t} beforePlan={base?.plan} after={draft.plan} venues={venues} />
                         <p>Nothing is saved until you confirm.</p>
                         <p role="status">{draft.instruction_review.unverified}</p>
                         <strong>Not verified as applied</strong>
                         <ul>{draft.instruction_review.unverified_parts.map((part, i) => <li key={i}>{part}</li>)}</ul>
                       </section>
                     )}
-                    {draft.changes.map((x) => (
-                      <strong key={x}>{x}</strong>
-                    ))}
+                    {!draft.instruction_review && draft.changes.length > 0 && (
+                      <section aria-label="Proposed changes">
+                        <strong>Proposed changes</strong>
+                        <ChangeSummary changes={draft.changes} before={base?.plan.trip || t} beforePlan={base?.plan} after={draft.plan} venues={venues} />
+                      </section>
+                    )}
                     <p role="status">{draft.question}</p>
                     {draft.scope && (
                       <button

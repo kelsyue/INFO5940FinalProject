@@ -45,3 +45,13 @@ The checkout adds optional outbound/return travel dates and earliest times, with
 ## Attraction details and intercity journey integration
 
 Selecting an online place retrieves its OpenStreetMap hours and admission tags when available. Those community-reported values are displayed with uncertainty and do not replace user-confirmed scheduling windows. The journey panel can request scheduled air and ground combinations from Trip Topology when TRIP_TOPOLOGY_KEY is provided privately to the application process. It identifies provider limitations and actual endpoint names. The no-key state offers existing provider links. A key has not been configured and no real provider journey has been verified.
+
+
+## Current workspace and review state — December 16, 2026
+
+The frontend uses a persistent map and responsive workspace, request status and explicit proposal review. Route cards report checks against the supplied stop gap where data supports it; they do not establish real-time service or validate the entire trip. Session bookmarks disappear after the session, and arbitrary stop ordering, direct stop-time editing, persistent trip names and public share links are unavailable. A full current-build rendered-browser, keyboard and VoiceOver acceptance check remains open.
+
+
+## Readable proposed changes — code review pending
+
+Proposal review renders supported changed fields with readable labels and before/after values, resolves place names only when sources agree, labels unknown IDs and preserves unknown detail as escaped text. Duplicate effect/diff entries are displayed once. This changes presentation only; confirmation, underlying planner results, model and persisted data are unchanged. Generated-code and Build and Test decisions remain pending.

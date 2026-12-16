@@ -302,3 +302,10 @@ FR-13 and FR-14 are refined to distinguish a flexible meal/personal break from a
 FR-15/16. Model preferences on new trips remain provisional until accepted. Only pace, interests and ranking may change through interpretation. Reject attempted changes to other structured constraints and retain the previous inputs on discard. Adoption and saving are separate decisions.
 
 FR-12/17. A traveler may protect every scheduled stop on the chosen day up to six unique IDs. The existing policy for pace, unrelated days and confirmed anchors remains in force. FR-18. Prioritize explicitly named eligible places within the existing twelve-result limit. An addition requires a returned ID, successful call and validated preview. Fallback stays available. NFR-02 thresholds and scope remain unchanged.
+
+
+## Current implementation and verification status — December 16, 2026
+
+The implementation of FR-15/18 proposes only typed pace, interests and ranking changes for new-trip model requests; protected trip fields remain server-owned and proposals require review. Unsupported or incompletely interpreted request text remains visible for review. There is no dedicated “fun” preference and its interpretation is not verified. For FR-19 and US-26.2, the current optional router checks a returned route against the submitted adjacent-stop gap and source coverage, labeling fit, conflict or unverified; it does not validate a whole itinerary or guarantee service. Live feed/router acceptance remains unverified. These are implementation observations and do not amend or waive the requirements, performance target or acceptance criteria.
+
+The map request includes capabilities beyond the present API: saved-place bookmarks are session-only; stop reordering, direct stop-time editing, persistent trip names and public share links are unavailable. The map connections are schematic. These limits remain visible for team review and are not a new scope approval.

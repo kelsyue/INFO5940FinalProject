@@ -3854,3 +3854,111 @@ Don't force push or merge. Tell me the commit ID.
 **Context**: U01 Code Generation review; final Build and Test remains pending.
 
 ---
+
+
+## U01 pushed-code Build and Test and document reconciliation request
+**Timestamp**: 2026-12-16T05:39:51Z
+**User Input**: Run Build and Test on the pushed code and record real results, including skips
+and unrun checks. Update requirements, stories, vision, technical environment,
+design, code summaries and README to match the product, including limitations.
+Show me the results and changes, and stop for my approval.
+**AI Response**: Started Build and Test against an isolated export of pushed commit 11b72171bf2100e5d8a17861d009bf5e4ec16dba and will reconcile the requested documents to observed behavior and limitations. The user requested a review stop; no Build and Test approval is inferred.
+**Context**: U01 Construction, Build and Test.
+
+---
+
+
+## U01 pushed-code Build and Test — results and review request
+**Timestamp**: 2026-12-16T05:41:40Z
+**AI Response / Actions**: Tested an isolated archive of pushed commit 11b72171bf2100e5d8a17861d009bf5e4ec16dba using existing dependencies on macOS 26.5.2 arm64, Python 3.11.15, Node 26.11.1 and npm 11.20.0. Frontend production build passed and 41 frontend tests passed. Python suite passed 119 tests, skipped the qualified feed and optional live model tests, emitted one Starlette/httpx deprecation warning and measured 94.05% backend-domain coverage. A separate real-model ping probe passed in 9.01 seconds. A separate actual FastAPI TestClient/local Qwen trial with temporary synthetic storage passed one creation and one grounded revision, with explicit confirmation/save and exact reopened-plan equality; observed times were 2.06 and 25.42 seconds. The test harness executed one of each; a static denominator in its final printout must not be interpreted as five trials. Benchmark preflight failed before scoring: 30 feasible and 10 infeasible free-swap cases, with zero timed cases. Ruff F checks failed with seven unused-import findings. npm audit found zero vulnerabilities and pip-audit found no known vulnerabilities. No code fixes were made.
+
+Reconciled requirements, stories, vision, technical environment, U01 functional design, code summaries, coverage, README and Build and Test evidence to current behavior and known limitations, without revising approved criteria or inventing acceptance. Qualified live feed/router, rendered-browser journey/map, broader accessibility, fresh-Mac/native trust, restore and scored benchmark remain unverified; existing dependencies were reused with Node 26 rather than a clean Node 22 setup. The user approved model-reliability generated code only; understanding of fun and other pending code review remain unverified.
+**Approval prompt**: Please review the observed results, failures, skips, unrun checks and documentation changes; request changes or decide whether to approve the revised Build and Test results.
+**Context**: U01 Build and Test review pending. Documentation changes are uncommitted; no Build and Test approval, push or Operations is inferred.
+
+---
+
+
+## U01 benchmark and Build and Test correction plan requested
+**Timestamp**: 2026-12-16T05:43:51Z
+**User Input**: Don't approve or push yet. Make a short AI-DLC plan to:
+1. Remove the seven unused imports.
+2. Explain why 10 benchmark cases have no paid visit to replace, and fix
+   invalid test cases without lowering the pass mark or changing requirements.
+3. Run the full 40-case benchmark and rerun the other checks.
+4. Do one rendered-browser check of create, revise, save, reopen and map sync,
+   or give me the steps to do it myself.
+Estimate the time, then stop for plan approval. Record this verbatim.
+**AI Response**: Inspected the benchmark preflight and D.C. catalog. All 12 current D.C. admissions are recorded as zero; the ten savings cases lack a paid admission to replace. Prepared `construction/plans/u01-benchmark-buildtest-code-generation-plan.md` to remove the seven unused imports, establish defensible cases without weakening requirements or fabricating source data, run the full benchmark and checks, and obtain a real or team-performed browser review. The benchmark also requires successful tool calls; those remain required. Estimated 4–8 hours, subject to data and runtime. No application code or benchmark fixture changed and no approval or push inferred.
+**Approval prompt**: Approve the complete numbered plan and sequence or request changes before code and fixture modifications.
+**Context**: U01 Construction Code Generation planning.
+
+---
+
+
+## U01 limited cleanup and verification — plan approval
+**Timestamp**: 2026-12-16T05:45:04Z
+**User Input**: I approve steps 1, 4, 5 and 6 only. Skip steps 2 and 3. Record the benchmark
+as blocked and not passed: 10 cases are invalid because the D.C. venues have
+no paid admission to reduce. Don't change the pass mark, fixtures or prices.
+If you can't use a browser, give me the manual steps. Finish within 1 hour,
+then stop for my code and Build and Test reviews. Record this verbatim.
+**AI Response**: Recorded approval only for plan steps 1, 4, 5 and 6. Steps 2 and 3 are skipped; benchmark stays blocked and not passed, with fixtures, prices and pass mark unchanged. If browser access is unavailable, provide manual steps. Stop within one hour for separate code and Build and Test reviews.
+**Context**: U01 Construction limited Code Generation and verification; no code or Build and Test approval or push inferred.
+
+---
+
+
+## U01 limited cleanup and checks — reviews pending
+**Timestamp**: 2026-12-16T05:47:19Z
+**AI Response / Actions**: Removed only the seven unused imports authorized by the user. Ruff F checks passed; production frontend build passed; 41 frontend tests passed; 119 Python tests passed with two skips, one deprecation warning and 94.03% backend-domain coverage. Separate actual local-Qwen synthetic TestClient creation and grounded revision passed confirmation/save/exact reopen once each, in 2.07 and 37.19 seconds; a static /5 denominator printed by the temporary single-run harness was not the number of trials. npm audit found zero vulnerabilities and pip-audit found no known vulnerabilities. The full 40-case benchmark was not run and remains blocked and not passed: ten D.C. cheaper-swap cases have no paid admission to reduce. Hashes verified the fixtures, D.C. prices and benchmark script unchanged; pass mark unchanged. Browser Node execution tool unavailable; no rendered-browser check was claimed, and exact manual steps were added to the limited plan. No production saved data was changed.
+**Review prompt**: Review the seven import removals and request changes or approve the generated code separately. Review Build and Test separately; benchmark and device checks remain open.
+**Context**: U01 limited approved steps only. No commit, push, Operations, code approval or Build and Test approval inferred.
+
+---
+
+
+## U01 readable proposed changes — planning request
+**Timestamp**: 2026-12-16T05:58:57Z
+**User Input**: Plan a small fix through AI-DLC v1.0.1: the proposed-changes list shows raw
+text like "must · [] → ['natural']". Show readable labels and values instead.
+Display only: no planner, model or data changes. List the files, tests and any
+design document to update.
+**AI Response**: Traced raw field changes from `construction` application logic in `src/backend/orchestration/revisions.py` to both displays in `src/frontend/AppShell.tsx`. Prepared `construction/plans/u01-readable-proposed-changes-plan.md` for a frontend-only accessible formatter, reliable venue names and explicit unknown handling, focused tests and a design update. No planner, model, data or application code changed; no code-generation approval inferred.
+**Approval prompt**: Approve the complete display-only plan and sequence, or request changes before implementation.
+**Context**: U01 Construction Code Generation planning; existing reviews and benchmark remain open.
+
+---
+
+
+## U01 readable proposed changes — plan approval
+**Timestamp**: 2026-12-16T05:59:44Z
+**User Input**: I approve this plan. Implement only this fix, run the frontend tests and
+build, rerun the Python tests, update the Build and Test summary with real
+results, and prepare a new release with the commands to launch it.
+**AI Response**: Recorded approval of the display-only plan. Will implement only the reviewed frontend changes, run requested tests and build, update actual Build and Test evidence, and stage a review candidate without switching it. Generated-code and Build and Test approvals remain separate.
+**Context**: U01 Construction Code Generation.
+
+---
+
+
+## U01 readable proposed changes — implementation and candidate review
+**Timestamp**: 2026-12-16T06:01:58Z
+**AI Response / Actions**: Implemented the approved display-only change in frontend proposal review: known before/after fields use readable labels, known place IDs resolve only when names agree, unknown or conflicting IDs are labeled rather than guessed, and unrecognized text remains visible and escaped. Duplicate effect/diff lines are displayed once. No planner, model, backend contract, confirmation or storage behavior changed. Frontend production build and 46 tests passed; Python suite passed 119 with two skips, one warning and 94.03% domain coverage. Staged local candidate `candidate-readable-changes-20261216-010128`, verified its 113-file manifest against the checkout, and left `candidate-import-review-20261216-004812` selected. Rendered-browser acceptance and live feed/model checks were not run in this continuation. Benchmark remains blocked and not passed.
+**Review prompt**: Please review the generated display code and candidate, and request changes or approve that code separately. Final Build and Test remains a separate pending review.
+**Context**: U01 Code Generation; no code approval, Build and Test approval, commit, push or Operations inferred.
+
+---
+
+
+## U01 readable changes, import cleanup and test-record reviews
+**Timestamp**: 2026-12-16T06:03:53Z
+**User Input**: I ran the new release and checked the proposed changes. I reviewed and approve
+this fix and the earlier unused-import changes. I approve the Build and Test
+results as an accurate record, including failures and unverified checks. Also
+record the other browser issues as known limitations. Record this verbatim,
+commit and push to kels-version, then merge into main and push.
+**AI Response**: Recorded the user’s report that they ran the new release and checked proposed changes, their approval of the readable-display fix and unused-import changes, and their approval of the Build and Test results as an accurate record including failures and unverified checks. This does not turn the blocked benchmark or unrun checks into passes. The user referred to other browser issues without describing them; their exact identities are Unverified and clarification was requested. Existing browser/device limitations remain documented. User instructed commit and push to kels-version, then merge and push main; no force push or approval of unrelated functionality is inferred.
+**Context**: U01 Code Generation and Build and Test review. No Operations or benchmark qualification implied.
+
+---

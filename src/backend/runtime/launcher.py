@@ -1,4 +1,4 @@
-import socket, ssl, subprocess, threading, time, os, webbrowser, sys
+import socket, ssl, threading, time, os, webbrowser, sys
 from contextlib import ExitStack
 from http.client import HTTPSConnection
 import uvicorn

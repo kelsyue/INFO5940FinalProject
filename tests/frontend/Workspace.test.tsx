@@ -56,6 +56,7 @@ it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on 
     const discard = await screen.findByTestId("plan-discard");
     expect(screen.getByText("avoid stairs")).toBeVisible();
     expect(screen.getByText("Not verified as applied")).toBeVisible();
+    expect(screen.getAllByText("Relaxed pace")).toHaveLength(1);
     expect(screen.getByTestId("trip-budget")).toHaveValue(75);
     expect(screen.getByTestId("trip-pace")).toHaveValue("Balanced");
     expect(screen.queryByTestId("plan-save")).toBeNull();

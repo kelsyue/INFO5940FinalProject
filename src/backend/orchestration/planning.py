@@ -1,6 +1,6 @@
 import sqlite3, time
 from contextlib import closing
-from backend.sources.catalog import catalog, for_trip, references, version, version_before_highline, load
+from backend.sources.catalog import for_trip, references, version, version_before_highline, load
 from backend.sources.connections import legs
 from backend.sources.service_time import NY
 from backend.runtime.settings import DATA

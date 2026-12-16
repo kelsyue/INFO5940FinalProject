@@ -218,3 +218,8 @@ The team requested online destination and attraction discovery beyond NYC/DC, re
 ## Approved final-scope refinement · December 15, 2026
 
 Approved December 15, 2026: retain Cornell and General planning, source-backed destination discovery, readable day-by-day itineraries, maps and locally stored plans. Strengthen the end-to-end experience with separately researched outbound/return travel, explicitly confirmed timing anchors and a limited, inspectable set of model-assisted itinerary changes. Preserve labeled fallback when travel sources, venue hours or the model are unavailable. This approved direction is not proof of complete worldwide coverage, live fares, seat availability or bookings. Earlier Inception and planning notes describe their original stage; use the functional design and current Build and Test results for the implementation status.
+
+
+## Current product and limitations — December 16, 2026
+
+The current frontend offers Explore, My Itinerary and Saved alongside a persistent map. Local Qwen proposes supported preferences or a grounded single-day revision; deterministic code validates the result and the traveler decides whether to save. Online discovery and optional route lookup depend on provider availability. Map connections are schematic; a route check compares a returned route with the supplied stop gap and does not guarantee service. Destination bookmarks last only for the UI session. Arbitrary stop reordering, direct per-stop time edits, persistent trip names and public share links are not available. This snapshot describes current behavior rather than approval of these limitations or proof of the complete original vision.

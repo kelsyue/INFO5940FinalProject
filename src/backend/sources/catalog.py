@@ -23,7 +23,6 @@ def catalog(city):
 
 
 def for_trip(t):
-    from datetime import date
     venues = catalog(t.city) if t.city in ("NYC", "DC") else []
     existing = {v.id for v in venues}
     for place in t.places:

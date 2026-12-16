@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
 from backend.contracts.plan import Visit, Day, Draft
-from backend.sources.service_time import NY
 from backend.sources.catalog import closed
 from .windows import minute, window
 from .inputs import check

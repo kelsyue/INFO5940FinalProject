@@ -485,3 +485,8 @@ Acceptance tests should cover a full window, a short arrival/departure window, a
 - US-03/17. Given a $75 trip, a model reply that changes the budget must leave $75 in the form. Discarding a proposed pace change preserves the form. Accepting updates only supported preferences. A fresh preview and explicit confirmation precede saving.
 - US-11/15/16. Given five or six scheduled stops, a traveler may protect all of them. Reject a seventh, duplicates and unrelated IDs. An infeasible change explains the conflict and leaves the saved day intact.
 - US-15/18. Given a named existing attraction outside the first twelve entries, put the match within the bounded lookup. Accept only an ID the tool returned for this request. An inaccessible or unverified place leaves the saved plan intact.
+
+
+## Current implementation and acceptance evidence — December 16, 2026
+
+For US-03/15/18, new-trip requests use a typed preference proposal and preserve the original request as unverified where instruction accounting is incomplete. One real-model synthetic creation and one grounded revision on pushed commit `11b7217` generated previews and passed confirmation/save/exact reopen; this does not establish broad interpretation, including what “fun” means. For US-26.2, a returned route can be checked against the submitted stop gap and marked fit, conflict or unverified; live-source and full story acceptance remain open. Bookmarks are session-only; arbitrary stop reordering, direct stop-time editing, persistent trip names and public share links remain unavailable. These observations do not replace approved story criteria or constitute acceptance.

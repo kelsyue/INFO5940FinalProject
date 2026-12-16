@@ -75,3 +75,13 @@ The local assistant and advanced travel controls remain available in compact dis
 
 ## Model request status — approved continuation design
 Display truthful queued, running, success and failure states for model requests. Continue to distinguish a completed job with an interpretation failure from successful interpretation; preserve cancellation, explicit review and saved-plan confirmation. No estimated completion time or fabricated progress phase is shown.
+
+
+## Current UI boundaries — December 16, 2026
+
+The map workspace preserves Explore, My Itinerary and Saved panels. It displays queued/running/success/failure request status and exposes proposed effects and unverified request fragments. Destination bookmarks are in-memory for the current session. Direct reorder and per-stop time editing, persistent trip names and public share links are unavailable. Schematic stop connections are not street routes. These are current boundaries, not final acceptance.
+
+
+## Readable change review — approved display design
+
+Present proposal differences with readable field labels and before/after values, resolving place IDs to existing names only when reliable. Unknown IDs remain identified rather than guessed; unrecognized details remain visible and escaped. Preserve the original data, day summaries, explicit confirmation, applied-state boundaries and the distinction between proposed and unverified requests. This is presentation only; no planner, model, API or persistence change is implied.

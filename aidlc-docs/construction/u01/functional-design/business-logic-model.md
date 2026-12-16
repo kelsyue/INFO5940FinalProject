@@ -66,3 +66,8 @@ A result retains the original request in request-local job output, displays know
 
 ## Creation preference proposal — approved continuation design
 The local model proposes only supported preference fields, using a bounded typed response. The server applies validated, explicit suggestions to the existing trip copy; destination, dates, budget, party, confirmed windows and other protected fields remain unchanged. Show the proposal and unresolved original request for explicit review. Invalid, truncated, unavailable and unverified responses remain labeled and do not change stored plans. The existing could-not-fit message remains unchanged. This implements existing FR-15/18 and US-03/17/18; it does not alter requirements or scope.
+
+
+## Current model-review status — December 16, 2026
+
+The user approved the generated model-reliability code after observing creation on the staged release. The term “fun” has no dedicated typed field, and the user explicitly has not verified its interpretation. Results show proposed effects and preserve the original request as unverified where complete accounting is not established. This code approval does not approve the final Build and Test results or other work outside its stated scope.

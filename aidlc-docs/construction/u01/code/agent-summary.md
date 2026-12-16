@@ -15,3 +15,8 @@ The team approved a bounded preference-proposal design with server-side protecte
 
 ## Creation-model correction — code review pending
 The local model now returns a bounded preference proposal on the first schema-constrained call. The server applies validated preferences to its original trip and retains explicit review and visible fallback. Job status distinguishes queued, running, success and failure. Final synthetic real-model trials passed 5/5 creation and 5/5 revision with no protected-field changes; see the plan for timing and limits. The team explicitly deferred constraint-specific explanation; the existing could-not-fit message remains. This is not code or Build and Test approval.
+
+
+## Model reliability code review and pushed-code check — December 16, 2026
+
+The user approved only the generated model reliability code and reported that creation worked; the user's understanding of “fun” remains unverified. On pushed commit `11b7217`, one separate real-model synthetic creation and one grounded revision passed API preview, confirmation, save and exact reopen. This is not broad reliability, full benchmark or final Build and Test approval.

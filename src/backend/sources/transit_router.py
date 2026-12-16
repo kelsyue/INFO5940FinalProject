@@ -1,6 +1,6 @@
 """Optional local OpenTripPlanner adapter. Disabled without explicit feed coverage."""
 import os
-from datetime import date, datetime
+from datetime import date
 import httpx
 from pydantic import Field
 from backend.contracts.trip import Record, Clock
