@@ -21,23 +21,20 @@ BigRedRoutes runs on a single Mac. Its React interface talks to a local FastAPI 
 
 The team reviewed inputs together over Zoom with a designated workflow driver. Decisions and authorizations are recorded in the [AI-DLC audit](aidlc-docs/audit.md).
 
-## Prerequisites
+## Quick Start
 
-Use an interactive Terminal on a Mac with FileVault enabled, a modern browser, network access, Git, Python 3.11 with pip and `venv`, Node.js 22 with npm, and enough free space for dependencies, the model, the build, and an encrypted sparse image with a 2 GB maximum size. First-time setup also needs an administrator to create a protected audit log. The log has an append-only system flag, and safe events must be retained for at least 90 days.
+BigRedRoutes runs on macOS. You need Git, Python **3.11** with pip and `venv`, Node.js **22** with npm, a modern browser, network access, and enough disk space for packages, the model, the frontend build, and an encrypted sparse image with a 2 GB maximum size. First-time protected setup also requires FileVault and an administrator. Install the prerequisites from [Git](https://git-scm.com/downloads), [Python for macOS](https://www.python.org/downloads/macos/) and [Node.js 22](https://nodejs.org/download/release/latest-v22.x/) if needed. For Apple Command Line Tools, run `xcode-select --install` and follow the prompt.
 
-Run the application and Python commands as the ordinary macOS user who will use BigRedRoutes, **not with `sudo`**. Only the specifically identified audit setup commands require administrator privileges. First-time setup creates an encrypted local volume, a Keychain item, and a locally trusted `localhost` certificate. Stop if any command fails; run commands individually so you can see which one failed.
+Open **Terminal** as the ordinary macOS user who will use the app. Run the commands below one at a time and **stop if any command fails**. Do not run Python, the dependency helper, or the app with `sudo`. The specifically identified audit-log commands in step 6 require administrator help.
 
-A full installation on a separate fresh Mac and native browser trust are **not yet verified**. The steps below reflect the repository scripts and the setup documented on the original Mac; system prompts and permissions may differ.
+A full installation on a separate fresh Mac and native browser trust remain **unverified**. A second-Mac tester reported `ModuleNotFoundError: No module named 'cryptography'`; the steps below show which environment and lockfile to use, but the cause and a successful retry have not yet been established.
 
 ## Installation and first launch
 
-### 1. Check your Mac and tools
-
-Open **Terminal** and run:
+### 1. Check prerequisites
 
 ```sh
 sw_vers
-xcode-select -p
 git --version
 python3.11 --version
 node --version
@@ -46,13 +43,9 @@ fdesetup status
 df -h "$HOME"
 ```
 
-Look for Python `3.11.x`, Node `v22.x`, Git and npm version numbers, and `FileVault is On.` Check that you have room for the items listed above. `xcode-select -p` reports the Apple developer tools path and may fail even if a separately installed Git works.
+Confirm Python reports `3.11.x`, Node reports `v22.x`, Git and npm print versions, and FileVault reports `FileVault is On.` If a tool is missing or the version is wrong, install the required version and repeat the checks. Enable FileVault with the Mac owner's authorization and wait for encryption to finish before protected setup. Check that enough disk space is available; downloads and builds need network access.
 
-If a tool is missing or has the wrong version, install it before continuing. For Apple's Command Line Tools, run `xcode-select --install` and follow the prompt; Git can also be installed from [git-scm.com](https://git-scm.com/downloads). Install Python 3.11 from [Python's macOS downloads](https://www.python.org/downloads/macos/) and Node 22 from the [Node.js v22 downloads](https://nodejs.org/download/release/latest-v22.x/). Close and reopen Terminal if needed, then repeat the version checks. If FileVault is off, enable it in macOS settings with the Mac owner's authorization and wait for encryption to complete before continuing.
-
-### 2. Clone the repository
-
-In Terminal, run these commands one at a time:
+### 2. Clone and enter the repository
 
 ```sh
 cd "$HOME"
@@ -61,24 +54,45 @@ cd "$HOME/INFO5940FinalProject"
 git rev-parse --short HEAD
 ```
 
-The clone creates `INFO5940FinalProject` in your home folder; the final command prints the checked-out commit. If that folder already exists, stop and inspect it. To make a separate clone, substitute an unused destination in the `git clone` command and use that path instead in every later `cd`; do not delete an existing checkout or overwrite its work.
+The final command prints the checkout's commit. If `INFO5940FinalProject` already exists, stop and inspect it instead of overwriting it. For an existing or differently named checkout, use its actual path in this and later `cd` commands.
 
-### 3. Install dependencies and build
+### 3. Install locked dependencies and build
 
-From the repository directory, run:
+From the repository root, run:
 
 ```sh
-python3.11 -m venv .venv
+bash scripts/install_dependencies.sh
+```
+
+The helper creates `.venv` if absent, installs Python packages from `requirements.lock` with hash checking, runs `npm ci --ignore-scripts`, and builds the frontend. **`npm ci` replaces this checkout's `node_modules`**; preserve any needed local changes there before running it. The helper stops if it encounters an unsafe or incompatible existing virtual environment and does not delete it. It does not configure FileVault, audit logging, Keychain, certificates, releases, or browser trust.
+
+On success it prints the Python interpreter and `cryptography` version, confirms the frontend build, and shows the commands below. The helper runs in a child shell: it **cannot activate your current Terminal**. Run these separately in this same Terminal:
+
+```sh
+source .venv/bin/activate
+export PYTHONPATH="$PWD/src:$PWD"
+export PYTHONDONTWRITEBYTECODE=1
+python --version
+python -c 'import sys, cryptography; print("Python:", sys.executable); print("cryptography:", cryptography.__version__)'
+python scripts/check_environment.py
+```
+
+Check that Python is 3.11 and its path ends in this checkout's `.venv/bin/python`. The import should print a version without `ModuleNotFoundError`. The final command lists available tools; it does not prove protected runtime, browser trust, or model readiness. Each new Terminal needs the `cd`, `source`, and two `export` commands again; see [Subsequent launches](#subsequent-launches-and-shutdown).
+
+**Lockfile:** install from `requirements.lock`, which contains pinned, hash-checked packages including `cryptography`. `requirements.in` describes input dependencies; this repository has no `requirements.txt`. Do not run pip against a guessed filename or a different Python environment.
+
+If you prefer the manual dependency steps, first confirm that an existing `.venv` is the intended, working Python 3.11 environment. **Only if `.venv` does not exist**, create it with `python3.11 -m venv .venv`; do not overwrite an unknown environment. Then run:
+
+```sh
 source .venv/bin/activate
 export PYTHONPATH="$PWD/src:$PWD"
 export PYTHONDONTWRITEBYTECODE=1
 python -m pip install --require-hashes -r requirements.lock
 npm ci --ignore-scripts
-python scripts/check_environment.py
 npm run build
 ```
 
-The virtual environment keeps this project's Python packages separate. The install commands need network access. A successful environment check lists the OS, Python, available tools, and Node version; it reports missing tools but does not provision the Mac. A successful build ends without an error and creates `dist/index.html`. Stop and resolve any failed installation or build before continuing. In each new Terminal, activate `.venv` and repeat both exports as shown under [Subsequent launches](#subsequent-launches-and-shutdown).
+A successful build creates `dist/index.html`. If Python cannot import `cryptography`, check the printed `sys.executable`, reactivate this checkout's `.venv`, rerun the locked pip command, and report the exact error if it persists. Do not run `verify_runtime.py` yet on a genuinely new Mac: it expects the protected workspace, audit log and active certificate to exist. Continue in order with the local model and existing-state checks below.
 
 ### 4. Install the local assistant
 

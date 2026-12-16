@@ -297,3 +297,39 @@ The user-authorized live run used unchanged fixture, catalog and script identiti
 ### Final approval
 
 On 2026-12-16T16:49:13Z the user approved these results as an accurate record, expressly including the successful targeted-v3 result, blocked original workload, historical failures and remaining unverified checks. This is not acceptance of those blocked or unverified requirements as passed. The user authorized preparation, commit and push of the submission; no Operations work was authorized. See [audit](../../audit.md).
+
+## 2026-12-16 — Targeted acceptance verification; review pending
+
+Following approval of the corrective verification plan, 20 new isolated synthetic checks were run against HEAD `cf50c3a901a0273ca78adf35ce20a8c1d81380fc`: the first successful run passed 12 checks with one Starlette/httpx deprecation warning, and the second passed seven additional checks with 12 deselected, and a third passed one additional check with 19 deselected; both reported the same warning. An earlier attempt failed during collection because the sandbox denied access to an unrelated `/private/tmp` directory; no test ran in that attempt. Exact commands, code, outputs, environment and scenario scope are in the [targeted verification record](acceptance-targeted-verification-20261216.md).
+
+These focused results do not change the 78-scenario matrix's conservative counts: one Passed, 75 Partially Verified and two Not Tested. They do not establish native trust, a separate fresh Mac, qualified feed, physical restore, broader accessibility or unobserved provider behavior. The original NFR-02 remains blocked; earlier amended workload failures and the corrected amended pass remain recorded separately. The [matrix](acceptance-scenario-matrix.md) links each strengthened clause, and [human instructions](acceptance-human-verification.md) identify outstanding checks. No product code was changed and no Operations work occurred. These results await separate user review as an accurate record; formal acceptance of scenarios is a further team decision.
+
+## 2026-12-16 — Playwright preflight blocked; independent backend checks
+
+The approved Playwright plan stopped before application launch because a Python process was already listening on both loopback addresses at port 8443. It was not stopped, the origin was not changed, and no browser, model or provider was invoked. Six independent isolated synthetic backend/TestClient checks passed with two warnings in 0.34 seconds; their scope, code, commands and warnings are recorded in the [preflight record](acceptance-browser-preflight-20261216.md). These are not browser or production-protection results.
+
+The 78-scenario [matrix](acceptance-scenario-matrix.md) now records two Passed, 74 Partially Verified and two Not Tested: the new synthetic 25-hour service-date and missing-feed_info check supports US-08.3. Formal team acceptance has not been granted. Prior NFR-02 blocking and benchmark failures remain distinct from the corrected amended pass. Native browser trust, separate Mac, physical restore, qualified feed, live-model browser and broader accessibility remain unverified. These results await review; no Operations work started.
+
+## 2026-12-16 — Isolated real-application Playwright continuation; review pending
+
+After port 8443 became free, an isolated export of `cf50c3a` built successfully. Chrome/Playwright exercised the real frontend, FastAPI app, synthetic SQLite and real session flow with synthetic audit/readiness adapters, temporary TLS and a redirected empty feed path. The browser observed a General/D.C. itinerary that retained Cornell University as its starting location (US-01.1 mismatch), six-day field validation, confirmation/save/reopen of one synthetic plan, and responsive initial views. A named-museum request remained running when its browser context closed; the subsequent identical request showed a conflict, and a separate fuller-day request returned an explicit unverified manual-planning fallback. A real local Gateway was configured and its readiness probe passed, but no per-request tool trace was captured. Environment failures, test-script errors, screenshots and exact boundaries are in the [Playwright run record](acceptance-playwright-run-20261216.md).
+
+The [78-scenario matrix](acceptance-scenario-matrix.md) records two Passed, one Failed, 73 Partially Verified and two Not Tested. Not every scenario or planned journey was executed; no complete acceptance claim is made. Production launcher, native TLS trust, Keychain/encryption/audit controls, physical recovery, qualified feed, full accessibility and fresh-Mac checks remain open. Original NFR-02 remains blocked and historical amended failures and the later corrected amended pass remain separate. No product changes or Operations occurred. Results and matrix require separate team review.
+
+### Team decision on the latest results
+
+On 2026-12-16T22:37:17Z, the user stated that the team approves the latest Build and Test results as an accurate record and accepts the current implementation with its documented limitations, including the failed and partially verified scenarios. This decision does not convert failed, partially verified, untested or blocked criteria into passes. The original NFR-02 workload remains blocked and historical failures and the corrected amended pass remain distinct. The exact decision is recorded in the [audit](../../audit.md). No Operations work was started.
+
+## 2026-12-16 — Installation helper command verification; review pending
+
+The approved README Quick Start and dependency helper were generated. On this original Mac, Bash/Zsh syntax and README link/Markdown checks passed, and seven isolated mocked helper behavior checks passed. An actual helper run under host Node 26 rejected the unsupported version before installation. In a disposable clean checkout, the first real dependency attempt failed because the sandbox could not resolve PyPI; a network-authorized retry with Python 3.11.15 and Node 22.24.0 installed the hash-locked Python dependencies and npm lockfile packages, built the frontend and imported `cryptography` 51.0.1. Vite's `use client` and large-chunk warnings remain; npm's automatic audit reported zero vulnerabilities. Exact scope and remaining failure cases are in the [implementation review](../u01/code/installation-helper-review.md).
+
+This was not a second-Mac installation or protected runtime, Keychain, TLS, browser or launch test. The reported second-Mac `ModuleNotFoundError` remains unresolved until the user retests and reports the result. The original blocked NFR-02 workload and prior acceptance results remain unchanged. Generated implementation and these verification results require separate review; Operations has not started.
+
+### Installation implementation approval and results review
+
+On 2026-12-16T22:51:26Z the user approved the README and dependency helper implementation and requested Build and Test review. The recorded command checks above, including the initial sandbox DNS failure and Vite warnings, are presented for review as actual observations, not a second-Mac or protected-runtime pass. Further helper failure cases and the user's second-Mac retest remain open. No separate Build and Test approval is inferred. See the [audit](../../audit.md).
+
+### Installation command-check record approval
+
+On 2026-12-16T22:53:21Z, the user approved the presented Build and Test results and publication request. This is approval of the record, including the sandbox DNS failure, warnings and open checks, not evidence of a successful second-Mac retest or protected launch. See the [audit](../../audit.md).

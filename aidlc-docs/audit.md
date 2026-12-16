@@ -4478,3 +4478,173 @@ Record this request in audit.md and present the complete documentation revision 
 **Context**: Documentation-only publication; no new product test or Operations work.
 
 ---
+
+## Acceptance scenario reconciliation request
+**Timestamp**: 2026-12-16T21:56:50Z
+**User Input**: "Follow the repository's AI-DLC v1.0.1 instructions to review all 78 acceptance scenarios (72 original and 6 discovery). Reconcile each scenario against existing requirements, automated tests, benchmark results, and manual verification evidence. Prepare an acceptance matrix identifying each scenario as Passed, Failed, Partially Verified, or Not Tested, with exact evidence references.
+
+Identify all remaining gaps and present a corrective verification plan for my approval before implementing changes or conducting additional tests. Reuse existing valid evidence to avoid unnecessary testing. Follow all applicable Construction and Build and Test approval gates, present the completed acceptance matrix for formal team approval, record all decisions in audit.md, and reconcile aidlc-state.md accordingly. Do not fabricate evidence, backdate approvals, assume team acceptance, or start Operations. The goal is to resolve the acceptance criteria rubric deduction while maintaining AI-DLC compliance."
+**AI Response**: "Started a read-only reconciliation of the 78 scenario texts, approved requirements, test assertions and recorded execution and manual evidence. Will prepare a scenario-level matrix and corrective verification plan for separate review; no product changes or additional tests are authorized before the plan approval."
+**Context**: Construction acceptance evidence review; no formal acceptance inferred and Operations out of scope.
+
+---
+
+## Acceptance matrix and corrective verification proposal
+**Timestamp**: 2026-12-16T22:00:31Z
+**User Input**: "No additional input."
+**AI Response**: "Prepared acceptance-scenario-matrix.md with all 78 distinct scenario IDs, relevant requirement links, exact inspected evidence references and clause-specific gaps; 76 are Partially Verified and two Not Tested. No scenario was marked Passed without complete evidence or Failed solely from lack of evidence. The original NFR-02 workload remains blocked and the prior amended failures and corrected amended pass are explicitly separated. Prepared acceptance-corrective-verification-plan.md grouping all scenarios into targeted verification, data/device prerequisites, defect-planning, code review, Build and Test approval and separate formal team acceptance gates. Verified 78 unique expected IDs, existing referenced files and line bounds, heading anchors and CommonMark parsing. Compared the current source/test/config/scripts/locks against the previously verified tested submission commit; no differences were found in those paths. No product tests, provider calls, provisioning or product changes were performed. Matrix and proposed plan are presented for review; no approval or acceptance is inferred."
+**Context**: Security, resiliency and PBT obligations are identified in the proposed plan; no extension obligations were waived. Existing historical records preserved; Operations not started.
+
+---
+
+## Acceptance corrective verification plan approval
+**Timestamp**: 2026-12-16T22:03:33Z
+**User Input**: "Approve & Continue. I approve the corrective verification plan and authorize all feasible targeted verification activities across the six groups, reusing existing evidence wherever applicable. Prioritize closing acceptance gaps, identify checks requiring human intervention, and provide exact instructions for completing them. Follow all applicable AI-DLC v1.0.1 approval gates, request separate approval for any product changes, and present the updated 78-scenario acceptance matrix and Build and Test results for review. Record all decisions in audit.md, preserve historical evidence, and do not start Operations."
+**AI Response**: "Recorded approval of the verification plan. Reusing applicable existing results and conducting feasible scoped checks without product changes; product changes require separate approval. Will document human-dependent checks, actual results and separate review gates."
+**Context**: Construction verification authorized; no formal acceptance or Operations inferred.
+
+---
+
+## Acceptance targeted verification results — review pending
+**Timestamp**: 2026-12-16T22:08:10Z
+**User Input**: "No additional input."
+**AI Response**: "Ran approved isolated synthetic acceptance checks across the six groups, without changing product code. Initial pytest collection failed because the sandbox denied access to an unrelated temporary directory; no tests ran in that attempt. With an isolated temporary root, 12 checks passed; seven added checks passed with 12 deselected; and one additional scheduling-boundary check passed with 19 deselected. Each successful run reported one Starlette/httpx deprecation warning. Exact code, commands, environment and limitations are in acceptance-targeted-verification-20261216.md. Updated affected matrix evidence and assessed US-04.2 Passed on its specific buffer and scheduled-visit assertions; the current totals are one Passed, 75 Partially Verified and two Not Tested. No team acceptance is inferred. Prepared exact human/environment-dependent instructions for a separate Mac, accessibility, qualified feed and router, protected recovery and benchmark decisions. Updated the Build and Test summary and state. Original NFR-02 remains blocked and prior failures and corrected amended pass remain unchanged. The new Build and Test record and updated matrix are presented for separate review; product changes require separate approval."
+**Context**: Security and resiliency checks were isolated/synthetic; live protected controls, physical restore, data permissions and full accessibility remain open. Existing property tests were reused; no algorithmic implementation changed. No Operations work started.
+
+---
+
+## Real application browser verification plan request
+**Timestamp**: 2026-12-16T22:13:20Z
+**User Input**: "Prepare an AI-DLC v1.0.1 verification plan to launch the actual BigRedRoutes application locally and perform automated end-to-end browser testing using Playwright and an isolated synthetic workspace. Prioritize all remaining acceptance scenarios that require UI or end-to-end evidence, exercise the real frontend, backend and local model where applicable, capture screenshots and actual results, and map each observation to the corresponding acceptance criterion. Do not rely solely on mocked component tests when actual application testing is feasible. Identify any checks that genuinely require manual intervention or additional permissions, present the plan for my approval before execution, and do not start Operations."
+**AI Response**: "Inspecting launcher, storage, browser tooling and existing acceptance evidence to prepare an execution-ready plan. No browser session, application launch or test execution will occur before plan approval."
+**Context**: Construction verification planning, prior acceptance and Build and Test results retained; no Operations.
+
+---
+
+## Isolated Playwright verification plan — approval requested
+**Timestamp**: 2026-12-16T22:14:54Z
+**User Input**: "No additional input."
+**AI Response**: "Prepared acceptance-playwright-verification-plan.md with scenario-driven browser journeys, evidence and screenshot controls, actual frontend/FastAPI/SQLite/session/local-model scope, isolated synthetic workspace design, non-mocked normal-path behavior, prerequisites, stop conditions and separate review gates. Production launcher hard-codes real protected workspace and audit paths; the proposed temporary harness substitutes audit/readiness controls and cannot establish native trust, encrypted storage or production launcher acceptance. Observed Google Chrome and Ollama application directories; project Node/Python environments did not expose Playwright. No application, browser, model, provider, provisioning or product test was run. The plan is presented for explicit approval before execution."
+**Context**: Security and resiliency safeguards and remaining PBT obligations are documented in the plan; prior audit and test history retained. No Operations.
+
+---
+
+## Playwright verification plan approval
+**Timestamp**: 2026-12-16T22:18:38Z
+**User Input**: "Approve & Continue. Execute the proposed verification plan across all 78 acceptance scenarios, maximizing automated browser, backend, integration and live-model verification. Consolidate existing evidence and prioritize fully resolving partially verified scenarios against their exact approved acceptance criteria. Complete all feasible checks without unnecessary interruptions, document genuine blockers, and present the updated acceptance matrix and Build and Test results for approval. Follow AI-DLC v1.0.1, preserve the approved product implementation, and do not start Operations."
+**AI Response**: "Recorded approval of the isolated browser verification plan. Preparing the actual frontend and backend in a synthetic test environment, subject to the approved isolation and protected-resource stop conditions. Results and remaining limitations will be recorded for separate review; product changes and Operations remain out of scope."
+**Context**: Construction verification continuation; no formal story acceptance inferred.
+
+---
+
+## Playwright preflight blocked and independent checks
+**Timestamp**: 2026-12-16T22:20:10Z
+**User Input**: "No additional input."
+**AI Response**: "At approved-plan preflight lsof found Python PID 62700 listening on 127.0.0.1:8443 and [::1]:8443. Following the explicit stop rule, did not launch the harness or browser, change origin, use real workspace, stop the listener or call the model. A sandboxed ps attempt was denied; process identity beyond lsof remains unverified. Completed six independent synthetic backend/TestClient checks without the occupied port: six passed with two warnings, including an existing TestClient deprecation and a duplicate-name warning for an unused intermediate synthetic archive. The exact source, hash, command and limitations are in acceptance-browser-preflight-20261216.md. Updated matrix US-08.3 based on the synthetic 25-hour and missing-feed_info evidence: two Passed, 74 Partially Verified and two Not Tested; no formal acceptance inferred. Recorded blocker, next steps and Build and Test review gate. Original NFR-02 and historical failures remain unchanged."
+**Context**: No production code, existing process, selected release or protected workspace changed; no screenshots or Playwright/live-model results claimed; Operations not started.
+
+---
+
+## Playwright verification continuation authorization
+**Timestamp**: 2026-12-16T22:22:01Z
+**User Input**: "The application has been stopped and port 8443 is now free. Approve & Continue with the previously approved Playwright verification plan for all 78 acceptance scenarios. Follow AI-DLC v1.0.1 and present the updated acceptance matrix and Build and Test results for review."
+**AI Response**: "Recorded the user's report and continuation authorization. Rechecking port availability before creating the isolated real-application test environment; preserving previous blocked preflight and all existing evidence."
+**Context**: Approved Construction verification continuation; no production modifications or Operations.
+
+---
+
+## Isolated real-app Playwright results — review pending
+**Timestamp**: 2026-12-16T22:34:59Z
+**User Input**: "No additional input."
+**AI Response**: "After the listener cleared, built a temporary export of cf50c3a and ran selected synthetic Playwright/Chrome journeys using the actual React frontend, FastAPI application, SQLite Store, Sessions and local Gateway. The harness substituted temporary audit/readiness controls, a temporary certificate and redirected the default feed path; production protected runtime and native browser trust were not tested. Initial sandbox loopback and browser attempts failed and escalated retries succeeded. Browser observed a General/DC trip retaining Cornell University as the stored starting location, a six-day field error, one four-stop preview/review/confirmation/save/reopen, initial views at three widths, and local-model request outcomes including a still-running request, a repeated-request conflict and a separate unverified fuller-day fallback. No successful model revision/tool trace was observed. Updated the matrix to two Passed, one Failed, 73 Partially Verified and two Not Tested; US-01.1 is failed for the observed origin mismatch, subject to review alongside later origin refinements. Captured five reviewed synthetic screenshots, recorded code and evidence in acceptance-playwright-run-20261216.md and updated Build and Test and state. Not all 78 scenarios or planned browser journeys were executed; qualified-feed, full accessibility, physical protections, native trust, fresh-Mac and restore remain open. Stopped only the isolated harness and removed owned ephemeral secrets; no product changes or Operations occurred. Results and matrix are presented for separate review, not formal team acceptance."
+**Context**: Original blocked NFR-02 and previous failures/corrected amended pass remain unchanged. Potential product correction requires separate design/code-generation approval and subsequent review.
+
+---
+
+## Build and Test record approval and acceptance of current implementation
+**Timestamp**: 2026-12-16T22:37:17Z
+**User Input**: "Approve & Continue. We approve the latest Build and Test results as an accurate record and accept the current implementation with its documented limitations, including the failed and partially verified acceptance scenarios."
+**AI Response**: "Recorded the team's stated approval of the latest Build and Test results as an accurate record and acceptance of the current implementation with its documented limitations. This decision does not change scenario evidence statuses or convert blocked, failed, partially verified or untested items into passes. No Operations work or further product change is implied."
+**Context**: Acceptance decision on the current implementation and its known limitations; historical results and approvals remain intact.
+
+---
+
+## Second-Mac installation feedback and corrective plan request
+**Timestamp**: 2026-12-16T22:42:21Z
+**User Input**: "During manual installation testing on a second Mac, we identified that the README is still unclear for first-time users, particularly regarding Python dependencies, virtual environment activation, PYTHONPATH, and macOS security setup. Following AI-DLC v1.0.1, prepare a corrective implementation plan for my approval before making changes. Reorganize the README to include a beginner-friendly, copy-and-paste Quick Start covering cloning, prerequisites, dependency installation, frontend build, installation verification, first-time macOS security setup, and application launch. Evaluate adding a single install_dependencies.sh script without weakening or bypassing existing security controls. Verify every command against the actual repository structure and scripts. Record the genuine second-device observations, errors, corrective actions, and subsequent verification in audit.md, aidlc-state.md, and the relevant acceptance matrix. Preserve historical records and request separate implementation and verification approvals. Do not commit or push until approved."
+**AI Response**: "Recorded the reported second-Mac documentation clarity finding and began a script and security-boundary review for a plan. Requested the actual commands, errors, versions, corrective actions and retry outcomes; these details were not supplied in the request and are not inferred. No README or installer implementation, test execution, commit or push is authorized before plan approval."
+**Context**: Scoped U01 installation clarification and possible helper-script planning; prior approvals and results remain unchanged.
+
+---
+
+## Second-Mac installation details supplied
+**Timestamp**: 2026-12-16T22:43:12Z
+**User Input**: "During installation on a second Mac, the README was difficult to follow, particularly regarding virtual environment activation, dependency installation, and PYTHONPATH configuration. We encountered ModuleNotFoundError: No module named 'cryptography' and confusion regarding requirements.txt versus requirements.lock. Please record these observations accurately, prepare the corrective README plan, and provide a clear installation sequence for us to retest on the second Mac."
+**AI Response**: "Recorded the reported exact exception and confusion. The repository contains requirements.lock and requirements.in; cryptography is declared in requirements.in and pinned in requirements.lock. No diagnosis, second-Mac environment details, corrective action or successful retry was supplied; these remain unverified. Preparing the requested review plan and direct retest sequence without running installation or changing application code."
+**Context**: User-reported second-device installation difficulty; no observed remediation or verification success inferred.
+
+---
+
+## Second-Mac correction plan presented for approval
+**Timestamp**: 2026-12-16T22:44:25Z
+**User Input**: "No additional input."
+**AI Response**: "Prepared u01-second-mac-installation-correction-plan.md with a proposed beginner Quick Start, evaluation and scoped design for one dependency helper, actual script/security boundaries, existing-state safeguards and separate implementation, generated-code, verification and results-review gates. Confirmed requirements.lock and requirements.in exist, requirements.txt does not, and cryptography is pinned in the lockfile. Parsed the plan as CommonMark and syntax-checked five shell blocks with Bash and Zsh. Recorded the user's second-Mac exception and uncertainty in state and the acceptance matrix without marking a scenario passed. Provided a direct current-repository retest sequence; no second-Mac retest or corrective outcome is claimed. Requesting explicit plan approval before README or helper implementation; no commit, push or Operations."
+**Context**: Security and resiliency protections preserved in the proposed design; PBT N/A to a simple shell wrapper, with failure-path tests planned. Previous audit and acceptance history remain unchanged.
+
+---
+
+## Second-Mac installation correction plan approval
+**Timestamp**: 2026-12-16T22:45:52Z
+**User Input**: "I approve the corrective implementation plan. Proceed with the README Quick Start and dependency installation helper, verify all commands against the repository, document the changes in the AI-DLC artifacts, and present the implementation for review before committing or pushing. I will retest the revised instructions on the second Mac before approving fresh-device verification."
+**AI Response**: "Recorded implementation-plan approval and the request to verify commands. Implementing the scoped README and dependency helper with existing security gates intact; command checks and isolated failure-path verification are authorized by the explicit request. Fresh-device verification is reserved for the user's later retest and separate approval. No commit or push is authorized."
+**Context**: U01 Construction code generation for a dependency helper and README; separate implementation review and Build and Test review remain pending.
+
+---
+
+## Second-Mac installation correction — generated implementation and command checks
+**Timestamp**: 2026-12-16T22:50:10Z
+**User Input**: "No additional input."
+**AI Response**: "Generated README Quick Start and scripts/install_dependencies.sh, preserving separate protected macOS setup and explaining activation, PYTHONPATH and requirements.lock. Checked the actual script commands against the repository, Bash/Zsh syntax, README Markdown and local links. Seven isolated mocked failure-path checks passed. The helper correctly rejected host Node 26 before installing. A disposable real dependency/build attempt initially failed on sandbox PyPI DNS, then a network-authorized retry using Python 3.11.15 and Node 22.24.0 succeeded, imported cryptography 51.0.1 and built dist; Vite warnings and npm automatic audit output are recorded in installation-helper-review.md. A separate disposable shell activation and backend/cryptography import succeeded. One initial Markdown check with system Python failed for missing markdown_it; the project-venv retry passed. No protected storage, macOS security setup, Keychain, certificate, release or launcher was touched. This is not a second-Mac success; the user will retest before fresh-device approval. Presenting generated implementation for review, with Build and Test results requiring separate review; no commit or push."
+**Context**: Security and resiliency safeguards remain in place; PBT N/A to wrapper orchestration with scoped failure-path checks. Original blocked NFR-02 and acceptance limitations preserved; no Operations started.
+
+---
+
+## Installation helper and README implementation approval
+**Timestamp**: 2026-12-16T22:51:26Z
+**User Input**: "I approve the README and dependency helper implementation. Proceed to Build and Test review, preserving all audit records and outstanding limitations, and prepare the reviewed revision for publication so I can retest it on the second Mac."
+**AI Response**: "Recorded approval of the README and helper implementation. Preparing the existing command-verification results and publication contents for review; the second-Mac retest and fresh-device verification are still pending. No product fix, fresh-device success, commit or push is inferred from this implementation approval."
+**Context**: U01 implementation review approved; Build and Test results require separate review; Operations not started.
+
+---
+
+## Installation correction Build and Test review and publication preparation
+**Timestamp**: 2026-12-16T22:52:22Z
+**User Input**: "No additional input."
+**AI Response**: "Prepared installation-publication-handoff.md identifying the proposed README/helper and existing acceptance evidence, review gates and remaining limitations. Reviewed changed paths: the README, helper and AI-DLC artifacts only; a limited four-pattern scan found no credential-shaped matches in changed files, git diff --check passed and the prior committed audit is an exact prefix. The scan is not a comprehensive secrets, privacy, rights, license or Git-history review. The existing command-verification results, initial DNS failure, warnings, open failure-path checks and unverified second-Mac retry are presented for separate Build and Test review. No commit or push performed."
+**Context**: Publication prepared for a later explicit authorization; no fresh-device acceptance or Operations inferred.
+
+---
+
+## Installation Build and Test approval and publication authorization
+**Timestamp**: 2026-12-16T22:53:21Z
+**User Input**: "I approve"
+**AI Response**: "Recorded approval in response to the combined request to review the Build and Test results and authorize publication. The approval does not establish that the second-Mac error is resolved or that fresh-device security, trust or launch checks passed. Preparing the reviewed contents for the authorized commit and public verification."
+**Context**: Scoped installation-correction publication; prior failures and unverified results remain unchanged; Operations not started.
+
+---
+
+## Installation revision publication preflight
+**Timestamp**: 2026-12-16T22:54:01Z
+**User Input**: "No additional input."
+**AI Response**: "GitHub main matched local base cf50c3a901a0273ca78adf35ce20a8c1d81380fc after a network-authorized check; the initial sandboxed request could not resolve GitHub. Reviewed 20 changed paths, all within the README, dependency helper and documented AI-DLC evidence scope. Four credential-pattern checks found zero matching changed files; this is not a comprehensive private-data, rights, license or Git-history review. git diff --check passed, and the prior committed audit remains an exact prefix. Publication and public verification are reported only after observation."
+**Context**: Approved publication preflight; no second-Mac success, protected setup or Operations inferred.
+
+---
+
+## Staged documentation whitespace check
+**Timestamp**: 2026-12-16T22:54:20Z
+**User Input**: "No additional input."
+**AI Response**: "The first staged diff check found trailing blank lines in two newly added acceptance documents; the earlier unstaged-only diff check could not inspect untracked files. Removed only the extra end-of-file blank lines and rechecked the staged publication contents. No scenario or historical evidence changed."
+**Context**: Publication preparation; record accurately preserves the failed staged check.
+
+---
