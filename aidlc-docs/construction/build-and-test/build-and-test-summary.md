@@ -1,6 +1,6 @@
 # Build and Test results
 
-See [Section A corrections](#section-a-corrections) for the most recent run on 8e538f8. The following entries preserve the original results in chronological order.
+See [Section A corrections](#section-a-corrections) for the automated results on 8e538f8 and the [corrected Chrome walkthrough](#corrected-chrome-walkthrough) for the later public and browser checks. The following entries preserve the original results in chronological order.
 
 ## Initial baseline
 
@@ -164,3 +164,17 @@ This standalone run is outside the suite counts. The test client uses fixture au
 `python scripts/benchmark.py` ran the structured preflight only. The fixture SHA-256 was `8c5bffb0fc5d9fb839dde4b40f092d9cb75095d833f559e0c196cae64a7cdf4b`. Thirty cases were feasible. Cases 4, 8, 12, 16, 20, 24, 28, 32, 36 and 40 could not produce a cheaper D.C. middle day because every catalog admission is free and the food allowance is fixed. The runner exited blocked before scoring. **Zero timed cases ran. NFR-02 is unverified.** No score is assigned to the preflight. Do not substitute different requests or invent venue fees.
 
 Open items include the qualified feed rerun, idle and loaded direct reads, cold and saturated behavior, browser and keyboard acceptance, VoiceOver, narrow layout, source freshness and restaurant hours, live natural-language fuller-day intent, a teammate’s fresh-laptop launch, and the encrypted restore drill. Route guidance remains separate from validating inter-stop travel. The team must review this revised evidence before representing it as accepted.
+
+## Corrected Chrome walkthrough
+
+**December 15, 2026.**
+
+Public main at `b46cc78` included `8e538f8`. A separate unauthenticated clone matched the local commit and the corrected source, tests, configuration, scripts and locks. This Mac reproduced the build, 27 frontend passes, 103 Python passes, two skips, one warning and 93.59% backend domain coverage. The unchanged preflight again blocked ten savings cases before scoring. No timed trials ran.
+
+The 112-file staged release matched the checkout and passed the project verifier. The sandbox shell could not access DiskManagement. The operator used an ordinary Terminal for the protected checks and switch. After an initial helper stdout issue, the production launcher started `candidate-b46cc78` with local Ollama and Qwen3 4B. Playwright drove the installed Google Chrome 159 in a temporary headless profile. A local HTTPS transport verified the active certificate while forwarding the profile’s requests to the real server. No application responses were mocked. Browser-native certificate trust on a clean profile remains unverified.
+
+The recording used a new synthetic trip with the December 15 D.C. inputs described above. The app saved the four-stop baseline. On the first request to add the National Museum of Natural History, Chrome showed two successful attractions calls, the Smithsonian reference checked December 14, published 10:00–17:00 hours and $0 admission. The five-stop preview kept the original visits and the 11:00–11:45 break. The proposed museum visit ran 12:30–14:00. Food and admission remained $25 per adult. The first and last visits changed to Lincoln at 09:00 and Jefferson ending at 17:50.
+
+The traveler chose Review & save and accepted the confirmation dialog. The app reported a local save with backup. After choosing New trip, the automation selected the newly saved record by its own ID. Its rendered day text matched the preview exactly. This compares the schedule, sources, costs and break visible on the day card. The original and reopened counts were four and five. About 39.3 seconds elapsed from the recorded Ask Qwen click until the preview controls were observed. This is one UI observation. It supplies no NFR-02 score.
+
+The recording exposed two usability issues worth reviewing. The preview runs the internal must-see identifier into the date in a dense comparison. Two saved trips with the same destination, date and duration have identical labels. The walkthrough selects the newest entry. No application code was changed to conceal these issues. This check covers a single successful path. Team review, a new machine, native trust, accessibility, source freshness, route validation, recovery and the performance work above remain open. The save receipt alone cannot establish recovery.

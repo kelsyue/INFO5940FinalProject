@@ -1,6 +1,10 @@
 # BigRedRoutes final-project recording guide
 
-## Presentation first
+## Current recording · December 15
+
+Use the [6:35 D.C. walkthrough](chrome-demo-script.md) after the presentation. Update the older slide narration using the [presentation handoff](presentation-handoff.md). The first Qwen request in the new recording produced a five-stop preview. The traveler confirmed the save and reopened the same day. See the [Chrome evidence](../aidlc-docs/construction/build-and-test/build-and-test-summary.md#corrected-chrome-walkthrough) and [fresh Mac checklist](fresh-mac-verification.md). The older New York recording below is historical.
+
+## Earlier recording · presentation first
 
 Use the [eight-slide script](presentation-script.md) with the corrected results on source commit 8e538f8. Target 6:06, then play the 6:22 Chrome recording for about 12:28 in total. Record and check both sections independently against the 5–7 minute limits. Verify the team’s own reflections and use the actual delivery time.
 

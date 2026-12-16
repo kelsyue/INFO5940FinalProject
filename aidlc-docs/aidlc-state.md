@@ -200,3 +200,7 @@ The [latest test results](construction/build-and-test/build-and-test-summary.md#
 ## Publication authorization and demo follow-up · December 15, 2026
 
 The team authorized a GitHub push and a new Chrome demonstration. This supersedes the earlier local-only instruction. The same-Mac build and automated test counts were reproduced. Benchmark scoring remains blocked. The authorization does not change the Build and Test review status or start Operations.
+
+## Public application and corrected Chrome evidence · December 15, 2026
+
+Public main was cloned without credentials at b46cc78 and includes the corrected source 8e538f8. The matching staged release ran in automated Google Chrome on the existing Mac. The first Qwen museum request returned a grounded five-visit preview, followed by confirmation, local save and an identical reopened day card. See [what was checked and what remains open](construction/build-and-test/build-and-test-summary.md#corrected-chrome-walkthrough). This narrows the browser gap to the extent observed. It does not close native TLS trust, accessibility, another laptop, recovery, reliability, performance or team sign-off. The workflow remains at Build and Test.

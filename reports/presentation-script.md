@@ -2,6 +2,8 @@
 
 ## INFO 5940 final presentation script
 
+**For the new 6:35 Washington demo**, use the [updated passages for slides 1, 4, 6 and 7](presentation-handoff.md) with slides 2, 3, 5 and 8 below. The original script follows for reference.
+
 **Target time 6 minutes and 6 seconds.** The speaking order below is a suggestion. Each person has two slides. Times start with the title slide. Allow a short pause at each handoff.
 
 ## 1. BigRedRoutes

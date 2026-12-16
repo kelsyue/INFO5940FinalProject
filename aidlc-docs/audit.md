@@ -2193,3 +2193,19 @@ Lastly, outline the steps we need to complete fresh-laptop verification. Report 
 **Context**: Publication and demo evidence only. No software changes, new acceptance decision or Operations work.
 
 ---
+
+## Public branch and local launch check
+**Timestamp**: 2026-12-15T21:08:30Z
+**User Input**: "I ran it and left Terminal open"
+**AI Response**: Pushed main to b46cc78 and cloned the public repository with Git credentials disabled. The application, scripts, configuration, tests and lockfiles match 8e538f8. The staged manifest matched 112 files in the built checkout. The sandbox shell lacked DiskManagement access and could not launch Google Chrome. Requested an ordinary Terminal run of the scoped demo helper. The protected checks and release switch succeeded. The helper initially redirected stdout, so the launcher declined to start. Corrected the external helper to preserve terminal output and requested a rerun. The rerun launched candidate-b46cc78 and automated Google Chrome 159.0.8154.59 with the local model ready.
+**Context**: The automated temporary profile required a localhost HTTPS adapter that checks the active app certificate and forwards real requests and responses. This cannot establish browser-native certificate trust. The short capture verified the trip form. No launcher credential was recorded. No change to shipped source.
+
+---
+
+## Chrome evidence and recording continuation
+**Timestamp**: 2026-12-16T02:12:03Z
+**User Input**: "continue"
+**AI Response**: Checked the completed Google Chrome capture of release candidate-b46cc78. A new General Washington trip for December 15 used Architecture, one day and one adult. The first real Qwen museum request showed two successful attractions calls, a published Smithsonian record and a five-stop preview. The UI received confirmation, reported a local save with backup and reopened the new record after visiting New trip. The rendered day card text matched the preview. The automation stopped its own launcher via interrupt after capture. Preserved the original recording outside Git. Two adjacent frames arrived in reverse timestamp order, so a separate encoder manifest orders all 906 frames by the original timestamps.
+**Context**: Updated Build and Test evidence and team rehearsal materials only. Performance qualification, setup on a separate Mac, broader browser checks and new team approval are still open.
+
+---
