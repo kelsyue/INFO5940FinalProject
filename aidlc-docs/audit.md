@@ -2209,8 +2209,6 @@ Lastly, outline the steps we need to complete fresh-laptop verification. Report 
 **Context**: Updated Build and Test evidence and team rehearsal materials only. Performance qualification, setup on a separate Mac, broader browser checks and new team approval are still open.
 
 ---
-<<<<<<< Updated upstream
-=======
 
 ## Fresh-Mac setup diagnosis
 **Timestamp**: 2026-12-16T02:43:13Z
@@ -2616,4 +2614,11 @@ The complete initial backup (17078 files/symlinks; 635732384 file bytes) was cop
 **Context**: C01 is complete under the user's explicit local integration authorization. No outstanding product/design/code/B&T approval is closed. Original missing timestamps, paraphrased/compound prompt provenance, amendment review uncertainty, benchmark, PBT, transport, recovery and fresh-device findings remain open for later work. No push, Inception restart or Operations. Final working changes remain uncommitted, with original staging retained and the resolved audit staged; final audit/state/plan updates remain unstaged/untracked for review. Security: recovery material private, no credentials published. Resiliency: full verified backup and recovery stash retained. PBT: N/A to this reconciliation, not a waiver of product obligations.
 
 ---
->>>>>>> Stashed changes
+
+## Merge main into kels-version
+**Timestamp**: 2026-12-16T04:22:15Z
+**User Input**: on this branch kels-version, can you resolve the merge conflict with main
+**AI Response**: Resolved the existing audit conflict by preserving both sides' entries and removing merge markers, including markers left by an earlier stash conflict. Verified both index versions remain in sequence and retained the incoming presentation changes.
+**Context**: Local Git reconciliation; no product approval or Operations activity implied.
+
+---
