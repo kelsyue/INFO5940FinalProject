@@ -4680,3 +4680,11 @@ Identify all remaining gaps and present a corrective verification plan for my ap
 **Context**: Approved publication preflight; unreported second-Mac details and existing limitations remain open.
 
 ---
+
+## Second-Mac evidence publication and public verification
+**Timestamp**: 2026-12-16T23:15:06Z
+**User Input**: "No additional input."
+**AI Response**: "The approved evidence commit 1bae7ab3602b8df2fce2422a09e19a2a7c7529c1 was pushed to origin/main. A public clone with stored credential helpers disabled retrieved that commit and Git tree 7db9e91edec09d7a4a69e7a189d185ad05a898ea, matching the local tree and showing a clean clone. SHA-256 comparisons matched README, audit, state, acceptance matrix, Build and Test summary, final rubric evidence and fresh-Mac checklist. A public GitHub API request independently reported the same commit and tree. This retrospective audit entry is a subsequent documentation change; its own publication and final remote identity require separate observation. User-confirmed second-Mac launch and the unreported device/security details retain their recorded limits; original benchmark and acceptance limitations are unchanged."
+**Context**: Publication verification recorded after observation; no fresh-device details fabricated and no Operations started.
+
+---
