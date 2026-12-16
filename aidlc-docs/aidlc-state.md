@@ -283,3 +283,9 @@ At 2026-12-16T06:03:53Z, the user approved the readable-display fix and seven un
 ## README review and submission-readiness continuation
 
 The user approved the user-facing README and its recorded documentation verification. The README now links the final rubric evidence directly; this link addition does not change its product or setup guidance. Final Build and Test approval and prior Construction approvals remain recorded. The original NFR-02 workload is blocked, earlier amended runs failed, and fresh-Mac, native-trust, qualified-feed, protected-restore and broader accessibility checks remain unverified. The earlier public clone verification applies to submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b`, not subsequent documentation changes. See [final submission evidence](../docs/final-submission-evidence.md) and [team handoff](../docs/submission-verification-handoff.md). No Operations work has started.
+
+## README installation-guide review
+
+The user approved the detailed README installation-guide plan. The revised standalone setup guide and its documented static checks are complete and await separate user approval. Provisioning and a fresh-Mac or native browser trust walkthrough were not performed; earlier Build and Test results and limitations remain unchanged. No commit, push or Operations activity is authorized by this review step. See [plan](construction/plans/readme-installation-guide-plan.md) and [audit](audit.md).
+
+The user subsequently approved the revised installation README and authorized its documentation commit and push. The original workload remains blocked; prior failures and fresh-Mac, browser-trust, qualified-feed, recovery and broader accessibility limitations remain unchanged. Publication and remote verification are reported only after observation.

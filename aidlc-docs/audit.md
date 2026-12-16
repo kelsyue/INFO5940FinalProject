@@ -4440,3 +4440,41 @@ Record this authorization, the documentation changes, and verification results i
 **Context**: Documentation publication authorized; preserve prior evidence and implementation. No product tests rerun and Operations not started.
 
 ---
+
+## README installation-guide plan request
+**Timestamp**: 2026-12-16T21:40:17Z
+**User Input**: "Request changes. Under AI-DLC v1.0.1, prepare a detailed README revision plan for my approval before making any edits. I want a complete, beginner-friendly, sequential installation guide containing the exact copy-and-paste Terminal commands, beginning with cloning our GitHub repository and ending with launching an authenticated BigRedRoutes session.
+
+The plan must cover prerequisites, cloning, directory navigation, dependency installation, virtual environment setup, Ollama and model setup, protected workspace provisioning, certificate configuration, runtime verification, release building, release switching, launching, subsequent launches, and troubleshooting. Include expected outputs, administrator permissions, and recovery instructions where applicable. Users should be able to follow the README alone without navigating multiple documentation files.
+
+Inspect the actual repository scripts to ensure the proposed commands are correct. Identify the proposed README structure, affected files, verification approach, and applicable AI-DLC approval gates. Preserve all rubric evidence, historical records, and disclosed limitations.
+
+Record this request in audit.md and present the complete documentation revision plan for my approval. Do not implement, commit, or push any changes until I approve the plan. Do not start Operations."
+**AI Response**: "Inspected the setup, audit, workspace, TLS, release, launcher, Keychain and model scripts and existing operator documentation. Prepared aidlc-docs/construction/plans/readme-installation-guide-plan.md for review, with draft commands, expected outcomes, safeguards, recovery branches and verification and approval steps. Validated plan shell blocks with bash and zsh syntax checks; no provisioning or fresh-Mac test was performed. README implementation, commit and push await explicit plan approval."
+**Context**: Scoped documentation planning; existing audit and limitations preserved. No Operations work started.
+
+---
+
+## README installation-guide plan approval
+**Timestamp**: 2026-12-16T21:42:54Z
+**User Input**: "Approve & Continue. Implement the proposed README revision plan, verify all commands against the repository, and present the completed README for my approval before committing or pushing."
+**AI Response**: "Plan approved. Implementing the scoped README revision and checking commands against repository scripts. The completed README and verification will be presented for separate approval; no commit or push is authorized by this instruction."
+**Context**: Documentation-only continuation; prior results and Operations boundary unchanged.
+
+---
+
+## README installation-guide implementation and review
+**Timestamp**: 2026-12-16T21:44:40Z
+**User Input**: "No additional input."
+**AI Response**: "Implemented the approved README installation sequence, including clone, prerequisites, dependencies, local model, existing-state inspection, administrator-assisted audit setup, encrypted workspace, TLS fingerprint and trust, runtime verification, release selection, authenticated launch, subsequent startup and recovery guidance. Compared commands and outcomes with setup, provision, workspace, security, audit, TLS, release, launcher, Keychain and model scripts and the operator guide. All 28 local links and anchors resolved, all four external download links returned HTTP 200, 16 shell blocks passed bash and zsh syntax checks, and CommonMark parsing succeeded. git diff --check passed and the prior committed audit remains an exact prefix. No privileged or state-changing setup was executed and no product tests were rerun; separate fresh-Mac installation, native browser trust and a protected restore drill remain unverified. README and verification are presented for separate approval; no commit or push has occurred."
+**Context**: Security and resiliency guidance preserves existing-state checks, append-only logging, certificate review and non-destructive recovery. PBT is N/A to this documentation-only change. Historical benchmark failures and blocked results remain disclosed; Operations has not started.
+
+---
+
+## README installation-guide approval and publication authorization
+**Timestamp**: 2026-12-16T21:47:26Z
+**User Input**: "Approve & Continue. Record my approval in the AI-DLC audit, commit and push the revised documentation, and verify that the remote repository reflects the approved changes while preserving all disclosed limitations."
+**AI Response**: "Recorded approval of the revised README and authorization to commit and push the documentation. Preserving the blocked original benchmark, previous failures, and unverified setup and acceptance checks; public verification will be reported after observation."
+**Context**: Documentation-only publication; no new product test or Operations work.
+
+---
