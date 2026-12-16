@@ -2209,3 +2209,12 @@ Lastly, outline the steps we need to complete fresh-laptop verification. Report 
 **Context**: Updated Build and Test evidence and team rehearsal materials only. Performance qualification, setup on a separate Mac, broader browser checks and new team approval are still open.
 
 ---
+
+## Presentation alignment with the recorded Washington run
+**Timestamp**: 2026-12-16T02:46:51Z
+**User Input**: "Update the actual PowerPoint and presentation script to match the new Chrome demo. Keep the presentation within 5–7 minutes, divide it among all four of us, and aim for Excellent on the rubric."
+**User Input**: "continue"
+**AI Response**: Updated the eight-slide local PowerPoint and matching four-person script for a 6:10 target, followed separately by the 6:35 Chrome recording. Replaced the earlier itinerary with the actual successful tool result and an editable comparison of visit times. Checked the script against all eight notes, tested a table edit on a copy and inspected the schedule in Microsoft PowerPoint. Synchronized the recording and rehearsal guides.
+**Context**: Presentation materials only. The deck and recording remain separate from source control. The speaking times are rehearsal targets. The blocked benchmark still has zero timed cases and fresh-Mac verification remains open. No application changes or new approval.
+
+---
