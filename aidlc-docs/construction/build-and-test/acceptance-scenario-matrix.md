@@ -4,7 +4,7 @@
 
 **Status rules:** Passed requires evidence of every stated clause in the applicable environment; Failed requires an observed violation of the scenario, not merely a prior unrelated failure; Partially Verified means one or more relevant clauses have evidence but the complete scenario is not established; Not Tested means no relevant execution evidence was located. An unverified clause is not a pass. A status does not substitute for team approval. A cited test is linked at its actual assertion/function and is supported by the [recorded final suite](build-and-test-summary.md#2026-12-16--revision-correction-build-and-test): 156 passed, 2 skipped, 53 frontend tests passed, on the documented working tree subsequently preserved in submission commit `28d0d4a`; no application/test/config/scripts/lock changes occur from that commit to current HEAD. Aggregate suite results do not prove every clause. Tests use synthetic/mocked conditions unless otherwise stated.
 
-**Benchmark and manual context:** The [original NFR-02 preflight](build-and-test-summary.md#2026-12-16t064323z--loopback-rerun-and-original-benchmark-preflight) was blocked before scoring, [targeted-v2](nfr02-targeted-v2-live-20261216.md) failed 0/20 for each operation, [initial targeted-v3](nfr02-targeted-v3-live-20261216.md) failed revision 0/20, and [corrected targeted-v3](nfr02-targeted-v3-correction-live-20261216.md) passed 20/20 each. Amended results do not pass the original requirement. The [Chrome walkthrough](build-and-test-summary.md#corrected-chrome-walkthrough) and [viewport review](../u01/code/map-workspace-verification.md) are scoped observations, not exhaustive live acceptance. Qualified-feed, fresh-Mac, native trust, physical restore and broader accessibility remain unverified.
+**Benchmark and manual context:** The [original NFR-02 preflight](build-and-test-summary.md#2026-12-16t064323z--loopback-rerun-and-original-benchmark-preflight) was blocked before scoring, [targeted-v2](nfr02-targeted-v2-live-20261216.md) failed 0/20 for each operation, [initial targeted-v3](nfr02-targeted-v3-live-20261216.md) failed revision 0/20, and [corrected targeted-v3](nfr02-targeted-v3-correction-live-20261216.md) passed 20/20 each. Amended results do not pass the original requirement. The [Chrome walkthrough](build-and-test-summary.md#corrected-chrome-walkthrough) and [viewport review](../u01/code/map-workspace-verification.md) are scoped observations, not exhaustive live acceptance. Qualified feed, fully documented fresh provisioning, native trust, physical restore and broader accessibility remain unverified; see the subsequent user-confirmed device update below.
 
 **Additional targeted verification:** [20 isolated synthetic checks](acceptance-targeted-verification-20261216.md#targeted-case-results) passed after an initial collection error. They narrow the specified gaps below but do not establish every scenario clause. [Human/environment-dependent steps](acceptance-human-verification.md) remain open.
 
@@ -12,9 +12,11 @@
 
 **Team decision, 2026-12-16:** The user stated that the team approved the latest Build and Test results as an accurate record and accepted the current implementation with its documented limitations, including failed and partially verified scenarios. This decision does not mean those scenarios passed or supply missing evidence; see the [audit](../../audit.md).
 
-**Second-Mac installation report:** The user reports unclear dependency, virtual-environment, PYTHONPATH and macOS setup instructions, an observed `ModuleNotFoundError` for `cryptography`, and confusion over requirements.txt versus requirements.lock. The exact environment, commands, cause, correction and retry outcome are not yet recorded; no scenario status changes or successful setup/native-trust claims follow. See the [audit](../../audit.md) and [correction plan](../plans/u01-second-mac-installation-correction-plan.md).
+**Earlier second-Mac installation report (superseded in part by the subsequent launch confirmation):** The user reports unclear dependency, virtual-environment, PYTHONPATH and macOS setup instructions, an observed `ModuleNotFoundError` for `cryptography`, and confusion over requirements.txt versus requirements.lock. The exact environment, commands, cause, correction and retry outcome are not yet recorded; no scenario status changes or successful setup/native-trust claims follow. See the [audit](../../audit.md) and [correction plan](../plans/u01-second-mac-installation-correction-plan.md).
 
-**Installation correction:** The approved README Quick Start and dependency helper have been generated and checked on the original Mac in a disposable checkout; the initial sandbox registry failure and successful authorized retry are recorded in the [implementation review](../u01/code/installation-helper-review.md). The reported second-Mac error remains unverified as resolved, and no scenario status has changed. Implementation and results are awaiting review.
+**Earlier installation-correction status (superseded in part by the subsequent launch confirmation):** The approved README Quick Start and dependency helper have been generated and checked on the original Mac in a disposable checkout; the initial sandbox registry failure and successful authorized retry are recorded in the [implementation review](../u01/code/installation-helper-review.md). The reported second-Mac error remains unverified as resolved, and no scenario status has changed. Implementation and results are awaiting review.
+
+**Fresh-device update:** On 2026-12-16 the user confirmed testing the revised installation instructions on a separate Mac and successfully launching the app. This was not independently observed; exact revision, device/OS, prior setup state, individual security steps and browser trust were not reported. It strengthens device-launch evidence for US-22.1 and readiness context for US-23.1 without establishing their full criteria or changing statuses. See the [Build and Test record](build-and-test-summary.md#2026-12-16--user-confirmed-second-mac-installation-and-launch-review-pending).
 
 **Current counts:** 2 Passed, 1 Failed, 73 Partially Verified, 2 Not Tested. These counts record evidence status, not a grade or acceptance decision.
 
@@ -768,6 +770,8 @@
 
 **Evidence:** [tests/integration/test_launch.py:17](../../../tests/integration/test_launch.py#L17) — TLS-related isolated check exists
 
+**User-confirmed device evidence:** [Second-Mac report](build-and-test-summary.md#2026-12-16--user-confirmed-second-mac-installation-and-launch-review-pending) — The user confirmed a successful app launch on a separate Mac after following the revised instructions. Native browser trust and individual security controls were not reported.
+
 **Gap:** Actual browser trust, loopback-only services, origin/header coverage and account claims not fully established.
 
 ### US-22.2 — Partially Verified
@@ -803,6 +807,8 @@
 **Requirements:** [FR-22](../../inception/requirements/requirements.md#L61); [NFR-02](../../inception/requirements/requirements.md#L77), [NFR-11](../../inception/requirements/requirements.md#L86) ([trace map](../../inception/application-design/unit-of-work-story-map.md); [requirements](../../inception/requirements/requirements.md)).
 
 **Evidence:** [tests/integration/test_faults.py:16](../../../tests/integration/test_faults.py#L16) — Dependency failure changes health while liveness remains up
+
+**User-confirmed device evidence:** [Second-Mac report](build-and-test-summary.md#2026-12-16--user-confirmed-second-mac-installation-and-launch-review-pending) — A separate-Mac launch was user-confirmed; individual component readiness/fallback states were not reported.
 
 **Gap:** Separate missing-model/feed states and visible fallback not fully demonstrated.
 

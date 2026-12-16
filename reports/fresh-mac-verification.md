@@ -1,6 +1,6 @@
 # BigRedRoutes | Fresh Mac verification
 
-**Open check for INFO 5940.** A teammate who has never installed BigRedRoutes on that Mac should start from the [public README](../README.md#installation). Have a second person take notes. Record each point where the tester needs a hint or changes a command. The team should also have each member run the product on their own laptop.
+**Detailed device evidence remains open for INFO 5940.** A teammate who has never installed BigRedRoutes on that Mac should start from the [public README](../README.md#installation-and-first-launch). Have a second person take notes. Record each point where the tester needs a hint or changes a command. The team should also have each member run the product on their own laptop.
 
 ## Clean clone on the original Mac
 
@@ -111,3 +111,7 @@ python scripts/launch.py
 Report friction through AI-DLC, reconcile affected instructions or design, and rerun the failed steps before claiming acceptance. A fresh directory on the original Mac cannot close this item.
 
 **Separate performance check.** The unchanged preflight in `python scripts/benchmark.py` found 30 feasible cases out of 40. Ten D.C. cheaper-swap requests have no paid admission to replace and the food allowance is fixed. Zero timed operations ran. NFR-02 is unverified. Review workload feasibility with the team before a live run. Preserve the original fixture and rationale. Follow the [timing protocol](https://github.com/kelsyue/INFO5940FinalProject/blob/main/aidlc-docs/construction/build-and-test/performance-test-instructions.md) for separate generation and revision scores, the 19-of-20 threshold within 120 seconds per operation, the 150-second ceiling, and independent load checks.
+
+## Subsequent user-confirmed second-Mac launch
+
+On 2026-12-16T23:11:03Z the user confirmed testing the revised installation instructions on a separate Mac and successfully launching the application. The assistant did not observe the test, and the user did not specify the test date, tester, device/OS, tested revision, prior machine state, individual command outcomes or browser trust. The earlier reported failures remain historical; this confirmation does not establish their precise cause or a fully documented fresh-provisioning and native-trust check. See the [Build and Test update](../aidlc-docs/construction/build-and-test/build-and-test-summary.md#2026-12-16--user-confirmed-second-mac-installation-and-launch-review-pending), which the user subsequently approved as the presented record.

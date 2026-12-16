@@ -333,3 +333,13 @@ On 2026-12-16T22:51:26Z the user approved the README and dependency helper imple
 ### Installation command-check record approval
 
 On 2026-12-16T22:53:21Z, the user approved the presented Build and Test results and publication request. This is approval of the record, including the sandbox DNS failure, warnings and open checks, not evidence of a successful second-Mac retest or protected launch. See the [audit](../../audit.md).
+
+## 2026-12-16 — User-confirmed second-Mac installation and launch; review pending
+
+On 2026-12-16T23:11:03Z the user confirmed that they tested the revised installation instructions on a separate Mac and successfully launched BigRedRoutes. This is a **user-confirmed fresh-device observation**; the assistant did not observe the run. The user did not provide the date of the test, tester identity, exact revision, hardware/OS or runtime versions, whether the Mac had prior BigRedRoutes state, commands and intermediate results, or browser trust and security-control observations. Do not infer those details, a fresh provisioning path, individual test passes, native TLS trust or a proven cause of the earlier `cryptography` exception. The earlier failure and prior test records remain unchanged.
+
+This observation improves evidence for installation and launch on another device but does not establish every clause of any full acceptance scenario. The [matrix](acceptance-scenario-matrix.md) retains two Passed, one Failed, 73 Partially Verified and two Not Tested. The original NFR-02 remains blocked, historical failures remain recorded, and qualified-feed, protected-restore, native browser-trust and broader accessibility checks remain unverified. See the [audit](../../audit.md) for the user's exact confirmation. This updated record awaits user approval before commit or push; Operations has not started.
+
+### Approval of the updated second-Mac record
+
+On 2026-12-16T23:12:56Z the user approved these updated Build and Test results, including the user-confirmed successful second-Mac launch and documented limitations, and authorized publication and remote verification. This approval does not supply the unreported test details or change the status of failed, partial or untested acceptance scenarios. The exact response is in the [audit](../../audit.md).

@@ -27,7 +27,7 @@ BigRedRoutes runs on macOS. You need Git, Python **3.11** with pip and `venv`, N
 
 Open **Terminal** as the ordinary macOS user who will use the app. Run the commands below one at a time and **stop if any command fails**. Do not run Python, the dependency helper, or the app with `sudo`. The specifically identified audit-log commands in step 6 require administrator help.
 
-A full installation on a separate fresh Mac and native browser trust remain **unverified**. A second-Mac tester reported `ModuleNotFoundError: No module named 'cryptography'`; the steps below show which environment and lockfile to use, but the cause and a successful retry have not yet been established.
+The team reports successfully following the revised instructions and launching on a separate Mac. Exact device, setup-state and browser-trust details were not reported; a fully documented fresh-provisioning and native-trust check remains **unverified**. A second-Mac tester reported `ModuleNotFoundError: No module named 'cryptography'`; the steps below show which environment and lockfile to use, but the exact cause and corrective steps on that device were not reported.
 
 ## Installation and first launch
 
@@ -254,7 +254,7 @@ The React/TypeScript frontend provides the map, place discovery, itinerary revie
 
 - Hours, fees, transit, and online place data may be incomplete or stale. Map lines are approximate; transport and lodging are excluded from food and admission estimates. The app does not book tickets or guarantee connections.
 - The original NFR-02 benchmark is **blocked and not passed**. Targeted-v2 failed, and an earlier targeted-v3 run failed revision. The corrected, separately amended targeted-v3 workload passed 20/20 generation and 20/20 revision; it does not establish the original requirement.
-- Fresh-Mac setup, native browser trust, a qualified live feed, a protected restore drill, and broader accessibility/device checks remain unverified. Model results and schedule feasibility can vary; interpretation of “fun” remains unverified.
+- The team reports a successful separate-Mac launch; fully documented fresh provisioning, native browser trust, a qualified live feed, a protected restore drill, and broader accessibility/device checks remain unverified. Model results and schedule feasibility can vary; interpretation of “fun” remains unverified.
 
 The [Build and Test record](aidlc-docs/construction/build-and-test/build-and-test-summary.md) contains the full results, failures, skips, environment, and evidence; the [coverage map](aidlc-docs/construction/u01/code/coverage-map.md) maps stories and requirements to evidence and gaps.
 

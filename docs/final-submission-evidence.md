@@ -78,8 +78,12 @@ The user approved the revision plan, generated code and final Build and Test rec
 An unauthenticated public clone retrieved submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b` and matched its Git tree to the local submission. Sixteen representative required artifacts and 31 AI-DLC rule Markdown files were present; details and limits are in the latest audit. This is repository retrieval evidence, not a separate fresh-Mac setup or proof of human presentation and peer-evaluation submissions.
 
 
-## README approval and current submission readiness
+## Earlier README approval and submission-readiness snapshot
 
 The user approved the revised [README](../README.md) and its documented checks. It retains team identifiers, Codex and AI-DLC v1.0.1, setup, use, architecture, links to evidence and material limitations. The earlier tables above are dated snapshots; the separate revision plan, generated code and final Build and Test record have since been approved. The historically missed map-plan gate, incomplete provenance, original blocked NFR-02 workload, failed amended runs, and unverified checks remain as recorded.
 
 Public clone verification covered submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b`; the subsequent README and readiness documentation changes require their own publication and remote verification. A limited prior secret-pattern scan is not a complete private-data or license review. Fresh-Mac installation, native browser trust, qualified feed, protected restore, broader accessibility, final video playback, Canvas submission and individual peer evaluations remain unverified. See the [team handoff](submission-verification-handoff.md). No Operations work has started.
+
+## User-confirmed second-Mac installation and launch
+
+On 2026-12-16T23:11:03Z the user confirmed testing the revised installation instructions on a separate Mac and successfully launching the application. This is positive user-reported fresh-device evidence relevant to README/repository reproducibility and local launch, not an independently observed full acceptance test. The device/OS, tested commit, prior setup state, intermediate command results and native browser trust were not specified. The user approved the [Build and Test update](../aidlc-docs/construction/build-and-test/build-and-test-summary.md#2026-12-16--user-confirmed-second-mac-installation-and-launch-review-pending) as the presented record and authorized publication; unreported details remain unverified. Existing blocked performance, failed and partial scenarios, historical audit limitations, qualified-feed, recovery and broader accessibility gaps remain unchanged; no grade or submission completion is inferred.

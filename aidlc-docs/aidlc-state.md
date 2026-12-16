@@ -329,3 +329,9 @@ On 2026-12-16T22:51:26Z, the user approved the README and dependency helper impl
 ## Installation Build and Test approval and publication authorization
 
 At 2026-12-16T22:53:21Z the user approved the presented Build and Test review and publication request. The second-Mac retest, protected setup and native browser trust remain unverified; this approval does not convert the earlier error into a pass. Prior scenario and benchmark limitations remain unchanged. Publication and remote verification will be reported only after observation; no Operations work started.
+
+## User-confirmed second-Mac launch — Build and Test review pending
+
+On 2026-12-16T23:11:03Z the user confirmed testing the revised installation instructions on a separate Mac and successfully launching the application. This is user-confirmed fresh-device evidence, not an independently observed run. The test date, device/OS and runtime versions, tester, exact revision, prior installation state, individual setup outcomes and browser certificate-trust observations were not supplied. The earlier cryptography error remains historical; its exact cause and individual resolution steps were not reported. The [Build and Test update](construction/build-and-test/build-and-test-summary.md) awaits approval before any commit or push. Existing original NFR-02 block, failed/partial scenario statuses, qualified-feed, physical restore and broader accessibility limitations remain unchanged. No Operations started.
+
+The user approved the updated Build and Test results on 2026-12-16T23:12:56Z, including their confirmed separate-Mac launch and documented limitations, and authorized publication and remote verification. Exact revision, test environment, prior machine state and native trust remain unreported; scenario statuses and the blocked original NFR-02 remain unchanged. Publication will be recorded after observation. No Operations started.

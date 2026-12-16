@@ -4648,3 +4648,35 @@ Identify all remaining gaps and present a corrective verification plan for my ap
 **Context**: Publication preparation; record accurately preserves the failed staged check.
 
 ---
+
+## User-confirmed second-Mac installation and launch
+**Timestamp**: 2026-12-16T23:11:03Z
+**User Input**: "I confirm that I tested the revised installation instructions on a separate Mac and successfully launched the application. Record this as user-confirmed fresh-device verification in audit.md, aidlc-state.md, the acceptance matrix, and the rubric evidence checklist. Present the updated Build and Test results for approval before committing and pushing."
+**AI Response**: "Recorded the reported successful separate-Mac test of the revised installation instructions and application launch as user-confirmed fresh-device evidence. The user did not provide the test date, tester, exact revision, Mac/OS and runtime versions, prior machine state, individual commands or security/browser observations; these details remain unverified. Prior failures and limitations remain intact. Updating the relevant documentation and presenting the results for separate approval before commit or push."
+**Context**: User-confirmed fresh-device installation-instructions and launch observation; no independent inspection or automated test claimed.
+
+---
+
+## Second-Mac evidence reconciliation and Build and Test review
+**Timestamp**: 2026-12-16T23:12:15Z
+**User Input**: "No additional input."
+**AI Response**: "Recorded the user-confirmed separate-Mac test of the revised instructions and successful application launch in the state, Build and Test summary, acceptance matrix and final rubric evidence, and updated the README and fresh-Mac checklist to distinguish this confirmation from unreported device, setup and browser-trust details. Fixed the checklist's stale README anchor; its first link check found the old anchor and the subsequent Markdown and local-link checks passed. The acceptance matrix retains all 78 scenarios with two Passed, one Failed, 73 Partially Verified and two Not Tested. The previous audit is preserved; git diff --check passed. No tests were rerun and no commit or push was performed. The updated Build and Test record is presented for approval before publication."
+**Context**: Security and resiliency claims remain limited to user-reported launch and prior actual evidence; no new proof of TLS trust or protected recovery. No Operations.
+
+---
+
+## Second-Mac Build and Test approval and publication authorization
+**Timestamp**: 2026-12-16T23:12:56Z
+**User Input**: "I approve the updated Build and Test results, including the successful second-Mac launch and the documented remaining limitations. Please commit and push the approved changes, verify the remote repository, and update the AI-DLC audit accordingly."
+**AI Response**: "Recorded approval of the updated Build and Test results and authorization to commit, push and verify the approved documentation. The separate-Mac launch remains user-confirmed, and unreported device, revision, security and native-trust details remain unverified. Publication and remote-verification results will be appended only after observation."
+**Context**: Documentation-only publication; existing acceptance statuses, benchmark failures and limitations remain intact; no Operations.
+
+---
+
+## Second-Mac evidence publication preflight
+**Timestamp**: 2026-12-16T23:13:28Z
+**User Input**: "No additional input."
+**AI Response**: "GitHub main matched local base b30be11954cee3f95c27ef919cff212d1dd695fb after the network-authorized check; the sandboxed request could not resolve GitHub. Seven changed files are documentation only; four limited credential-pattern checks found no matches, git diff --check passed, and the previous committed audit remains an exact prefix. The 78 scenario statuses remain two Passed, one Failed, 73 Partially Verified and two Not Tested. This is not a comprehensive privacy, rights or Git-history scan. Publication and verification will be recorded after observation."
+**Context**: Approved publication preflight; unreported second-Mac details and existing limitations remain open.
+
+---
