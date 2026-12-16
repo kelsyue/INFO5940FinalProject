@@ -2,6 +2,12 @@
 
 **Open check for INFO 5940.** A teammate who has never installed BigRedRoutes on that Mac should start from the [public README](https://github.com/kelsyue/INFO5940FinalProject#install-and-test). Have a second person take notes. Record each point where the tester needs a hint or changes a command. The team should also have each member run the product on their own laptop.
 
+## Clean clone on the original Mac
+
+On December 16, 2026, Kelly reported cloning the repository into a new folder on the original Mac, installing dependencies and running the tests. The clone at `~/Desktop/brr-clean-test` was inspected for this record and points to commit `6ed224a485df94063b42924c274c544cebf3a28c`. Reported results were **46/46 frontend tests passed** and **119 Python tests passed**, with **2 skipped**, **1 warning** and **94.03% coverage**, using **Python 3.11.15**. These results are the user's report; the tests were not rerun for this entry. Protected setup, certificate trust, launch and browser use were **not tested in that clone**. A clean clone on the original Mac is not a fresh-laptop test.
+
+Earlier, the user described a [setup attempt on a new Mac](../aidlc-docs/audit.md#fresh-mac-setup-diagnosis): the audit check passed, but the create and issue commands returned a generic setup-incomplete message. During subsequent diagnosis, existing workspace, certificate and release resources were found on the inspected host, and runtime checks passed outside the sandbox. The user later [reported a successful launch](../aidlc-docs/audit.md#launch-feedback). The original failure's cause and the relationship between that host and a genuinely fresh laptop remain unverified; the record does not establish a complete fresh-laptop setup and browser test.
+
 ## 1. Establish the starting point
 
 Use an ordinary macOS login, FileVault, sufficient free disk space, administrator help for the audit destination, Git, Python 3.11 with pip, Node 22 with npm, Chrome and Ollama. Use a new checkout. Keep credentials, account data, Keychain entries, certificates, disk images and transit data from other machines off this Mac.

@@ -3997,3 +3997,30 @@ kels-version, merge into main and push.
 **Context**: U01 documentation reconciliation.
 
 ---
+
+
+## Original-Mac clean clone record — review pending
+**Timestamp**: 2026-12-16T06:20:43Z
+**User Input**: Record this in reports/fresh-mac-verification.md as a separate section titled
+"Clean clone on the original Mac", not a fresh-laptop test. On December 16,
+Kelly cloned the repository into a new folder, installed dependencies and ran
+the tests: frontend 46/46 passed; Python 119 passed, 2 skipped, 1 warning,
+94.03% coverage; Python 3.11.15. Read the commit from ~/Desktop/brr-clean-test.
+Protected setup, certificate trust, launch and browser use were not tested
+there. Include my earlier new-Mac attempt only as the audit supports it. Show
+me the diff before committing.
+**AI Response / Actions**: Inspected `~/Desktop/brr-clean-test` and observed HEAD 6ed224a485df94063b42924c274c544cebf3a28c with a clean working tree. Added the user-reported dependency installation, test counts and Python version to a separate original-Mac section; did not rerun the tests or infer protected setup, certificate trust, launch or browser use there. The earlier user-reported new-Mac error and subsequent existing-resource diagnosis and launch report are described only as recorded; the identity and freshness of the earlier host and cause of the original failure remain unverified. Fresh-laptop end-to-end verification remains open. No commit or approval inferred.
+**Review prompt**: Review the report and audit diff before committing.
+**Context**: Documentation reconciliation in U01 Build and Test.
+
+---
+
+
+## Original-Mac clean-clone record — review and publication request
+**Timestamp**: 2026-12-16T06:21:37Z
+**User Input**: I reviewed the diff. Commit reports/fresh-mac-verification.md and
+aidlc-docs/audit.md, push to kels-version, merge into main and push.
+**AI Response**: Recorded the user’s review and request to commit and publish the report and audit. The clean clone remains an original-Mac test, not a fresh-laptop acceptance. No new code or Build and Test approval is inferred.
+**Context**: U01 documentation reconciliation.
+
+---
