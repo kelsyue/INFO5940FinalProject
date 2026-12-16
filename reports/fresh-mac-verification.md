@@ -1,6 +1,6 @@
 # BigRedRoutes | Fresh Mac verification
 
-**Open check for INFO 5940.** A teammate who has never installed BigRedRoutes on that Mac should start from the [public README](https://github.com/kelsyue/INFO5940FinalProject#install-and-test). Have a second person take notes. Record each point where the tester needs a hint or changes a command. The team should also have each member run the product on their own laptop.
+**Open check for INFO 5940.** A teammate who has never installed BigRedRoutes on that Mac should start from the [public README](../README.md#installation). Have a second person take notes. Record each point where the tester needs a hint or changes a command. The team should also have each member run the product on their own laptop.
 
 ## Clean clone on the original Mac
 

@@ -9,4 +9,4 @@ Use the [full four-speaker script](presentation-script.md) with the eight-slide 
 
 Allow about 12:45 in total. Time each part separately with the actual voices. Each part must last five to seven minutes. Verify the reflections in the script against your experience and check the final submission link while signed out.
 
-The new Chrome run shows a successful Washington museum revision. The earlier Washington rejection and New York manual selection are historical comparisons. One observed response time does not establish performance. The benchmark stopped before scoring. The [fresh Mac check](fresh-mac-verification.md) remains open.
+The new Chrome run shows a successful Washington museum revision. The earlier Washington rejection and New York manual selection are historical comparisons. One observed response time does not establish performance. The original benchmark stopped before scoring; amended workload results and failures are recorded in the [Build and Test record](../aidlc-docs/construction/build-and-test/build-and-test-summary.md). The [fresh Mac check](fresh-mac-verification.md) remains open.

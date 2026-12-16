@@ -4388,3 +4388,55 @@ GitHub reported repository `kelsyue/INFO5940FinalProject` as public, default bra
 ## 2026-12-16T18:05:36Z — Submission commit pushed and public clone verified
 
 The authorized submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b` was pushed to `origin/main`. An unauthenticated request to the GitHub repository page returned HTTP 200. An unauthenticated shallow clone succeeded and checked out the same commit and Git tree `1b4c2ceacf1c02fd3b08ec0a35b9a70f94c00eba` as the local submission; its working tree was clean. Sixteen representative artifacts were present, including AGENTS.md, state, audit, requirements, stories, the correction plan, test summary, all three preserved benchmark reports, fixture, backend and map code, and submission handoff. The clone contained 31 AI-DLC rule Markdown files. This establishes the tested submission's committed tree is publicly retrievable; it does not establish fresh-laptop installation, every rubric criterion or private human submissions. This retrospective verification entry is documentation-only and will itself require publication verification. No Operations work was started.
+
+## Documentation-only README refinement authorization
+**Timestamp**: 2026-12-16T19:20:32Z
+**User Input**: "I authorize a documentation-only refinement of README.md under AI-DLC v1.0.1. Restructure it as a professional, user-facing project README rather than an internal development status log. Prioritize the product overview, team members and NetIDs, prerequisites, installation, first-time setup, launching, usage examples, troubleshooting, architecture, and links to AI-DLC artifacts and verification evidence.
+
+Move detailed development history, working-tree references, historical approval statuses, and lengthy testing narratives into their appropriate existing documentation. Retain a concise, accurate limitations section and links to the full evidence. Do not conceal failures, remove required rubric evidence, or modify historical audit records.
+
+Record this authorization, the documentation changes, and verification results in audit.md. Verify all links, setup commands, and consistency with the current implementation. Follow any applicable documentation review gates and present the revised README for my approval. Do not modify product code, requirements, or start Operations."
+**AI Response**: "Reviewed current AI-DLC state, enabled extension rules, implementation and operator and verification records; revised README for users. Detailed historical records remain in the existing audit and Build and Test documentation. README approval remains pending."
+**Context**: Documentation-only refinement; no product code, requirements, historical audit entries, or Operations changes authorized.
+
+---
+
+## README refinement verification and review
+**Timestamp**: 2026-12-16T19:20:56Z
+**User Input**: "No additional input."
+**AI Response**: "Checked all 33 relative Markdown links and heading anchors, and the Ollama download link returned HTTP 200 after a network-authorized retry (the sandboxed attempt returned HTTP 000). All four shell blocks passed bash syntax checks. Compared setup and launch commands with the operator guide and runtime scripts, and product limits, model name, URL and benchmark claims with implementation and the Build and Test record. git diff --check passed. Commands were reviewed statically, not executed as a fresh installation; fresh-Mac verification remains open. No product tests were rerun for this documentation-only change. README is presented for user approval."
+**Context**: Security: preserved protected setup, credential privacy and certificate guidance. Resiliency: preserved existing-state and recovery cautions and linked the operator guide; recovery remains unverified. Property-based testing: N/A to documentation-only edits. Other extension implementation obligations are N/A to this refinement and remain recorded in their existing artifacts. No Operations work started.
+
+---
+
+## README approval and final readiness continuation
+**Timestamp**: 2026-12-16T20:45:40Z
+**User Input**: "Approve & Continue. I approve the revised README and its documented verification results. Record this approval in audit.md and reconcile any applicable status records. Preserve all historical evidence, disclosed limitations, and previous approvals. Proceed with the remaining final rubric compliance and submission-readiness checks. Do not rerun product tests solely for this documentation change or start Operations."
+**AI Response**: "Recorded approval of the README and its verification. Reviewing final rubric evidence, submission documentation, links and outstanding human checks without rerunning product tests or starting Operations."
+**Context**: Documentation review approved; existing Build and Test approval, historical failures and limitations remain unchanged.
+
+---
+
+## Final readiness documentation checks
+**Timestamp**: 2026-12-16T20:46:27Z
+**User Input**: "No additional input."
+**AI Response**: "Reconciled current README approval and submission status while retaining earlier evidence as historical snapshots. Fixed the fresh-Mac README link and clarified the distinction between the blocked original benchmark and subsequent amended results in presentation materials; the revised presentation must be re-timed. Added a direct README link to the final rubric evidence and updated the publication handoff. Checked 79 local links and anchors in affected documentation with no failures, git diff --check, and exact preservation of the prior committed audit as a prefix. Thirty-one installed rule files are tracked; no Python or JavaScript application files were found under aidlc-docs. Since publicly verified commit 28d0d4a, committed changes and current modifications are documentation-only. The public repository page returned HTTP 200 after a network-authorized retry; the first sandboxed request returned HTTP 000. This checks page reachability, not publication of the current uncommitted documents. No product tests were rerun."
+**Context**: Final rubric evidence remains partial where gates, provenance, acceptance or human actions are unverified; the original performance workload remains blocked and historical failures remain disclosed. Security and resiliency documentation preserves existing safeguards and recovery limitations; PBT is N/A to documentation edits. No Operations work started.
+
+---
+
+## Repeated README approval and readiness check
+**Timestamp**: 2026-12-16T21:29:18Z
+**User Input**: "Approve & Continue. I approve the revised README and its documented verification results. Record this approval in audit.md and reconcile any applicable status records. Preserve all historical evidence, disclosed limitations, and previous approvals. Proceed with the remaining final rubric compliance and submission-readiness checks. Do not rerun product tests solely for this documentation change or start Operations."
+**AI Response**: "Confirmed that the prior approval and current state entry remain recorded. Checked the eight changed documentation files for private-key delimiters, AKIA-shaped keys and long sk-shaped tokens without printing contents: zero files matched those three patterns. This is not a comprehensive private-data, license or Git-history review. The changes since the previously verified submission remain documentation-only, and git diff --check passed. Current documentation remains uncommitted and its publication unverified. No product tests were rerun."
+**Context**: Prior findings, approvals, blocked and unverified checks remain in force. Operations has not started.
+
+---
+
+## Authorized documentation publication
+**Timestamp**: 2026-12-16T21:31:41Z
+**User Input**: "I authorize committing and pushing the approved documentation changes to GitHub. Before pushing, check for remote conflicts, unintended changes, credentials, private data, and restricted files. Preserve all existing audit history and approved implementation changes. Verify that the public repository contains the final approved documentation, audit records, state records, and tested implementation. Report the final commit hash, repository URL, clean working-tree status, and any remaining submission blockers. Do not start Operations."
+**AI Response**: "Reviewed the eight changed documentation files and checked GitHub main against the local base; both were 78d4ce51a841aaf14edfe7ee823bdc1096b48936 before publication. The initial sandboxed remote check could not resolve GitHub; the authorized network retry succeeded. Since the previously verified submission commit, changes are documentation-only. Git diff --check passed, no untracked non-ignored files were found, and previous committed audit bytes are preserved as a prefix. A non-printing scan of 355 tracked working files at most 2 MB for four key/token patterns returned zero matching files; six larger tracked images were excluded. No tracked filenames matched the checked credential, database, image-volume or GTFS-archive patterns. Ignored dependencies, caches and local runtime data are not staged. These checks do not establish a complete private-data, historical secret, image-rights or license review. Existing image and data-source attribution requires independent confirmation. Publication and public verification will be reported only after observation."
+**Context**: Documentation publication authorized; preserve prior evidence and implementation. No product tests rerun and Operations not started.
+
+---

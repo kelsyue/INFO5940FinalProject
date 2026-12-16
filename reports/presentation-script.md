@@ -78,7 +78,7 @@ That meets our goal for this request. On an earlier New York trip, Qwen couldn�
 
 We confirmed the change in Chrome, saw the local save receipt, left the trip and reopened it. The same five visits came back. In a separate API test, we checked that the original stayed intact until confirmation.
 
-Our automated tests passed, with two Python skips and one warning. Chrome took about thirty-nine seconds to show the preview. That’s one observation. Ten benchmark cases asked for cheaper Washington stops, but every admission was free and food cost was fixed. We stopped before timing any cases. Our two-minute target and fresh Mac setup are still unverified.
+Our automated tests passed, with two Python skips and one warning. Chrome took about thirty-nine seconds to show the preview. That’s one observation. Ten benchmark cases asked for cheaper Washington stops, but every admission was free and food cost was fixed. The original workload stopped before timing. Later amended tests included failures and, after a correction, passed 20 of 20 cases in each operation. That does not pass the original requirement. Fresh Mac setup remains unverified.
 
 ## 8. What we would change about AI-DLC
 
@@ -96,4 +96,4 @@ Now watch who finds the museum, who makes time for it and who decides to save.
 
 **Transition to Part 2.** Start the 6:35 Chrome recording immediately after Kelly’s last line. Its clock starts at zero. The two parts together should run about 12:45. Time the team’s delivery separately and keep each part between five and seven minutes.
 
-**Rehearsal check.** The Chrome recording shows the Washington trip. The earlier Washington and New York attempts are separate examples. The 39 seconds measure one request through preview. The 40-case benchmark stopped before any timed trials. Confirm the reflections match your own experience before recording.
+**Rehearsal check.** The Chrome recording shows the Washington trip. The earlier Washington and New York attempts are separate examples. The 39 seconds measure one request through preview. The original 40-case benchmark stopped before any timed trials; later amended workload results are separate. Re-time the updated script. Confirm the reflections match your own experience before recording.

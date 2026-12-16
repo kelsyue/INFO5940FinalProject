@@ -1,6 +1,6 @@
 # Final submission evidence and open decisions
 
-Review snapshot: 2026-12-16. The user-supplied final rubric text is preserved in [audit.md](../aidlc-docs/audit.md); Criterion A begins near line 2898. The separate earlier grading audit's full findings and exact IDs are unavailable. The older [midterm checklist](rubric-checklist.md) is not the final rubric. Statuses below are evidence assessments, not predicted grades.
+Earlier review snapshot: 2026-12-16; later dispositions below supersede pending-status statements in this snapshot. The user-supplied final rubric text is preserved in [audit.md](../aidlc-docs/audit.md); Criterion A begins near line 2898. The separate earlier grading audit's full findings and exact IDs are unavailable. The older [midterm checklist](rubric-checklist.md) is not the final rubric. Statuses below are evidence assessments, not predicted grades.
 
 | Area | Status | Evidence and remaining work |
 |---|---|---|
@@ -76,3 +76,10 @@ The user approved the revision plan, generated code and final Build and Test rec
 ### Public submission verification
 
 An unauthenticated public clone retrieved submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b` and matched its Git tree to the local submission. Sixteen representative required artifacts and 31 AI-DLC rule Markdown files were present; details and limits are in the latest audit. This is repository retrieval evidence, not a separate fresh-Mac setup or proof of human presentation and peer-evaluation submissions.
+
+
+## README approval and current submission readiness
+
+The user approved the revised [README](../README.md) and its documented checks. It retains team identifiers, Codex and AI-DLC v1.0.1, setup, use, architecture, links to evidence and material limitations. The earlier tables above are dated snapshots; the separate revision plan, generated code and final Build and Test record have since been approved. The historically missed map-plan gate, incomplete provenance, original blocked NFR-02 workload, failed amended runs, and unverified checks remain as recorded.
+
+Public clone verification covered submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b`; the subsequent README and readiness documentation changes require their own publication and remote verification. A limited prior secret-pattern scan is not a complete private-data or license review. Fresh-Mac installation, native browser trust, qualified feed, protected restore, broader accessibility, final video playback, Canvas submission and individual peer evaluations remain unverified. See the [team handoff](submission-verification-handoff.md). No Operations work has started.

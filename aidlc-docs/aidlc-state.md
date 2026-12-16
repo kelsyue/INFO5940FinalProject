@@ -279,3 +279,7 @@ The team approved the display-only plan. The frontend change, requested automate
 ## Code and Build and Test record review
 
 At 2026-12-16T06:03:53Z, the user approved the readable-display fix and seven unused-import removals, and approved the Build and Test results as an accurate record including failures and unverified checks. The 40-case benchmark remains blocked and not passed; unrun browser, accessibility, fresh-Mac, native-trust and restore checks remain open. The user mentioned other browser issues without identifying them; clarification has been requested and their details remain unverified. No unrelated code approval or Operations work is inferred.
+
+## README review and submission-readiness continuation
+
+The user approved the user-facing README and its recorded documentation verification. The README now links the final rubric evidence directly; this link addition does not change its product or setup guidance. Final Build and Test approval and prior Construction approvals remain recorded. The original NFR-02 workload is blocked, earlier amended runs failed, and fresh-Mac, native-trust, qualified-feed, protected-restore and broader accessibility checks remain unverified. The earlier public clone verification applies to submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b`, not subsequent documentation changes. See [final submission evidence](../docs/final-submission-evidence.md) and [team handoff](../docs/submission-verification-handoff.md). No Operations work has started.
