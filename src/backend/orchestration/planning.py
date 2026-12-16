@@ -54,8 +54,10 @@ def verify(p, *, legacy_snapshot=False):
 
 
 def run(req, gateway, until, cancel, base=None):
+    original_text = req.text
     t = base.trip if base else req.trip
     import re
+    unverified_parts = [part.strip() for part in re.split(r"\s+(?:and|also|plus)\s+|[;\n]+", original_text, flags=re.I) if part.strip()]
     food_request = bool(not base and re.search(r"\b(food|restaurants?|meals?|dining|eat)\b", req.text, re.I) and not re.search(r"\b(no|without|avoid)\s+(?:any\s+)?(?:food|restaurants?|meals?|dining)\b", req.text, re.I))
     venues = for_trip(t)
     refs = lookup(t)
@@ -142,6 +144,7 @@ def run(req, gateway, until, cancel, base=None):
         repairs=repairs,
         changes=changes,
         question=question,
+        instruction_review={"original": original_text, "effects": (["Food was considered; review the resulting itinerary and any unscheduled-day warnings."] if food_request else []) + changes, "unverified": "Review the full request: individual instructions have not been exhaustively accounted for.", "unverified_parts": unverified_parts} if original_text else None,
         pending=bool(question),
         food_suggestions=food_request,
         summary=f"{sum(len(d.visits) for d in p.days)} scheduled visits across {len(p.days)} day(s)" + (". Food places are scheduled where source hours and constraints allow." if food_request else "") + (". Review the diff; other instructions may not have been applied." if evidence or (base and req.text and req.fill) else ""),

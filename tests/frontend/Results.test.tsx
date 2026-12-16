@@ -124,3 +124,18 @@ it("links consecutive stops to labeled transit and walking directions", () => {
     screen.getByText(/Route availability and travel times are not verified/),
   ).toBeInTheDocument();
 });
+
+it("checks the exact stop gap and hides stale route results", async () => {
+  const { TransitLeg } = await import("../../src/frontend/components/TransitLeg");
+  const user = (await import("@testing-library/user-event")).default.setup();
+  const venue = (id: string) => ({ id, name: id, tags: [], zone: "x", duration: 60, fee: 0, hours: null, source: { url: "https://example.com", checked: "2026-12-15", status: "estimate" }, lat: 40, lon: -73 });
+  const from = { venue: venue("a"), start: 540, end: 600, travel: 0, evidence: "estimate" };
+  const to = { venue: venue("b"), start: 630, end: 690, travel: 0, evidence: "estimate" };
+  const api = vi.fn().mockResolvedValue({ available: true, source: "Feed", routes: [{ start: "10:00", end: "10:30", duration: 1800, legs: [], validation: { status: "fits", reason: "Scheduled only" } }] });
+  const { rerender } = render(<TransitLeg from={from} to={to} date="2026-12-15" timezone="America/New_York" api={api} />);
+  await user.click(screen.getByRole("button", { name: "View transit options" }));
+  expect(await screen.findByText(/Fits this stop gap/)).toBeVisible();
+  expect(api).toHaveBeenCalledWith("transit/route", "POST", expect.objectContaining({ departure_time: "10:00", arrival_deadline: "10:30" }));
+  rerender(<TransitLeg from={from} to={{ ...to, start: 620 }} date="2026-12-15" timezone="America/New_York" api={api} />);
+  expect(screen.queryByText(/Fits this stop gap/)).toBeNull();
+});

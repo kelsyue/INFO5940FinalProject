@@ -160,3 +160,7 @@ The local gateway and allowlisted registry retain their deadlines, six-call limi
 ### Model interaction and structured recovery detail
 
 For the narrow saved-day addition, use a small place-choice response contract instead of asking Qwen to reproduce the whole trip. Expose the bounded attractions lookup as a no-argument tool in that interaction; the model can request existing candidates without knowing their IDs. The backend still checks every proposed ID against successful request-local results. A traveler can instead select an existing catalog or selected place directly through a structured revision control; deterministic validation and save confirmation are identical. These details refine FR-15/16/18 and US-03/15–18/23 without adding requirements or stories.
+
+
+## Selected route gap check — implementation review
+For a source-backed returned route, the server compares dated route times and duration with the submitted adjacent-stop gap and configured feed coverage, reporting fits, conflicts or unverified. This does not change the itinerary, guarantee service, validate every leg of the trip, or persist a route. Missing or inconsistent data is unverified. UI results are invalidated if stop context changes. Live feed and device acceptance remain open.

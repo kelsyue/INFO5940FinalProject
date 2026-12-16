@@ -29,3 +29,6 @@ Errors carry a safe code and detail. 401 means expired or missing access, 403 de
 ## Discovery and travel
 
 Authenticated GET routes include `discovery/timezone`, `discovery/search`, `discovery/place/{place_id}` and `discovery/recommendations`. The POST routes `journeys/search`, `transit/route` and `attractions/availability` expose source-dependent options or validation. Route results do not change confirmed times unless the user selects an applicable anchor. A model tool call never authorizes a save.
+
+
+The optional `transit/route` request accepts `arrival_deadline` as a same-day local clock. For a source-backed returned route, `validation` reports `fits`, `conflicts` or `unverified` against the submitted stop gap; a missing or ambiguous deadline is unverified. This does not validate an entire itinerary, modify it or guarantee service. Planning and revision job results may contain `instruction_review` with the original request, observed proposed/considered effects and heuristic text fragments requiring review. These are request-local and do not establish exhaustive understanding.

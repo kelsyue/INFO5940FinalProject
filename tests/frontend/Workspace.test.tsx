@@ -41,6 +41,7 @@ it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on 
       "jobs/sample": { state: "succeeded", result: {
         mode: action === "fallback" ? "structured fallback" : "Local Qwen",
         changes: ["Relaxed pace"], summary: "Preview", question: "Review", pending: true,
+        instruction_review: { original: "Relax and avoid stairs", effects: ["Relaxed pace"], unverified: "Review each instruction", unverified_parts: ["Relax", "avoid stairs"] },
         plan: { issues: [], days: [], trip: { ...submitted, budget: 15000, pace: "Relaxed" },
                 evidence: { links: [], events: [] } },
       }},
@@ -53,6 +54,8 @@ it.each(["discard", "apply", "fallback"])("keeps new trip inputs provisional on 
     fireEvent.change(field, { target: { value: "Make the pace relaxed." } });
     fireEvent.submit(field.closest("form")!);
     const discard = await screen.findByTestId("plan-discard");
+    expect(screen.getByText("avoid stairs")).toBeVisible();
+    expect(screen.getByText("Not verified as applied")).toBeVisible();
     expect(screen.getByTestId("trip-budget")).toHaveValue(75);
     expect(screen.getByTestId("trip-pace")).toHaveValue("Balanced");
     expect(screen.queryByTestId("plan-save")).toBeNull();

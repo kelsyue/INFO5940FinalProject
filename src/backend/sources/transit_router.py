@@ -15,6 +15,7 @@ class TransitRequest(Record):
     departure_date: date
     departure_time: Clock
     timezone: str = Field(max_length=80)
+    arrival_deadline: Clock | None = None
 
 QUERY = """query Routes($origin: PlanLabeledLocationInput!, $destination: PlanLabeledLocationInput!, $dateTime: PlanDateTimeInput!) {
   planConnection(origin: $origin, destination: $destination, dateTime: $dateTime, first: 3) {
@@ -60,7 +61,14 @@ def routes(req: TransitRequest):
             for leg in node["legs"]:
                 route = leg.get("route") or {}
                 legs.append(dict(mode=str(leg.get("mode") or "")[:30], origin=str((leg.get("from") or {}).get("name") or "")[:120], destination=str((leg.get("to") or {}).get("name") or "")[:120], route=str(route.get("shortName") or route.get("longName") or "")[:80], start=leg.get("startTime"), end=leg.get("endTime")))
-            choices.append(dict(start=node["start"], end=node["end"], duration=node["duration"], legs=legs))
+            choice = dict(start=node["start"], end=node["end"], duration=node["duration"], legs=legs)
+            from backend.domain.route_validation import check_route
+            try:
+                deadline = local(req.departure_date, req.arrival_deadline, ZoneInfo(req.timezone)) if req.arrival_deadline else None
+            except ValueError:
+                deadline = None
+            choice["validation"] = check_route(choice, departure, deadline, source, [start, end], req.timezone)
+            choices.append(choice)
         if not choices: return {"available": False, "reason": "No route found for this request."}
         return {"available": True, "source": source[:200], "coverage": [start, end], "realtime": "unknown", "routes": choices}
     except (httpx.HTTPError, ValueError, KeyError, TypeError):

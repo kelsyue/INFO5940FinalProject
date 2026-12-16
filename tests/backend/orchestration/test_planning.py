@@ -88,3 +88,34 @@ def test_pace_proposal_remains_pending():
     r = run(Generate(trip=original, text="Relax the pace"), g, time.monotonic()+10, lambda: False)
     assert r["plan"].trip.pace == "Relaxed" and r["pending"] and r["changes"]
     assert original.pace == "Balanced"
+
+def test_compound_request_is_preserved_for_review_on_fallback():
+    text = "Relax the pace and avoid stairs"
+    result = run(Generate(trip=trip(), text=text), Gateway(), time.monotonic() + 10, lambda: False)
+    review = result["instruction_review"]
+    assert review["original"] == text
+    assert review["effects"] == result["changes"]
+    assert review["unverified_parts"] == ["Relax the pace", "avoid stairs"]
+    assert "not been exhaustively accounted" in review["unverified"]
+    assert result["pending"]
+
+
+def test_compound_suggestion_does_not_claim_unverified_clause():
+    from backend.tools.schemas import Proposal
+    original = trip()
+    proposed = Proposal(trip=original.model_copy(update={"pace": "Relaxed"}))
+    gateway = Gateway(lambda *args: {"message": {"content": proposed.model_dump_json()}})
+    gateway.ready = True
+    result = run(Generate(trip=original, text="Relax the pace and avoid stairs"), gateway, time.monotonic()+10, lambda: False)
+    assert result["changes"] and result["pending"]
+    assert result["instruction_review"]["unverified_parts"] == ["Relax the pace", "avoid stairs"]
+    assert original.pace == "Balanced"
+
+def test_food_and_other_request_remains_reviewable(monkeypatch):
+    monkeypatch.setattr("backend.orchestration.meals.add_food", lambda t, p: (t.model_copy(update={"food_suggestions": True}), []))
+    text = "Find food and avoid stairs"
+    result = run(Generate(trip=trip(), text=text), Gateway(), time.monotonic() + 10, lambda: False)
+    assert result["instruction_review"]["original"] == text
+    assert result["instruction_review"]["unverified_parts"] == ["Find food", "avoid stairs"]
+    assert "Food was considered" in result["instruction_review"]["effects"][0]
+    assert result["pending"]

@@ -107,3 +107,7 @@ The tables distinguish test evidence from acceptance. The original 72 cases belo
 ## Infrastructure and component properties
 
 INF-01–08 have isolated checks in tests/integration/test_launch.py, test_release.py and test_faults.py. Live machine checks remain pending. INF-09 requires scripts/benchmark.py with the actual model. INF-10 requires another laptop and manual accessibility observations. C01–C15 property obligations are recorded in the approved code plan. Current tests are partial evidence and do not establish all requested state-machine and exhaustive-oracle properties.
+
+
+## Route and compound-request continuation — review pending
+US-26.2 has a server-side check of each returned route against the submitted adjacent-stop gap, not a whole-trip or real-time service validation. Synthetic boundary, conflict, missing data, midnight, coverage, ambiguous departure and stale UI checks were added. Live configured router and full acceptance remain unverified. US-03/15/18 results now expose the original request, known proposed/considered effects and unverified portions; clause splitting is heuristic, not complete semantic interpretation. Model/feed live checks, benchmark, broader accessibility, fresh-Mac and restore remain open. Generated-code and revised Build and Test approval are pending.

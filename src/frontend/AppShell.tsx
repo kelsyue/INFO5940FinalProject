@@ -437,6 +437,18 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                         .
                       </p>
                     )}
+                    {draft.instruction_review && (
+                      <section aria-label="Request review">
+                        <strong>Your request</strong>
+                        <p>{draft.instruction_review.original}</p>
+                        <strong>Proposed or considered</strong>
+                        {draft.instruction_review.effects.length ? <ul>{draft.instruction_review.effects.map((effect, i) => <li key={i}>{effect}</li>)}</ul> : <p>No verified changes were proposed.</p>}
+                        <p>Nothing is saved until you confirm.</p>
+                        <p role="status">{draft.instruction_review.unverified}</p>
+                        <strong>Not verified as applied</strong>
+                        <ul>{draft.instruction_review.unverified_parts.map((part, i) => <li key={i}>{part}</li>)}</ul>
+                      </section>
+                    )}
                     {draft.changes.map((x) => (
                       <strong key={x}>{x}</strong>
                     ))}

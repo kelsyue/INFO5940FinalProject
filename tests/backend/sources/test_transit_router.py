@@ -28,3 +28,12 @@ def test_configured_router_returns_in_app_steps(monkeypatch):
     request = TransitRequest(from_lat=40.7, from_lon=-74, to_lat=40.8, to_lon=-73.9, departure_date=date(2026, 12, 15), departure_time="10:00", timezone="America/New_York")
     result = routes(request)
     assert result["available"] and result["routes"][0]["legs"][0]["route"] == "1"
+    assert result["routes"][0]["validation"]["status"] == "unverified"
+    checked = routes(request.model_copy(update={"arrival_deadline": "10:30"}))
+    assert checked["routes"][0]["validation"]["status"] == "fits"
+
+def test_ambiguous_or_nonexistent_local_departure_rejected():
+    import pytest
+    req = TransitRequest(from_lat=40.7, from_lon=-74, to_lat=40.8, to_lon=-73.9, departure_date=date(2026, 11, 1), departure_time="01:30", timezone="America/New_York")
+    with pytest.raises(ValueError):
+        routes(req)

@@ -8,7 +8,7 @@ from backend.tools.schemas import PlaceChoice
 from tests.backend.strategies import trip
 
 
-def exercise(monkeypatch, call, proposed):
+def exercise(monkeypatch, call, proposed, text="add an art museum"):
     venues = [v.model_copy(update=dict(fee=0, tags=["art"], hours=("09:00", "18:00"), duration=30)) for v in catalog("DC")[:4]]
     t = trip(days=2, pace="Balanced")
     original = plan(t, venues[:2], {}, "v")
@@ -23,7 +23,7 @@ def exercise(monkeypatch, call, proposed):
     responses = iter(messages)
     gateway = Gateway(lambda *a: {"message": next(responses)})
     gateway.ready = True
-    result = run(Revision(version=1, day=1, text="add an art museum"), gateway, time.monotonic() + 10, lambda: False, original)
+    result = run(Revision(version=1, day=1, text=text), gateway, time.monotonic() + 10, lambda: False, original)
     return result, original, venues
 
 
@@ -53,3 +53,10 @@ def test_explicit_name_reaches_bounded_lookup_without_faking_a_call():
     reg.call("attractions", {})
     assert len(reg.grounded) == 12
     assert next(iter(reg.grounded)) == "highline"
+
+
+def test_grounded_addition_keeps_other_instruction_unverified(monkeypatch):
+    result, original, _ = exercise(monkeypatch, True, "returned", "add an art museum and avoid stairs")
+    assert result["changes"]
+    assert result["instruction_review"]["unverified_parts"] == ["add an art museum", "avoid stairs"]
+    assert original.trip.must == []

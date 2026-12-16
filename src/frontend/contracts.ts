@@ -111,6 +111,7 @@ export type Candidate = {
   tool_outcomes?: { tool: string; status: string }[];
   grounded_place?: { name: string; source: { url: string; checked: string; status: string }; hours: [string, string] | null; fee: number | null } | null;
   changes: string[];
+  instruction_review?: { original: string; effects: string[]; unverified: string; unverified_parts: string[] } | null;
   question?: string;
   pending?: boolean;
   summary?: string;

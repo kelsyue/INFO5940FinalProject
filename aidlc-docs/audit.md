@@ -2622,3 +2622,1185 @@ The complete initial backup (17078 files/symlinks; 635732384 file bytes) was cop
 **Context**: Local Git reconciliation; no product approval or Operations activity implied.
 
 ---
+
+## C02 audit and approval reconciliation
+**Timestamp**: 2026-12-16T04:23:11Z
+**User Input**: Now that the Git conflict has been resolved and the remote changes have been integrated, please conduct a focused AI-DLC audit reconciliation.
+
+Use our previous grading review as a baseline.
+
+Focus specifically on C02 and the outstanding approval records.
+
+Review the newly combined:
+
+- aidlc-docs/audit.md
+- aidlc-docs/aidlc-state.md
+- Construction plans
+- Code-generation plans
+- Code summaries
+- Build and Test records
+- Requirements
+- User stories
+- Git history
+
+Determine whether the merge resolved any previously identified missing audit entries.
+
+Separate the remaining findings into four categories:
+
+1. Genuine historical events that occurred and have supporting evidence but were not recorded in audit.md.
+2. Events that were previously missing but are now present after merging.
+3. Required approvals that genuinely never occurred.
+4. Events that cannot be verified from available evidence.
+
+For Category 1, prepare transparent retrospective audit corrections using actual supporting evidence. Clearly identify when the correction is being recorded.
+
+For Category 2, verify the existing entries and avoid duplication.
+
+For Category 3, present the outstanding artifacts to us for actual review and approval through the appropriate AI-DLC workflow.
+
+For Category 4, explain exactly what evidence or information you need from us.
+
+Specifically investigate the three previously missing approvals:
+
+- Latest map code-generation plan approval.
+- Latest generated map code approval.
+- Final revised Build and Test approval.
+
+Do not assume these approvals occurred.
+
+Do not backdate or fabricate any approvals.
+
+Where a planned approval gate was skipped, acknowledge the historical sequence honestly and determine the appropriate corrective review under AI-DLC v1.0.1.
+
+Present one required decision at a time so our team can review the actual work and respond deliberately.
+
+Do not mark final generated code or Build and Test as accepted while applicable implementation and acceptance issues remain unresolved.
+
+At the end, provide a table:
+
+| Missing Audit ID | Original Finding | Current Evidence | Resolved by Merge? | Remaining Action | Requires Team Approval? |
+
+Tell me exactly what is still preventing our repository from satisfying the Excellent grading criteria.
+
+Do not push or begin Operations.
+
+**Retrospective correction recorded now**: Git commit `2a82e5c` completed the merge of local `main` into `kels-version`, with parents `af16290` and `a64d2b7`. Git ancestry confirms main is included. The previous audit entry described conflict resolution but did not record the completed commit. This records the verifiable event at correction time, not a historical approval. The incoming presentation entry was already in the branch parent and is retained without duplication. No missing map or revised Build and Test approval was found.
+**Approval prompt**: Review `construction/plans/u01-audit-reconciliation-review.md`, decision 1, and the linked executed plan, request, verification and limitations. Request changes, or approve its scope and sequence as a retrospective review acknowledging the skipped pre-generation gate. This does not approve generated code or Build and Test.
+**Context**: C02 review, existing Construction workflow. Exact previous grading-review IDs and final rubric were not found; historical claims and unresolved acceptance issues remain open. No approval, push or Operations activity is inferred.
+
+---
+
+## C02 map plan retrospective review response
+**Timestamp**: 2026-12-16T04:26:45Z
+**User Input**: A
+**AI Response**: Recorded option A, request changes to the plan, scope or treatment of limitations. The requested changes were not specified; clarification is needed before revising the plan. No plan, generated-code or Build and Test approval is inferred.
+**Context**: Retrospective review of the map plan; the pre-generation approval gate was skipped. Construction remains under review.
+
+---
+
+## C02 map plan retrospective approval and corrective control
+**Timestamp**: 2026-12-16T04:28:45Z
+**User Input**: Approve the executed plan's scope and sequence as a retrospective review but fix the skipped gate
+**AI Response**: Recorded explicit retrospective approval of the executed map plan's scope and sequence, superseding the preceding unspecified request for changes. The required pre-generation approval was skipped and cannot be made contemporaneous after the fact. Added a corrective control requiring a documented and explicitly approved plan or amendment before further affected implementation, with actual-time prompt and response records. Updated workflow state. Generated code and final revised Build and Test remain unaccepted pending applicable fixes, evidence and separate team reviews.
+**Context**: C02 corrective review in Construction. No approval of code, tests, publication or Operations is inferred.
+
+---
+
+## C02 reconciliation follow-up
+**Timestamp**: 2026-12-16T04:29:55Z
+**User Input**: Now that the Git conflict has been resolved and the remote changes have been integrated, please conduct a focused AI-DLC audit reconciliation.
+
+Use our previous grading review as a baseline.
+
+Focus specifically on C02 and the outstanding approval records.
+
+Review the newly combined:
+
+- aidlc-docs/audit.md
+- aidlc-docs/aidlc-state.md
+- Construction plans
+- Code-generation plans
+- Code summaries
+- Build and Test records
+- Requirements
+- User stories
+- Git history
+
+Determine whether the merge resolved any previously identified missing audit entries.
+
+Separate the remaining findings into four categories:
+
+1. Genuine historical events that occurred and have supporting evidence but were not recorded in audit.md.
+2. Events that were previously missing but are now present after merging.
+3. Required approvals that genuinely never occurred.
+4. Events that cannot be verified from available evidence.
+
+For Category 1, prepare transparent retrospective audit corrections using actual supporting evidence. Clearly identify when the correction is being recorded.
+
+For Category 2, verify the existing entries and avoid duplication.
+
+For Category 3, present the outstanding artifacts to us for actual review and approval through the appropriate AI-DLC workflow.
+
+For Category 4, explain exactly what evidence or information you need from us.
+
+Specifically investigate the three previously missing approvals:
+
+- Latest map code-generation plan approval.
+- Latest generated map code approval.
+- Final revised Build and Test approval.
+
+Do not assume these approvals occurred.
+
+Do not backdate or fabricate any approvals.
+
+Where a planned approval gate was skipped, acknowledge the historical sequence honestly and determine the appropriate corrective review under AI-DLC v1.0.1.
+
+Present one required decision at a time so our team can review the actual work and respond deliberately.
+
+Do not mark final generated code or Build and Test as accepted while applicable implementation and acceptance issues remain unresolved.
+
+At the end, provide a table:
+
+| Missing Audit ID | Original Finding | Current Evidence | Resolved by Merge? | Remaining Action | Requires Team Approval? |
+
+Tell me exactly what is still preventing our repository from satisfying the Excellent grading criteria.
+
+Do not push or begin Operations.
+**AI Response**: Rechecked status and updated the reconciliation to reflect the actual retrospective map-plan approval. The skipped historical gate remains a process finding. Existing code and revised Build and Test remain unapproved, and applicable issues remain open. No additional historical audit correction is supported by the available evidence. The original grading review and final rubric are needed to identify its IDs and assess all Excellent criteria.
+**Context**: Construction reconciliation; no new product approval, push or Operations activity.
+
+---
+
+
+## Retrospective C02 audit reconciliation — approved corrections
+**Timestamp**: 2026-12-16T04:43:05Z
+**Recording note**: This entry records the following prior messages retrospectively at the time above. The professor feedback has been omitted at the user's explicit request. No historical event time or approval is inferred from this recording time.
+
+**Prior user message (verbatim except the specified privacy omission)**:
+this is the rubric: Do not update any documents. Do not modify any code, files, audit records, Git history, or AI-DLC workflow states yet.
+
+I need you to conduct an extremely thorough, critical, independent pre-submission audit of our entire Cornell INFO 5940 Final Project repository.
+
+Act as a strict Cornell professor and AI-DLC compliance reviewer grading our final submission. Assume that we are aiming for 105/105 on every applicable grading criterion.
+
+Be skeptical, honest, and evidence-based. Do not give us the benefit of the doubt. Do not reassure us unnecessarily. I want to know EXACTLY what is missing, incomplete, inconsistent, incorrectly implemented, insufficiently documented, or likely to result in point deductions.
+
+Pay particular attention to missing audit entries, missing approvals, unanswered questions, undocumented code changes, incomplete AI-DLC stages, and inconsistencies between our documentation and actual implementation.
+
+Do not make any corrections during this review. Return your findings directly in the chat.
+
+==================================================
+1. OFFICIAL ASSIGNMENT INFORMATION
+==================================================
+
+Course: Cornell INFO 5940
+Assignment: Class Project — Final Submission
+Due: December 16, 2026, at 11:59 PM
+Total: 350 points, worth 35% of the course grade
+
+Official assignment:
+https://canvas.cornell.edu/courses/91792/assignments/1036183
+
+The project requires us to build an LLM-powered product using AI-DLC v1.0.1.
+
+We must continue the same AI-DLC workflow and repository established during our mid-semester milestone.
+
+The final submission must demonstrate completion of the Construction phase for every unit of work, including Build and Test.
+
+Operations is NOT required and should not have been started.
+
+The product must run locally and meaningfully integrate an LLM into its functionality.
+
+Use the following official AI-DLC v1.0.1 references when evaluating our repository:
+
+Setup:
+https://github.com/awslabs/aidlc-workflows/blob/v1.0.1/README.md
+
+Working with AI-DLC:
+https://github.com/awslabs/aidlc-workflows/blob/v1.0.1/docs/WORKING-WITH-AIDLC.md
+
+Generated documentation reference:
+https://github.com/awslabs/aidlc-workflows/blob/v1.0.1/docs/GENERATED_DOCS_REFERENCE.md
+
+DO NOT evaluate us against AI-DLC v2.
+
+If an external reference cannot be accessed, disclose that limitation and continue using the assignment requirements below and the installed v1.0.1 rules.
+
+==================================================
+2. REVIEW METHODOLOGY
+==================================================
+
+Inspect the entire repository and relevant available Git history.
+
+Do not only read README.md, audit.md, and aidlc-state.md.
+
+Review the actual contents of all relevant:
+
+- AI-DLC rule files
+- Inception documents
+- Construction documents
+- Execution plans
+- Unit-of-work definitions
+- Design plans
+- Functional designs
+- NFR requirements
+- NFR designs
+- Infrastructure designs
+- Code generation plans
+- Code generation summaries
+- Build and Test documents
+- Application source code
+- Frontend and backend implementation
+- LLM integrations
+- Configuration files
+- Tests
+- Requirements
+- User stories
+- Vision documents
+- Technical environment documents
+- Git commits and relevant diffs
+- Presentation materials, if available
+- Demo materials, if available
+
+Identify the current branch, commit, working-tree changes, and available remote tracking information.
+
+Distinguish between files that exist locally and files that are actually committed and pushed to the submission repository.
+
+Do not assume that because a file exists, its contents satisfy the rubric.
+
+Do not assume that a checked box indicates actual completion.
+
+Every conclusion must have supporting evidence.
+
+For every issue, provide:
+
+- Exact file path
+- Relevant line numbers or section headings
+- Relevant audit entry or Git commit, where available
+- What the assignment requires
+- What currently exists
+- What is missing or incorrect
+- Why a professor might deduct points
+- Exactly how to address it through AI-DLC
+- Severity and priority
+
+Use these statuses:
+
+PASS — Verified complete with supporting evidence.
+PARTIAL — Present but incomplete, weak, or inconsistent.
+FAIL — Confirmed missing or incorrect.
+UNVERIFIABLE — Insufficient accessible evidence.
+N/A — Legitimately unnecessary under the approved execution plan.
+
+Never treat UNVERIFIABLE as PASS.
+
+==================================================
+3. CRITERION A — REPOSITORY (105 POINTS)
+==================================================
+
+Evaluate the following five areas individually and collectively.
+
+A1. FOLLOWING AI-DLC
+A2. TEAM ENGAGEMENT
+A3. ARTIFACTS AND CODE
+A4. UPDATED DOCUMENTS
+A5. README AND REPOSITORY ORGANIZATION
+
+The official rubric is holistic. Do not invent equal point allocations for these five areas.
+
+--------------------------------------------------
+A1. AI-DLC SETUP AND WORKFLOW COMPLIANCE
+--------------------------------------------------
+
+Verify the following:
+
+- AI-DLC v1.0.1 is installed correctly.
+- The correct rule files exist for EVERY coding agent used by our team.
+- The rule files are committed.
+- We did not unintentionally use AI-DLC v2.
+- Construction continued from the original Inception workflow.
+- Units Generation was completed before Construction began.
+- Construction follows the approved execution plan.
+- Units were completed in the appropriate sequence.
+- Each unit completed its required design stages before code generation.
+- The team maintained one shared workflow.
+- Relevant milestone feedback was addressed, where available.
+- The application code is at the repository root or in appropriate application directories outside aidlc-docs/.
+- No application code is incorrectly stored inside aidlc-docs/.
+- Personal summaries and unrelated reports are outside aidlc-docs/.
+- Any enabled AI-DLC extensions were followed during Construction.
+- Build and Test occurred after the units were completed.
+- Build and Test was approved.
+- Operations has not started.
+
+Identify any evidence that the workflow was bypassed, restarted incorrectly, duplicated, or inconsistently maintained.
+
+Do not claim a workflow violation solely because evidence is unavailable. Explain the distinction.
+
+--------------------------------------------------
+A2. FORENSIC AUDIT OF audit.md
+--------------------------------------------------
+
+THIS IS THE HIGHEST PRIORITY OF THE ENTIRE REVIEW.
+
+Conduct a detailed, entry-by-entry review of:
+
+aidlc-docs/audit.md
+aidlc-docs/aidlc-state.md
+
+Cross-reference these files against every relevant plan, design document, generated artifact, implementation file, and available Git commit.
+
+Determine whether audit.md provides a complete and credible record of how the product was developed throughout both Inception and Construction.
+
+Specifically identify:
+
+1. Missing audit entries.
+2. Missing user prompts.
+3. Missing AI responses or response summaries where required.
+4. Missing answers to AI-generated questions.
+5. Missing team approvals.
+6. Missing design-stage approvals.
+7. Missing code-generation plan approvals.
+8. Missing generated-code approvals.
+9. Missing Build and Test approvals.
+10. Missing change requests.
+11. Missing records of revisions.
+12. Missing records of bug fixes.
+13. Missing records of UI redesigns.
+14. Missing records of requirement changes.
+15. Missing records of technology changes.
+16. Missing records of added or removed features.
+17. Missing records of LLM integration changes.
+18. Missing records of testing and retesting.
+19. Missing exploratory discussions where identifiable.
+20. Missing documentation of temporary direct edits.
+21. Missing records of changes propagated back to Inception.
+22. Missing records of agent or session transitions where required or relevant.
+23. Chronological inconsistencies.
+24. Duplicate or contradictory audit entries.
+25. Approvals recorded before the corresponding work was completed.
+26. Stages marked complete without supporting evidence.
+27. Artifacts that exist without evidence of their creation.
+28. Code that exists without corresponding workflow documentation.
+29. Decisions that appear in design documents without an identifiable supporting discussion.
+30. Changes that appear in Git history without corresponding AI-DLC records.
+
+Check whether the team followed the assignment's expectations to reset context at gates and commit and push work, where evidence is available.
+
+The official assignment explicitly states that an AI-DLC record is incomplete or inconsistent when artifacts or code exist that the record does not show being produced.
+
+Do not simply say "the audit appears comprehensive."
+
+Create a detailed missing-audit table with these columns:
+
+| ID | Unit | Stage | Expected Audit Event | Evidence Found | Missing Information | Related Files/Commits | Severity | Recommended Resolution |
+
+For each potential missing audit, explain whether it is:
+
+- Confirmed missing
+- Likely missing
+- Recorded elsewhere
+- Incomplete
+- Contradictory
+- Unverifiable
+- Not required
+
+Also provide a numerical summary:
+
+- Total identifiable required approval gates
+- Total verified approvals
+- Total missing approvals
+- Total unanswered questions
+- Total incomplete audit entries
+- Total undocumented implementation changes identified
+- Total inconsistent records
+- Total unverifiable items
+
+Explain how each count was calculated and avoid double-counting.
+
+Do not fabricate historical records, prompts, approvals, timestamps, team decisions, or conversations.
+
+If missing records can be reconstructed from genuine evidence, identify the supporting evidence and recommend a transparent retrospective entry.
+
+If the evidence is unavailable, state what information we need to provide or what must be reviewed and approved now.
+
+--------------------------------------------------
+A3. TEAM ENGAGEMENT AND QUESTION COMPLETENESS
+--------------------------------------------------
+
+The professor specifically evaluates whether our team engaged beyond simply approving AI-generated material.
+
+Search all relevant plan files, question documents, and audit entries for:
+
+- Blank [Answer]: fields
+- Unanswered questions
+- Placeholder answers
+- TODO or TBD responses
+- Approval requests without responses
+- Generic approvals
+- Answers consisting only of a letter
+- Answers without reasoning for important decisions
+- Contradictory answers
+- Requests for clarification that were never resolved
+- Changes requested but never implemented
+- Decisions made automatically without required team approval
+
+Distinguish actual unanswered questions from unused examples or templates.
+
+Evaluate whether our team demonstrated:
+
+- Critical thinking
+- Meaningful design decisions
+- Product-specific reasoning
+- Pushback against AI-generated recommendations
+- Requests for revisions
+- Consideration of alternative approaches
+- Understanding of technical tradeoffs
+- Active review of generated code and designs
+
+Identify specific examples of strong and weak engagement.
+
+Tell us whether the existing evidence supports Excellent or whether it is likely to be capped at Good because we primarily approved AI-generated content.
+
+Do not recommend inventing past engagement.
+
+--------------------------------------------------
+A4. UNIT-BY-UNIT CONSTRUCTION REVIEW
+--------------------------------------------------
+
+Find our approved execution-plan.md and identify EVERY unit of work.
+
+For every unit, determine which stages were required by the execution plan:
+
+- Functional Design
+- NFR Requirements
+- NFR Design
+- Infrastructure Design
+- Code Generation
+
+Infrastructure Design may legitimately be skipped for a local product. Other design stages must be evaluated according to the approved plan.
+
+Do not penalize us for legitimately skipped stages.
+
+Code Generation is mandatory for every unit and requires TWO separate approvals:
+
+1. Approval of the code-generation plan.
+2. Approval of the generated code.
+
+For every unit, verify:
+
+- Required plan files exist.
+- Required design artifacts exist.
+- Questions were answered.
+- Required approvals are recorded.
+- Code-generation plan contains a numbered list of files to create or change.
+- Code-generation plan was approved before implementation.
+- Generated code matches the approved plan.
+- Generated code matches the design documents.
+- Code summaries exist.
+- Generated code was reviewed and approved.
+- The workflow state accurately reflects completion.
+- Corresponding audit entries exist.
+
+Expected structure includes:
+
+aidlc-docs/construction/plans/
+aidlc-docs/construction/plans/{unit-name}-code-generation-plan.md
+aidlc-docs/construction/{unit-name}/
+aidlc-docs/construction/{unit-name}/code/
+
+Create a matrix:
+
+| Unit | Functional Design | NFR Requirements | NFR Design | Infrastructure Design | Code Plan | Plan Approval | Generated Code | Code Approval | Code Summary | Audit | State | Overall |
+
+Then list every individual missing or incomplete artifact underneath the matrix.
+
+--------------------------------------------------
+A5. GIT HISTORY VS. AI-DLC AUDIT
+--------------------------------------------------
+
+Review available Git history and relevant implementation diffs.
+
+Pay particular attention to code changes that occurred after their original design or code-generation approvals.
+
+For each significant implementation change, trace:
+
+Git commit or working-tree change
+→ Related requirement or user story
+→ Related design document
+→ Related code-generation plan or revision
+→ Related audit entry
+→ Related approval
+→ Related tests
+
+Identify changes that may have been made outside the AI-DLC workflow.
+
+Pay special attention to:
+
+- UI and UX redesigns
+- Map functionality
+- Destination discovery
+- Itinerary generation
+- Transportation recommendations
+- Budget calculations
+- LLM prompts and integrations
+- Added dependencies
+- API integrations
+- Bug fixes
+- Refactoring
+- New features
+- Changes made after Build and Test
+- Changes made after a unit was marked complete
+
+These are investigation areas, not automatically required product features. Use our actual approved scope as the grading baseline.
+
+Do not assume that every commit requires a separate approval. Evaluate whether the changes were covered by the approved workflow.
+
+Provide a table:
+
+| Commit/Change | Files Changed | Corresponding Design | Corresponding Audit | Approval Evidence | Documentation Gap | Risk |
+
+The assignment prohibits bypassing AI-DLC through direct code changes, even for small fixes.
+
+Where direct edits are identified, explain whether they were subsequently documented and reconciled through the workflow.
+
+--------------------------------------------------
+A6. BUILD AND TEST
+--------------------------------------------------
+
+Inspect:
+
+aidlc-docs/construction/build-and-test/
+
+Verify the applicable presence and quality of:
+
+- Build instructions
+- Unit test instructions
+- Integration test instructions
+- Other required test instructions
+- build-and-test-summary.md
+
+Determine:
+
+- Whether Build and Test actually occurred.
+- Whether the instructions are executable.
+- Whether the documented test results are accurate.
+- Whether the reported number of tests matches actual tests.
+- Whether failures were disclosed.
+- Whether failed tests were corrected and rerun.
+- Whether Build and Test was approved.
+- Whether later changes invalidated earlier test results.
+- Whether tests cover actual product features.
+- Whether tests are meaningful or merely placeholders.
+- Whether important user stories have corresponding tests.
+- Whether the LLM functionality was genuinely tested.
+- Whether tests rely entirely on mocks when real integration evidence is needed.
+
+Run safe, non-destructive build and test commands where possible, using an isolated temporary environment if necessary to avoid changing the repository.
+
+Do not expose credentials, make paid API calls, or alter persistent application data without authorization.
+
+Compare actual results against documented results.
+
+Provide:
+
+| Test Category | Documented Result | Actual Result | Evidence | Discrepancy | Required Action |
+
+If a test cannot run, explain exactly why and mark it UNVERIFIABLE rather than passing it.
+
+--------------------------------------------------
+A7. REQUIREMENTS AND DOCUMENTATION CONSISTENCY
+--------------------------------------------------
+
+The professor explicitly requires changes during Construction to be propagated back to Inception.
+
+Cross-reference:
+
+- Vision document
+- Technical environment document
+- Requirements document
+- User stories
+- Acceptance criteria
+- Units of work
+- Execution plan
+- Functional designs
+- NFR requirements and designs
+- Code-generation plans
+- Actual application code
+- Tests
+- README
+- Audit records
+
+Create a requirements traceability matrix:
+
+| Requirement/User Story | Design Reference | Implementation Reference | Test Reference | Audit Reference | Status | Discrepancy |
+
+Find:
+
+- Requirements that were never implemented.
+- Features implemented without documented requirements.
+- User stories that no longer reflect the application.
+- Acceptance criteria that are not satisfied.
+- Technologies documented but no longer used.
+- Technologies used but not documented.
+- LLM models or providers that differ from documentation.
+- Changed product scope that was never propagated backward.
+- Outdated architecture descriptions.
+- Contradictions between design and implementation.
+- Design documents that describe features that do not work.
+- Generic documentation that could apply to almost any product.
+
+Determine whether the final product genuinely delivers the original vision.
+
+Explain every significant difference between what was planned and what was built.
+
+--------------------------------------------------
+A8. README AND REPOSITORY ORGANIZATION
+--------------------------------------------------
+
+Verify that README.md contains every required item:
+
+1. Every team member's full name.
+2. Every team member's NetID.
+3. Every coding agent used.
+4. AI-DLC version v1.0.1.
+5. The problem being addressed.
+6. The rationale for using LLMs.
+7. How LLMs are integrated into the actual product.
+8. Final product scope.
+9. How the team collaborated.
+10. Required software and dependencies.
+11. Installation instructions.
+12. LLM setup instructions.
+13. Exact model requirements, where applicable.
+14. Required configuration and environment variables.
+15. Instructions for obtaining required API keys.
+16. Commands to start the product.
+17. Commands to run tests.
+
+Evaluate whether someone with a completely fresh laptop could successfully follow the README without prior knowledge of our project.
+
+Identify missing commands, incorrect paths, undocumented dependencies, incorrect configuration, and assumptions about the user's environment.
+
+Check that real API keys and secrets are not committed. Do not display the contents of any detected secret.
+
+Check that the repository is organized, understandable, and easy for a professor to navigate.
+
+Identify whether a teammate's fresh-laptop setup verification is documented or requires manual confirmation.
+
+==================================================
+4. CRITERION B — PRESENTATION (105 POINTS)
+==================================================
+
+The recorded presentation must be 5–7 minutes.
+
+If presentation slides, scripts, speaker notes, or recordings exist, review them critically.
+
+The presentation must cover ALL THREE areas:
+
+AREA 1 — OUR PRODUCT
+
+- What problem we chose.
+- Why we chose it.
+- Who the target users are.
+- Our product vision.
+- Why LLMs are appropriate.
+- How the LLM or agent operates inside the product.
+- Main technical decisions.
+- Technology stack.
+- How the product was divided into units of work.
+
+AREA 2 — WHAT WE PLANNED VS. WHAT WE BUILT
+
+- Whether the finished product delivers the original vision.
+- Whether the LLM features work as planned.
+- What changed during development.
+- Why those changes occurred.
+- Evidence from actual AI-DLC decisions and audit records.
+- Honest discussion of limitations.
+
+AREA 3 — EXPERIENCE WITH AI-DLC
+
+- How AI-DLC helped us.
+- Where AI-DLC created difficulties.
+- Specific examples from our actual development process.
+- What we would do differently next time.
+- What we would change about the AI-DLC framework itself.
+- Thoughtful critique of its strengths and weaknesses.
+
+Excellent requires professional-quality delivery, specific technical explanations, clear understanding of AI-DLC gate decisions, honest comparison against the vision, and meaningful critique.
+
+Identify presentation weaknesses and missing content.
+
+If presentation materials are unavailable, do not invent a grade. Instead, create a presentation-readiness checklist using actual evidence from our repository.
+
+Identify the strongest real examples and audit entries we should reference during the presentation.
+
+==================================================
+5. CRITERION C — PRODUCT DEMO (105 POINTS)
+==================================================
+
+The product demo must be 5–7 minutes and follow the presentation in the same video.
+
+Evaluate whether our product can demonstrate:
+
+- A working application on a team member's laptop.
+- A clear and understandable user experience.
+- Main features functioning from start to finish.
+- Actual user stories being satisfied.
+- Multiple integrated features working together.
+- Advanced technical implementation.
+- Meaningful and central LLM integration.
+- A clear explanation of where and how the LLM operates.
+
+Where possible, run the application locally and inspect the rendered interface.
+
+Test realistic end-to-end scenarios for our Cornell student travel itinerary product based on our actual user stories.
+
+Investigate, where applicable:
+
+- Destination discovery
+- Trip planning
+- Starting locations
+- Budget constraints
+- Transportation preferences
+- Time constraints
+- Itinerary generation
+- Map interactions
+- Destination recommendations
+- Saving and editing itineraries
+- LLM-generated recommendations
+- Invalid inputs
+- Empty results
+- API failures
+- Loading and error states
+- Consistency between recommendations and user preferences
+
+Do not treat proposed features outside our approved scope as mandatory rubric requirements.
+
+Specifically determine:
+
+- Is the LLM central to the product?
+- What functionality would disappear without the LLM?
+- Is the product genuinely using an LLM during normal use?
+- Are any features hardcoded, mocked, or simulated?
+- Does the application silently substitute fallback data?
+- Can we clearly demonstrate the LLM's contribution?
+- Are multiple features genuinely integrated?
+- What could break during the live recording?
+- What would a strict professor consider technically unimpressive or incomplete?
+
+Provide a recommended 5–7 minute demo sequence based on features that actually work.
+
+If no recording exists, distinguish product readiness from video quality. Do not award a confirmed demo grade based solely on the code.
+
+==================================================
+6. CRITERION D — PEER EVALUATION (35 POINTS)
+==================================================
+
+Every student must complete the individual internal team-based peer evaluation on Canvas.
+
+Do not estimate individual peer evaluation scores without evidence.
+
+Include this as a separate manual submission requirement.
+
+==================================================
+7. OFFICIAL GRADING LEVELS
+==================================================
+
+Use the following official grading ranges for criteria A, B, and C.
+
+EXCELLENT: 92–105
+GOOD: 79–91
+FAIR: 66–78
+POOR: 0–65
+
+CRITERION A — REPOSITORY
+
+Excellent:
+Complete and consistent AI-DLC record, active team engagement beyond approvals, high-quality and nearly complete artifacts, genuine Build and Test results, changes carried back to earlier documents, working code matching designs, and complete working README instructions.
+
+Good:
+Generally sound work with some missing or thin items, minor design drift, incomplete propagation of changes, minor README omissions, generic content, or little engagement beyond approvals.
+
+Fair:
+Several missing items, incomplete Build and Test, unanswered AI requests, code changed outside the workflow, or incomplete README run instructions.
+
+Poor:
+Most artifacts missing, missing or inconsistent AI-DLC record, failure to follow the required workflow, nonfunctional code, or unusable README including missing names or NetIDs.
+
+CRITERION B — PRESENTATION
+
+Excellent:
+All three required areas addressed clearly and specifically within 5–7 minutes, confident technical and gate-decision explanations, honest vision comparison, thoughtful critique, and professional delivery.
+
+Good:
+All three areas addressed within the time limit, but one is less specific or the critique is brief.
+
+Fair:
+One area missing or superficial, vague technical explanations, or presentation outside the time limit.
+
+Poor:
+Missing or unclear presentation, most areas missing, or little understanding demonstrated.
+
+CRITERION C — DEMO
+
+Excellent:
+Exceptionally clear 5–7 minute demo, advanced technical implementation, multiple integrated features working from start to finish, and central, well-integrated LLM functionality.
+
+Good:
+Clear demo within the time limit with several working features and a clear LLM role, but some elements are less polished.
+
+Fair:
+Unclear or incorrectly timed demo, limited features, limited LLM use, or nonfunctional main features.
+
+Poor:
+Missing or unclear demo, nonfunctional product, or no meaningful LLM integration.
+
+The professor grades each criterion holistically.
+
+Having all files present does not automatically earn Excellent.
+
+Thin, generic, superficial, or insufficiently reviewed content can earn Good or lower even when every file exists.
+
+==================================================
+8. FINAL SUBMISSION CHECK
+==================================================
+
+Verify each of the following:
+
+- Same repository as the milestone.
+- AI-DLC v1.0.1 rules committed.
+- All units completed.
+- All required approvals recorded.
+- Build and Test completed and approved.
+- Operations not started.
+- audit.md complete and consistent.
+- aidlc-state.md accurate.
+- Construction artifacts complete.
+- Inception documents updated.
+- Vision and technical environment documents updated.
+- README complete.
+- Product runs locally.
+- Tests reflect real results.
+- Fresh-laptop setup verified.
+- No exposed secrets.
+- All intended files committed.
+- All intended commits pushed.
+- GitHub repository accessible without signing in.
+- One combined presentation and demo video.
+- Presentation is 5–7 minutes.
+- Demo is 5–7 minutes.
+- Presentation comes before the demo.
+- Video accessible without signing in.
+- Repository link submitted to Canvas by one team member.
+- Video link submitted to Canvas by one team member.
+- Individual peer evaluations completed separately.
+
+Mark external submission items as UNVERIFIABLE when you cannot independently verify them.
+
+==================================================
+9. REQUIRED FINAL OUTPUT
+==================================================
+
+Return your findings in the following order.
+
+SECTION 1 — EXECUTIVE VERDICT
+
+Answer directly:
+
+- Are we currently ready to submit?
+- What grade would a strict professor likely give our repository today?
+- Are we genuinely meeting the Excellent standard?
+- What is the single biggest risk to our grade?
+- Are any required audits or approvals missing?
+- Is there evidence of development outside AI-DLC?
+- What could prevent us from receiving full credit?
+
+SECTION 2 — ESTIMATED GRADING
+
+Provide:
+
+| Criterion | Maximum | Estimated Score/Range | Level | Confidence | Explanation |
+
+Include a realistic and conservative estimate.
+
+Do not estimate unavailable video or peer evaluation evidence as if it were verified.
+
+SECTION 3 — CRITICAL ISSUES
+
+Rank every significant issue using:
+
+P0 — Potentially severe rubric failure or submission blocker.
+P1 — Substantial risk of losing Excellent.
+P2 — Documentation, testing, or consistency weakness.
+P3 — Optional polish.
+
+SECTION 4 — COMPLETE MISSING AUDIT REPORT
+
+List EVERY identifiable missing, incomplete, contradictory, or unverifiable audit entry and approval.
+
+This section must be exhaustive.
+
+SECTION 5 — UNIT-BY-UNIT COMPLIANCE MATRIX
+
+Include every unit and required stage.
+
+SECTION 6 — REQUIREMENTS TRACEABILITY MATRIX
+
+Map requirements and user stories to designs, implementation, tests, and audit evidence.
+
+SECTION 7 — BUILD AND TEST VERIFICATION
+
+Show actual commands executed, results, failures, discrepancies, and verification limitations.
+
+SECTION 8 — README AND DOCUMENTATION REVIEW
+
+Identify every missing, outdated, weak, or contradictory item.
+
+SECTION 9 — PRESENTATION AND DEMO READINESS
+
+Identify missing requirements, strongest examples, likely weaknesses, and recommended recording sequence.
+
+SECTION 10 — EXACT CORRECTIVE ACTION PLAN
+
+Provide a prioritized table:
+
+| Priority | Issue | Exact File/Location | Required Correction | AI-DLC Stage | Approval Needed | Verification Method | Estimated Effort |
+
+For EACH correction, provide a separate copy-and-paste prompt that we can use to resolve the issue through the proper AI-DLC v1.0.1 workflow.
+
+Group corrections in the correct dependency order:
+
+1. Recover and reconcile genuine missing workflow evidence.
+2. Resolve outstanding questions and approvals.
+3. Correct requirements and design inconsistencies.
+4. Regenerate affected implementation through AI-DLC.
+5. Rebuild and retest.
+6. Update affected upstream documentation.
+7. Verify README instructions.
+8. Perform final submission checks.
+
+SECTION 11 — FINAL 105/105 CHECKLIST
+
+Give us a concise checklist of everything we must complete to maximize our chances of receiving Excellent.
+
+Separate actual assignment requirements from optional recommendations.
+
+==================================================
+10. NON-NEGOTIABLE REVIEW RULES
+==================================================
+
+- Be critical.
+- Do not sugarcoat findings.
+- Do not assume our previous AI agents performed the workflow correctly.
+- Do not rely exclusively on existing completion summaries.
+- Do not trust checked boxes without evidence.
+- Do not confuse file existence with quality.
+- Do not fabricate missing information.
+- Do not invent professor requirements.
+- Do not fabricate or backdate historical audit records.
+- Do not silently modify anything.
+- Do not implement fixes yet.
+- Do not commit or push anything.
+- Do not start Operations.
+- Do not stop after identifying the first few problems.
+- Continue until every unit and applicable rubric requirement has been evaluated.
+- Clearly distinguish confirmed defects from missing evidence.
+- Explain exactly what prevents each criterion from earning 105/105.
+
+Before finishing, perform a second independent pass over your findings.
+
+Challenge your own conclusions and check whether you overlooked any missing approvals, unanswered questions, undocumented code changes, outdated requirements, inaccurate test results, or grading requirements.
+
+Conclude with an honest answer to this question:
+
+"If you were the Cornell INFO 5940 professor grading our submission exactly as it exists today, what would you deduct points for, and what specific evidence would justify each deduction?" and this was the feedback provided by the prof: [professor feedback omitted for privacy]
+
+**User reconciliation request (verbatim)**:
+Using AI-DLC v1.0.1, reconcile aidlc-docs/audit.md. This is a documentation
+correction only: do not change application code, commit, push, or merge.
+
+Rules
+- Append only. Never rewrite, delete, reorder, or backdate existing entries.
+- Timestamp each correction with the actual time you write it (ISO 8601).
+- Record my messages verbatim, including this one.
+- Use only evidence you can cite: files, commits, logs, or session records.
+- Never infer or create an approval, prompt, timestamp, participant, or review.
+- A request to generate or merge is not approval of a plan or of code.
+- If evidence is missing, write "Unverified" and say what would resolve it.
+
+First, show me a table for the items below with: finding, evidence found,
+status, and proposed correction. Stop and wait for my approval before editing.
+
+1. Map redesign: the plan skipped the pre-generation approval gate. Keep the
+   later approval labeled as retrospective.
+2. Latest generated code: check for an explicit approval.
+3. Revised Build and Test results: check for an explicit approval.
+4. Submission-readiness and online discovery changes: trace each plan version,
+   what was approved, and when, relative to implementation.
+5. Fuller-day tests: conflicting notes about which release was running.
+6. Entries with date-only timestamps or combined user inputs.
+7. "Proceed to operations": clarify whether any Operations work happened.
+8. Merge commit 2a82e5c: confirm it is recorded accurately.
+9. Context resets and team review: list only what the records show.
+10. Uncommitted audit and state files: report them so I can decide on committing.
+
+After I approve the table, append the corrections, check that aidlc-state.md
+agrees with them (propose any changes first), and show me the diff. End with
+the approvals still pending, without marking any of them complete.
+
+**User approval (verbatim)**:
+I approve the proposed append-only corrections to aidlc-docs/audit.md for
+items 1–10, with one change: do not copy the professor's feedback into the
+repository. Where my earlier message included it, mark the spot
+"[professor feedback omitted for privacy]" and keep the rest of my words
+verbatim. Label the entry as recorded retrospectively.
+
+Record this approval verbatim with the actual time. This approves only the
+audit corrections. It does not approve any code, plan, or Build and Test
+results, and does not authorize changes to aidlc-state.md, commits, or pushes.
+
+Afterward, show me the audit diff, any proposed aidlc-state.md changes, and
+the approvals still pending.
+
+**Evidence-based reconciliation**, recorded at the timestamp above:
+
+1. Map plan: `construction/plans/u01-map-workspace-plan.md` states execution without intermediate approval pauses. The later `C02 map plan retrospective approval and corrective control` entry records the actual retrospective plan review; it does not establish a pre-generation approval.
+2. Latest generated code: the original code approval appears under `U01 code review approval`; explicit approval covering the later map code is Unverified. A contemporaneous scoped approval record or a new review would resolve this.
+3. Revised Build and Test: `Build and Test approval and Operations transition` records approval of the earlier results. Explicit approval covering the latest revised results is Unverified. A scoped approval record or a new review would resolve this.
+4. Online discovery: the `Online discovery implementation progress` entry at 2026-12-14T23:47:03Z records a generation request, plan creation and work beginning. Explicit approval of that plan version before implementation is Unverified. Submission readiness: the `Submission-readiness design approval and affected-file generation` entry at 2026-12-15T05:25:01Z records design approval and a generation request, and explicitly does not infer separate plan approval; generation results are recorded at 2026-12-15T05:28:25Z. The original 39-step plan approval is recorded at 2026-12-14T05:22:39Z. Git history for the plans includes bb4285a, 8e538f8 and 01b94cb; exact intervening plan versions and their approval times are Unverified. Contemporaneous plan snapshots and responses would resolve them.
+5. Fuller-day: `construction/build-and-test/build-and-test-summary.md`, section `Tested checkout and running app`, reports conflicting notes about candidate-fuller-day-01 and whether the checkout was switched. The running release is Unverified; a dated manifest and launcher/process logs or substantiated operator records would help establish it.
+6. Provenance: date-only entries include `Grounded model revision approval` and `Fuller-day design approval`; combined inputs include `Time-zone and map travel refinements` and `Free journey provider authorization and verification`. Their missing exact times and original message boundaries are Unverified. Original dated session records would resolve them.
+7. Operations: the earlier Build and Test entry records the user's direction to proceed and says the placeholder was acknowledged, with no deployment, monitoring, incident-response or maintenance work specified or claimed. Operations activity outside the available records is Unverified; contemporaneous team records and activity logs would resolve it.
+8. Merge: the existing retrospective C02 entry records merge commit 2a82e5c and parents af16290 and a64d2b7; Git confirms those identifiers. No duplicate historical event is asserted.
+9. Context and team: the requirements clarification entry records the user's report of all members present on November 24 via Zoom. The Construction resumption entry records a linked conversation, and the Build and Test continuation entry records a handoff. Resets at every gate and the participants or depth of later reviews are Unverified; original session and contemporaneous review records would resolve them.
+10. Local state at inspection: `audit.md` and `aidlc-state.md` were modified and `construction/plans/u01-audit-reconciliation-review.md` was untracked; `kels-version` was two commits ahead of its last-known tracking branch. Current remote state is Unverified without a fresh remote check.
+
+**Scope**: The current approval covers these audit corrections only. It does not approve code, a plan or Build and Test, and does not authorize changes to `aidlc-state.md`, a commit or push. Existing latest-code and revised Build and Test approvals remain Unverified.
+
+---
+
+
+## U01 route validation and compound requests — plan review
+**Timestamp**: 2026-12-16T04:47:34Z
+**User Input**: Fix:
+1. Transit route validation (US-26.2, FR-19). Before planning, quote the
+   criterion and compare two options with effort and risk: validate the leg,
+   or label the route as not validating it and revise the criterion.
+2. Compound requests (FR-15/18). Show which instructions were applied and
+   which were not, so none are silently dropped.
+
+Leave the benchmark, accessibility, fresh-Mac and restore checks open for
+Build and Test.
+
+Now write a numbered code-generation plan listing affected files, tests and
+documents. Do not change application code until I approve the plan. Record
+this message verbatim in the audit with the actual time.
+**AI Response**: Quoted US-26.2 and compared validating a route against explicitly labeling it unvalidated and revising the criterion, with approximate effort and risks. Prepared `construction/plans/u01-route-compound-code-generation-plan.md`, recommending option A and specifying affected files, tests, documentation, conservative unresolved-instruction handling and separate review gates. Benchmark, accessibility, fresh-Mac and restore checks remain open. No application code was changed and no option or plan approval is inferred.
+**Approval prompt**: Choose option A or B for US-26.2 and approve the complete numbered code-generation plan and sequence, or request changes. If B is chosen, the criterion and plan require an explicit amendment and review before implementation.
+**Context**: Construction U01, Code Generation planning. Stop before implementation.
+
+---
+
+
+## U01 route and compound-request plan approval
+**Timestamp**: 2026-12-16T04:48:37Z
+**User Input**: I reviewed the plan and approve option A and the complete numbered plan.
+Implement only that plan. Missing or unreliable route data must show as
+unverified, never as valid. Run the tests, then stop for my separate code
+review. This does not approve the generated code or Build and Test. Record
+this message verbatim with the actual time.
+**AI Response**: Recorded approval of option A and the complete numbered plan. Implementation and tests follow; generated-code and Build and Test approvals remain separate and pending.
+**Context**: U01 Code Generation planning; no Operations or publication.
+
+---
+
+
+## U01 route and compound-request implementation — code review pending
+**Timestamp**: 2026-12-16T04:52:49Z
+**AI Response / Actions**: Implemented server-side returned-route gap checks with fits/conflicts/unverified and source coverage/time consistency checks, stale UI result invalidation, and request-local presentation of the original request, proposed/considered effects and heuristic unverified fragments. Updated relevant design, API, coverage, test and workflow records. Frontend production build passed; 37 frontend tests passed; backend suite passed 117 tests with two skipped live feed/model tests and one deprecation warning, using loopback permission. Tests include route boundaries, coverage, ambiguous time, stale UI and compound fallback/grounded addition. The route check covers the submitted gap only; fragment splitting is not exhaustive semantic interpretation. Live route/model checks and benchmark, broader accessibility, fresh-Mac and restore remain open. The complete plan and option A were approved; generated code and revised Build and Test remain unapproved. No push or Operations activity.
+**Context**: U01 Code Generation; stop for separate code review.
+
+---
+
+
+## Product verification request — staged review
+**Timestamp**: 2026-12-16T05:02:45Z
+**User Input**: Goal: Excellent on rubric A (repository) and C (demo). Work through these stages in order and stop
+after each for my decision. Never record an approval I didn't give.
+
+1. Product: with the real local model, run create, chat revision, preview,
+   confirm, save and reopen. Repeat each model request 5 times. Also check
+   discovery and map sync. Report failures and root causes, then give a
+   numbered fix plan. No code until I approve it. No hardcoding or hidden
+   fallbacks.
+2. Code: after fixes, show me what changed and how to check it myself.
+3. Build and Test: run everything possible and update the summary with real
+   results, including failures and checks not run.
+4. Documents: propose updates so requirements, stories, vision, technical
+   environment, design, code summaries and README match the product.
+5. Submission: check secrets, uncommitted files, and whether main has the
+   final work. Don't commit or push until I say so.
+**AI Response**: Started stage 1 with isolated synthetic application and real local model trials, discovery and map checks. No application code changes authorized before a separately reviewed fix plan. Stop after stage 1 for user decision.
+**Context**: U01 Construction; no generated-code, Build and Test, or publication approval inferred.
+
+---
+
+
+## Stage 1 real-model product trials — findings and fix-plan review
+**Timestamp**: 2026-12-16T05:12:49Z
+**AI Response / Actions**: Used an isolated copy of the current working source and temporary synthetic storage with the actual FastAPI app and local Qwen3 4B. The registered ping tool probe passed. A structured baseline created, saved and reopened. Five identical new-trip model requests to make the pace relaxed all returned labeled fallback and remained pending: initial responses terminated at the length limit while producing prose; repair responses contained a different city/date than the supplied synthetic trip. Five identical museum revisions on an art-focused day called the attractions tool and grounded the place but all reported that the addition could not fit without changing existing constraints; this is not evidence of a model call failure or proof the bounded search is exhaustive. On a separately selected architecture-focused day, five museum revisions called the tool and produced previews; five confirmation/save/reopen API calls returned 200. One additional trial verified the reopened plan exactly matched its preview and contained the museum. Actual authenticated discovery returned 10 search results and 2 recommendations. Twelve map/workspace and results tests passed, but the map component is mocked and a real rendered-browser check remains unverified because the in-app browser Node execution tool was unavailable.
+**Proposed fix plan**: (1) instrument and classify model errors without logging private prompts; (2) design and validate bounded typed model changes against immutable original trip fields and test schema/tool-call compatibility with actual Ollama; (3) surface incomplete/invalid model results and unresolved instructions honestly, preserving explicit review and no hidden fallback; (4) add boundary, malicious-output and UI/API tests; (5) repeat five real-model creation and revision trials on synthetic inputs, verify confirmation/save/reopen and test discovery/map in a real browser when available. Preserve source, security and existing approval gates. Exact file scope and final implementation sequence to be prepared for approval before code changes.
+**Approval prompt**: Review these findings and the numbered proposed fix plan; request changes or explicitly approve a complete code-generation plan before implementation.
+**Context**: Stage 1 product investigation only; no application-code change, generated-code acceptance, Build and Test acceptance, push or Operations.
+
+---
+
+
+## U01 model reliability planning request — repeated message
+**Timestamp**: 2026-12-16T05:16:51Z
+**User Input 1 (verbatim)**: I approve the fix direction, not code changes yet. Add these to the complete
+code-generation plan:
+1. Confirm the exact exception that causes creation to fail before changing
+   the design. Also fix the first response hitting its length limit with prose.
+2. Address the 50-second wait. Compare it with our NFR target, reduce
+   unnecessary model calls, and show clear progress in the UI.
+3. Pass mark: each creation and revision request succeeds at least 4 of 5
+   times on feasible synthetic trips, with no protected fields changed.
+   Report the actual numbers either way.
+4. When an addition can't fit (the art-focused day), tell the user which
+   constraint blocks it, if the planner can show that reliably.
+5. Keep it to the smallest change we can finish and test by 6 PM today. List
+   any design documents to update before code, and mark optional items.
+
+Show me the numbered plan and stop for approval. Record this message verbatim.
+
+**User Input 2 (verbatim)**: I approve the fix direction, not code changes yet. Add these to the complete
+code-generation plan:
+1. Confirm the exact exception that causes creation to fail before changing
+   the design. Also fix the first response hitting its length limit with prose.
+2. Address the 50-second wait. Compare it with our NFR target, reduce
+   unnecessary model calls, and show clear progress in the UI.
+3. Pass mark: each creation and revision request succeeds at least 4 of 5
+   times on feasible synthetic trips, with no protected fields changed.
+   Report the actual numbers either way.
+4. When an addition can't fit (the art-focused day), tell the user which
+   constraint blocks it, if the planner can show that reliably.
+5. Keep it to the smallest change we can finish and test by 6 PM today. List
+   any design documents to update before code, and mark optional items.
+
+Show me the numbered plan and stop for approval. Record this message verbatim.
+**AI Response**: Recorded both copies as received. The direction is approved, but code changes are not. Diagnosing the exact exception and preparing a numbered plan for a separate approval decision.
+**Context**: U01 Code Generation planning; no generated-code or Build and Test approval inferred.
+
+---
+
+
+## U01 model reliability — diagnosis and code-generation plan review
+**Timestamp**: 2026-12-16T05:18:54Z
+**AI Response / Actions**: Reproduced the synthetic creation request through the application job with the real local model and an instrumented wrapper. Captured pydantic_core._pydantic_core.ValidationError at trip, type value_error, message Value error, Select a destination. The prior first responses reached the token limit with prose; schema-constrained repairs returned altered trip details. The broad application exception handler exposed labeled fallback. Prepared `construction/plans/u01-model-reliability-code-generation-plan.md`: design review before code, bounded typed proposal and first-response behavior, latency/progress, reliable constraint explanation only where supported, tests, five-by-five live-model pass gate and separate code review. Compared the 50-second failures with NFR-02 and retained the full benchmark as a separate open obligation. No application code or design artifact changed; no plan, code or Build and Test approval is inferred.
+**Approval prompt**: Do you approve the complete numbered code-generation plan and sequence, including its four-of-five success thresholds and zero protected-field changes, or request changes?
+**Context**: U01 Construction Code Generation planning; stop before code generation.
+
+---

@@ -240,3 +240,11 @@ Recorded at 2026-12-16T04:05:05Z. The user authorized safeguarding the current w
 The durable pre-change backup is `/Users/jellies/Desktop/INFO5940FinalProject-reconciliation-backup-20261216T040418Z/repository`. The reconciliation plan is [u01-git-reconciliation-plan.md](construction/plans/u01-git-reconciliation-plan.md). Application/test/setup/redesign contents remain unchanged. Local modifications are still uncommitted; the audit resolution is staged, with this reconciliation's final appended results remaining unstaged. The recovery stash remains intentionally retained even though its contents were restored.
 
 Only C01 is resolved. Missing historical provenance/timestamps, latest code-plan review, generated-code acceptance, final revised Build and Test approval and all other grading findings remain open. No product approval, push, new application test result, Inception restart or Operations activity is claimed. Security: private recovery storage and existing protections preserved. Resiliency: verified backup and retained recovery state. PBT: N/A to Git/document reconciliation; existing product-level PBT obligations remain open.
+
+## C02 map plan corrective review · 2026-12-16T04:28:45Z
+
+The team approved the executed map plan's scope and sequence retrospectively. Its required pre-generation approval was skipped and cannot be recreated retroactively. The [corrective review](construction/plans/u01-audit-reconciliation-review.md) requires an approved plan or amendment before further affected implementation. Existing generated-code acceptance, final revised Build and Test approval, applicable product and evidence gaps, and historical provenance questions remain open. No Operations or publication is authorized by this decision.
+
+
+## U01 route and compound-request continuation — code review pending
+The team approved option A and the numbered plan. Implementation and automated checks are recorded in `construction/build-and-test/build-and-test-summary.md`. Route checks assess returned routes against the submitted stop gap only; request fragments remain unverified rather than claimed understood. Generated-code review and final revised Build and Test approval remain pending. Benchmark, broader accessibility, fresh-Mac and restore checks remain open. No Operations work is implied.
