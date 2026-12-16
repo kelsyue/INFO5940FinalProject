@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import { client } from "./api";
 import { initial, update } from "./state/trip";
 import { Selection, poll } from "./state/jobs";
-import { Candidate, Saved, Venue, Plan } from "./contracts";
+import { Candidate, Saved, Venue, Plan, Trip } from "./contracts";
 import { SessionGate } from "./components/SessionGate";
 import { SavedTrips } from "./components/SavedTrips";
 import { HealthPanel, Health } from "./components/HealthPanel";
@@ -15,6 +15,19 @@ import { RevisionReview } from "./components/RevisionReview";
 import { SaveStatus } from "./components/SaveStatus";
 import { ConfirmationDialog } from "./components/ConfirmationDialog";
 import { Icon } from "./components/Icon";
+import { MapWorkspace } from "./components/MapWorkspace";
+import { CORNELL } from "./components/mapModel";
+const campusTrip = (): Trip => ({
+  ...initial(),
+  mode: "Cornell",
+  campus: "Central",
+  city: "Ithaca",
+  destination_name: "Ithaca",
+  destination_lat: CORNELL.lat,
+  destination_lon: CORNELL.lon,
+  timezone: "America/New_York",
+  travel_origin: "Cornell University",
+});
 export default function AppShell() {
   const [csrf, set] = useState("");
   return csrf ? (
@@ -28,7 +41,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
   const api = useMemo(() => client(csrf, exit), [csrf]);
   const sel = useRef(new Selection()).current,
     job = useRef(""),
-    [t, set] = useState(initial),
+    [t, set] = useState(campusTrip),
     [venues, list] = useState<Venue[]>([]),
     [h, health] = useState<Health>(),
     [rows, saveRows] = useState<Saved[]>([]),
@@ -69,7 +82,10 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
   useEffect(() => {
     let live = true;
     list([]);
-    (t.city === "NYC" || t.city === "DC" ? api<Venue[]>("attractions?city=" + t.city) : Promise.resolve([]))
+    (t.city === "NYC" || t.city === "DC"
+      ? api<Venue[]>("attractions?city=" + t.city)
+      : Promise.resolve([])
+    )
       .then((v) => live && list(v))
       .catch(report);
     return () => {
@@ -89,7 +105,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
     load(undefined);
     mark(false);
     say(notice);
-    set(initial());
+    set(campusTrip());
     setDetailsOpen(!id);
     if (id)
       try {
@@ -181,10 +197,11 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
       <a className="skip" data-testid="skip" href="#results">
         Skip to results
       </a>
-      <header>
+      <header className="app-header">
         <b>
           BigRed<span>Routes</span>
         </b>
+        <span className="header-caption">A Cornell state of adventure.</span>
 
         <HealthPanel h={h} refresh={() => refresh()} />
         <button
@@ -194,34 +211,49 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
           Sign out
         </button>
       </header>
-      <main
-        className={
-          "workspace " +
-          (p ? "has-results" : "is-editing") +
-          (detailsOpen ? " details-open" : " details-closed")
+      <MapWorkspace
+        t={t}
+        set={(d) => {
+          set((old) => update(old, d));
+          mark(true);
+          show(undefined);
+        }}
+        venues={venues}
+        plan={p}
+        api={api}
+        busy={!!state || saving}
+        readOnly={!!base}
+        canSave={!!draft && !draft.pending}
+        saved={
+          <SavedTrips
+            rows={rows}
+            active={base?.id}
+            choose={(id) =>
+              dirty || draft || state
+                ? ask({
+                    label: "Discard unsaved work?",
+                    action: () => choose(id),
+                  })
+                : choose(id)
+            }
+            more={cursor ? () => refresh(cursor) : undefined}
+            reset={() =>
+              ask({
+                label: "Delete all local plans and recovery copies?",
+                action: () => mutate("reset"),
+              })
+            }
+          />
         }
-        inert={saving}
       >
-        <SavedTrips
-          rows={rows}
-          active={base?.id}
-          choose={(id) =>
-            dirty || draft || state
-              ? ask({
-                  label: "Discard unsaved work?",
-                  action: () => choose(id),
-                })
-              : choose(id)
+        <div
+          inert={saving}
+          className={
+            "workspace workspace-content " +
+            (p ? "has-results" : "is-editing") +
+            (detailsOpen ? " details-open" : " details-closed")
           }
-          more={cursor ? () => refresh(cursor) : undefined}
-          reset={() =>
-            ask({
-              label: "Delete all local plans and recovery copies?",
-              action: () => mutate("reset"),
-            })
-          }
-        />
-        <div className="workspace-content">
+        >
           {p && (
             <div className="details-bar">
               <button
@@ -235,12 +267,30 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                 {detailsOpen ? "Hide trip details" : "Edit trip details"}
               </button>
               <span>
-                {t.destination_name || (t.city === "NYC" ? "New York City" : t.city === "DC" ? "Washington, DC" : t.city)} ·{" "}
-                {t.start} · {t.days} {t.days === 1 ? "day" : "days"}
+                {t.destination_name ||
+                  (t.city === "NYC"
+                    ? "New York City"
+                    : t.city === "DC"
+                      ? "Washington, DC"
+                      : t.city)}{" "}
+                · {t.start} · {t.days} {t.days === 1 ? "day" : "days"}
               </span>
             </div>
           )}
-          {base && !legacy && !state && !draft && <AssistantRevision key={base.id} plan={base.plan} ready={h?.model} run={(data) => run("", data)} />}
+          {base && !legacy && !state && !draft && (
+            <details className="planner-disclosure">
+              <summary>
+                Ask Qwen to revise a day ·{" "}
+                {h?.model ? "local model ready" : "model unavailable"}
+              </summary>
+              <AssistantRevision
+                key={base.id}
+                plan={base.plan}
+                ready={h?.model}
+                run={(data) => run("", data)}
+              />
+            </details>
+          )}
           <section
             id="trip-details-panel"
             className="panel"
@@ -295,6 +345,7 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
               </>
             ) : (
               <TripEditor
+                compact
                 api={api}
                 modelReady={h?.model}
                 key={sel.n + "-" + Boolean(state)}
@@ -326,7 +377,12 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                   <div>
                     <span className="eyebrow">YOUR TRIP TO</span>
                     <h2>
-                      {p.trip.destination_name || (p.trip.city === "NYC" ? "New York City" : p.trip.city === "DC" ? "Washington, DC" : p.trip.city)}
+                      {p.trip.destination_name ||
+                        (p.trip.city === "NYC"
+                          ? "New York City"
+                          : p.trip.city === "DC"
+                            ? "Washington, DC"
+                            : p.trip.city)}
                     </h2>
                     <p>
                       {p.trip.start} · {p.trip.days}{" "}
@@ -345,11 +401,41 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                     </p>
 
                     {!!draft.tool_outcomes?.length && (
-                      <p>Model tool activity: {draft.tool_outcomes.map((x) => `${x.tool} · ${x.status}`).join(", ")}</p>
+                      <p>
+                        Model tool activity:{" "}
+                        {draft.tool_outcomes
+                          .map((x) => `${x.tool} · ${x.status}`)
+                          .join(", ")}
+                      </p>
                     )}
-                    {draft.mode.includes("fallback") && <p>No grounded model change was applied. Use the structured trip or revision controls.</p>}
+                    {draft.mode.includes("fallback") && (
+                      <p>
+                        No grounded model change was applied. Use the structured
+                        trip or revision controls.
+                      </p>
+                    )}
                     {draft.grounded_place && (
-                      <p>Place returned by attractions tool: {draft.grounded_place.name}. Source: <a href={draft.grounded_place.source.url} target="_blank" rel="noreferrer">place reference</a> · checked {draft.grounded_place.source.checked} · {draft.grounded_place.source.status}. Hours: {draft.grounded_place.hours ? draft.grounded_place.hours.join("–") : "unknown"}; fee: {draft.grounded_place.fee === null ? "unknown" : `$${(draft.grounded_place.fee / 100).toFixed(2)}`}.</p>
+                      <p>
+                        Place returned by attractions tool:{" "}
+                        {draft.grounded_place.name}. Source:{" "}
+                        <a
+                          href={draft.grounded_place.source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          place reference
+                        </a>{" "}
+                        · checked {draft.grounded_place.source.checked} ·{" "}
+                        {draft.grounded_place.source.status}. Hours:{" "}
+                        {draft.grounded_place.hours
+                          ? draft.grounded_place.hours.join("–")
+                          : "unknown"}
+                        ; fee:{" "}
+                        {draft.grounded_place.fee === null
+                          ? "unknown"
+                          : `$${(draft.grounded_place.fee / 100).toFixed(2)}`}
+                        .
+                      </p>
                     )}
                     {draft.changes.map((x) => (
                       <strong key={x}>{x}</strong>
@@ -374,24 +460,30 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                         Confirm wider scope
                       </button>
                     )}
-                    {!base && draft.pending && draft.mode === "Local Qwen" &&
+                    {!base &&
+                      draft.pending &&
+                      draft.mode === "Local Qwen" &&
                       (draft.plan.trip.pace !== t.pace ||
                         draft.plan.trip.ranking !== t.ranking ||
-                        draft.plan.trip.interests.join() !== t.interests.join()) && (
-                      <button
-                        className="primary"
-                        onClick={() => {
-                          const { pace, interests, ranking } = draft.plan.trip;
-                          set(update(t, { pace, interests, ranking }));
-                          show(undefined);
-                          mark(true);
-                          setDetailsOpen(true);
-                          say("Preferences applied. Create your itinerary to review and save it.");
-                        }}
-                      >
-                        Apply preferences to trip details
-                      </button>
-                    )}
+                        draft.plan.trip.interests.join() !==
+                          t.interests.join()) && (
+                        <button
+                          className="primary"
+                          onClick={() => {
+                            const { pace, interests, ranking } =
+                              draft.plan.trip;
+                            set(update(t, { pace, interests, ranking }));
+                            show(undefined);
+                            mark(true);
+                            setDetailsOpen(true);
+                            say(
+                              "Preferences applied. Create your itinerary to review and save it.",
+                            );
+                          }}
+                        >
+                          Apply preferences to trip details
+                        </button>
+                      )}
                     {!draft.pending && (
                       <button
                         className="primary"
@@ -427,19 +519,33 @@ function Workspace({ csrf, exit }: { csrf: string; exit: () => void }) {
                     constraints.
                   </p>
                 )}
-                <JourneyPanel p={p} api={api} onConfirmAnchor={(patch) => {
-                  set(update(!base && draft?.pending ? t : p.trip, patch));
-                  mark(true);
-                  show(undefined);
-                  setDetailsOpen(true);
-                  say("Travel time added to trip details. Review it and create a new itinerary to apply the buffers.");
-                }} />
-                <DayCards p={p} api={api} foodSuggestions={!!draft?.food_suggestions} />
+                <details className="planner-disclosure">
+                  <summary>Outbound, return & Cornell connections</summary>
+                  <JourneyPanel
+                    p={p}
+                    api={api}
+                    onConfirmAnchor={(patch) => {
+                      set(update(!base && draft?.pending ? t : p.trip, patch));
+                      mark(true);
+                      show(undefined);
+                      setDetailsOpen(true);
+                      say(
+                        "Travel time added to trip details. Review it and create a new itinerary to apply the buffers.",
+                      );
+                    }}
+                  />
+                </details>
+                <DayCards
+                  compact
+                  p={p}
+                  api={api}
+                  foodSuggestions={!!draft?.food_suggestions}
+                />
               </>
             )}
           </section>
         </div>
-      </main>
+      </MapWorkspace>
       {dialog && (
         <ConfirmationDialog
           label={dialog.label}

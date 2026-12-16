@@ -21,9 +21,39 @@ python -m pytest -q --cov=backend.domain --cov-fail-under=80
 
 The structured path works without a model. For the live demo install [Ollama for macOS](https://ollama.com/download/mac), start it and run `ollama pull qwen3:4b` once with team authorization. Verify with `ollama list`. For a bundled installation without a shell command, first set `export PATH="/Applications/Ollama.app/Contents/Resources:$PATH"`. The launcher probes the exact model and tool behavior on loopback. Keep Ollama private. Close any external tunnels and avoid recording credentials. Cloud inference is outside scope.
 
+## Existing or interrupted setup
+
+Before one-time provisioning, activate the checkout environment and check the current setup in an ordinary Terminal:
+
+~~~sh
+source .venv/bin/activate
+export PYTHONPATH="$PWD/src:$PWD"
+export PYTHONDONTWRITEBYTECODE=1
+python scripts/verify_runtime.py
+~~~
+
+If it prints `Storage and certificate checks passed`, skip the one-time setup below. If a release is already selected, run `python scripts/launch.py`. Otherwise stage and switch a first release under [Optional feed and release](#optional-feed-and-release). Verification checks workspace protection, audit prerequisites, the active certificate and storage integrity; it does not establish browser trust, model readiness or a valid selected release.
+
+If verification fails, inspect the existing state before deciding what to retry. Check for `~/Library/Application Support/BigRedRoutes/workspace.sparseimage`, `volume.id`, `/Volumes/BigRedRoutes`, and certificate slots under `/Volumes/BigRedRoutes/private/tls`. Do not print private keys or Keychain passwords. A new Git clone does not reset these machine-level resources.
+
+For a known existing workspace that is unmounted after a reboot, use its existing Keychain item to remount it, then repeat verification:
+
+~~~sh
+python -c "from backend.runtime.keychain import unlock; unlock()"
+python scripts/verify_runtime.py
+~~~
+
+If remounting or verification fails, stop and inspect the reported failure. Do not delete the image, volume ID, databases, certificate slots or Keychain item to make setup run again. Only continue to first setup when there is no prior workspace or certificate state to preserve. Resolve a partial installation with operator review rather than restarting provisioning.
+
+### Generic setup error
+
+`Setup incomplete. Inspect existing workspace, Keychain and permissions before retrying.` is a generic exception message, not a diagnosis. `create --apply` refuses an existing mount, volume ID or image. `issue --slot a --apply` requires a verified workspace and refuses an existing slot directory. Both can therefore fail when setup already exists. `Log checks passed` confirms only the audit check.
+
+Run `python scripts/verify_runtime.py` to check the current setup. If it passes, use the existing installation as described above. If it fails, preserve the resources and investigate that failure. Run each provisioning command separately and stop immediately on failure; do not continue to certificate issuance after a failed create. The generic message alone cannot establish the cause of a previous attempt.
+
 ## First setup after operator approval
 
-Check FileVault, disk space, project-specific paths and the existing login. The following actions change local state. Use a disposable machine or test image for destructive drills. Never run Python or the app with sudo. Default inspection can report incomplete setup on a new machine.
+Use this section only for a genuinely new installation after the [existing setup check](#existing-or-interrupted-setup). Check FileVault, disk space, project-specific paths and the existing login. The following actions change local state. Use a disposable machine or test image for destructive drills. Never run Python or the app with sudo. Default inspection can report incomplete setup on a new machine. Run each command separately and stop on failure.
 
 ~~~sh
 python scripts/setup_macos.py

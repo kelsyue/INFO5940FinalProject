@@ -65,3 +65,9 @@ Show the effective sightseeing window, scheduled activities, estimated transit, 
 ## U01 correction · December 15, 2026
 
 A pending new-trip suggestion stays separate from the editable trip. Show the differences and an explicit action for adopting supported preferences. Discard preserves all current inputs. A fallback cannot offer adoption. Regenerate from the form after adopting preferences. Keep review and confirmation separate from adoption. Render one Keep control per stop, including stops five and six. Disclose that typed additions search a limited set of matches and the traveler can choose a place directly.
+
+## Implemented map workspace continuation
+
+The direct UI redesign request replaces the document layout with persistent Explore/My Itinerary/Saved panels and a single map. MapWorkspace owns navigation, panel/sheet geometry, memory-only bookmarks and summary presentation. ExplorePanel owns discovery, filters and detail/back state. MapCanvas owns Leaflet lifecycle, markers, clustering, controls and schematic connections. MapInteraction coordinates card and timeline selection. Existing form, job, confirmation, source, journey, revision and protected-storage contracts remain authoritative.
+
+The local assistant and advanced travel controls remain available in compact disclosures, superseding the earlier requirement for a fully expanded assistant form at the top of every saved trip. No arbitrary saved-stop order or time mutations are simulated. Session bookmarks do not introduce browser persistence. New pure properties cover marker-partition conservation and geographic distance invariants. See the [implementation evidence and limitations](../code/map-workspace-verification.md) and [execution plan](../../plans/u01-map-workspace-plan.md).

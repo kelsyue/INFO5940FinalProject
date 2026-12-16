@@ -30,7 +30,11 @@ export function SessionGate({ open }: { open: (s: string) => void }) {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const code = params.get("launch");
     if (window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
     }
     const api = client("", () => {});
     const request = code
@@ -38,24 +42,17 @@ export function SessionGate({ open }: { open: (s: string) => void }) {
       : api<{ csrf: string }>("session");
     request
       .then((session) => open(session.csrf))
-      .catch(() => set("Open BigRedRoutes from its launcher to start a session."));
+      .catch(() =>
+        set("Open BigRedRoutes from its launcher to start a session."),
+      );
   }, []);
   return (
-    <main className="gate">
-      <section className="poster">
+    <main className="session-screen">
+      <section className="session-card">
         <b>BigRedRoutes</b>
-        <h1>
-          From Ithaca,
-          <br />
-          with a plan.
-        </h1>
-        <p>New York City &nbsp; / &nbsp; Washington, DC</p>
-        <Skyline />
-      </section>
-      <section className="login">
-        <small>Private workspace</small>
-        <h2>Welcome back</h2>
-        <p>Opening your private workspace…</p>
+        <h1>From Ithaca, with a plan.</h1>
+        <p>Opening your private travel workspace…</p>
+        <small>Local planning · New York City / Washington, DC catalogs</small>
         <p role="alert">{error}</p>
       </section>
     </main>

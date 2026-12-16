@@ -12,6 +12,8 @@ The app supports one to five days, one to four adults and daily budgets of $25â€
 
 The React and TypeScript UI talks to a local Python FastAPI service over HTTPS. The backend coordinates model jobs, validates drafts and stores confirmed plans in a protected workspace. Optional online lookups and map tiles send relevant queries or coordinates to providers. The model runs on loopback. No cloud model key is required.
 
+The interface now keeps Explore, My Itinerary and Saved beside a persistent map, with a resizable desktop panel and a mobile bottom sheet. See the [redesign screenshots, verification and integration limits](aidlc-docs/construction/u01/code/map-workspace-verification.md). Existing validated planning and protected saving remain in place; arbitrary stop reordering and persistent trip names are not supported by the current API.
+
 ## Team and collaboration
 
 | Full name | Cornell NetID | Responsibility |
@@ -57,7 +59,15 @@ This probe checks the registered ping call. It cannot establish that a user requ
 
 ### Start the app
 
-First follow [one-time Mac setup](docs/operator-guide.md#first-setup-after-operator-approval) through `verify_runtime.py`. It covers FileVault checks, administrator-assisted append-only logging, a new encrypted volume, Keychain and local certificate trust. Never reprovision an existing workspace. The locked build and tests above can run before provisioning. Feed import is optional.
+Check whether this Mac is already set up before provisioning. From the activated checkout, run:
+
+~~~sh
+python scripts/verify_runtime.py
+~~~
+
+If it prints `Storage and certificate checks passed`, skip `create`, `issue`, `trust` and `activate`. If a release is already selected, start it with `python scripts/launch.py`; stage a release below only for a first release or an update. Runtime verification does not check the selected release or browser trust.
+
+If verification fails, follow [existing or interrupted setup](docs/operator-guide.md#existing-or-interrupted-setup) before retrying provisioning. A failed check does not mean the workspace is absent. For a genuinely new installation, follow [one-time Mac setup](docs/operator-guide.md#first-setup-after-operator-approval) through `verify_runtime.py`. It covers FileVault checks, administrator-assisted append-only logging, a new encrypted volume, Keychain and local certificate trust. The locked build and tests above can run before provisioning. Feed import is optional.
 
 With the app stopped, stage a fresh release after successful checks. Use an unused directory name on every staging run. The switch changes the selected local release.
 

@@ -204,3 +204,39 @@ The team authorized a GitHub push and a new Chrome demonstration. This supersede
 ## Public application and corrected Chrome evidence · December 15, 2026
 
 Public main was cloned without credentials at b46cc78 and includes the corrected source 8e538f8. The matching staged release ran in automated Google Chrome on the existing Mac. The first Qwen museum request returned a grounded five-visit preview, followed by confirmation, local save and an identical reopened day card. See [what was checked and what remains open](construction/build-and-test/build-and-test-summary.md#corrected-chrome-walkthrough). This narrows the browser gap to the extent observed. It does not close native TLS trust, accessibility, another laptop, recovery, reliability, performance or team sign-off. The workflow remains at Build and Test.
+
+## Existing-Mac setup documentation correction
+
+The user reported successful launch after current workspace, audit, storage, certificate and release checks. Full fresh-Mac acceptance remains open. Documentation now distinguishes existing, interrupted and new provisioning. No application-code changes or new stage approval.
+
+- [x] Inspect setup guards and documented startup sequence.
+- [x] Update README, operator guide and fresh-Mac checklist.
+- [x] Validate local links, shell syntax and diff whitespace.
+
+Extension applicability: security and resiliency safeguards preserved through existing-state checks and no destructive retry guidance. Other runtime and cloud obligations are N/A to this documentation change. PBT rules are N/A because no algorithm, serialization or implementation changed. A pre-existing audit.md merge conflict remains unresolved.
+
+## Map workspace redesign implementation and verification
+
+The user explicitly requested direct implementation and verification. The scoped U01 UI continuation is complete: light 45/55 desktop layout, persistent map/tabs, compact discovery/detail views, session bookmarks/undo, existing validated itinerary tools, responsive draggable sheet and summaries. Backend contracts, database and planner logic remain unchanged. Detailed implementation and integration limitations are in [map-workspace-verification.md](construction/u01/code/map-workspace-verification.md).
+
+- [x] Inspect existing features and contracts; document direct implementation scope.
+- [x] Implement map/discovery/navigation and retain validated planning/saving.
+- [x] Verify production build, 36 frontend tests and 103 backend tests (two optional skips).
+- [x] Verify five requested viewport widths, Chrome interactions, synthetic save/reopen and tested-view accessibility.
+- [x] Preserve nine before/after screenshots and stage/verify `candidate-map-workspace-20261216-final`.
+
+The older user-launched app remains running and selected to preserve unsaved work. Switch only after saving and stopping that launcher. No new approval, publication or Operations stage is claimed. Existing benchmark, fresh-device, native trust and broader accessibility gaps remain. The unrelated audit merge conflict is preserved.
+
+
+## C01 Git and audit reconciliation
+
+Recorded at 2026-12-16T04:05:05Z. The user authorized safeguarding the current work, resolving the audit conflict and integrating remote main locally. Main fast-forwarded from `0764545` to `a64d2b7`; there is no merge commit or new branch commit. All three remote presentation guides match the fetched remote. The resolved audit preserves all 113 prior working-copy entries and all 108 remote entries, representing 114 unique historical events, plus current reconciliation records. No historical entry or approval was removed or fabricated. The prior notes saying the audit conflict remained unresolved describe the earlier state; this section supersedes that conflict status only.
+
+- [x] Back up the complete repository and Git/index/conflict evidence outside the submission repository and verify file hashes.
+- [x] Preserve both conflict histories, the remote presentation entry and all local setup/redesign records.
+- [x] Clear the conflict, retain recovery stash `28d99dbdbbb9c559bf4c506216dbb0ef324df794`, fast-forward only and restore local work/staging.
+- [x] Verify source preservation, original event bodies, remote guide identity, chronology of the reconciled tail, conflict absence and understood index state.
+
+The durable pre-change backup is `/Users/jellies/Desktop/INFO5940FinalProject-reconciliation-backup-20261216T040418Z/repository`. The reconciliation plan is [u01-git-reconciliation-plan.md](construction/plans/u01-git-reconciliation-plan.md). Application/test/setup/redesign contents remain unchanged. Local modifications are still uncommitted; the audit resolution is staged, with this reconciliation's final appended results remaining unstaged. The recovery stash remains intentionally retained even though its contents were restored.
+
+Only C01 is resolved. Missing historical provenance/timestamps, latest code-plan review, generated-code acceptance, final revised Build and Test approval and all other grading findings remain open. No product approval, push, new application test result, Inception restart or Operations activity is claimed. Security: private recovery storage and existing protections preserved. Resiliency: verified backup and retained recovery state. PBT: N/A to Git/document reconciliation; existing product-level PBT obligations remain open.

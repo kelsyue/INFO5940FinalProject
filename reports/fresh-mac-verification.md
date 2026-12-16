@@ -55,9 +55,11 @@ This checks a tool probe. Save the model ID and result. No cloud API key, schedu
 
 ## 4. Provision the protected Mac once
 
-Follow [the operator guide](https://github.com/kelsyue/INFO5940FinalProject/blob/main/docs/operator-guide.md#first-setup-after-operator-approval) in a normal Terminal. Run `python scripts/setup_macos.py` and `python scripts/setup_macos.py audit-instructions`. Review the generated append-only audit setup with the administrator. Do not run Python as root. Stop if the paths or ownership are unexpected. On interrupted or existing setups, inspect the workspace and use the guide’s recovery procedure. Never overwrite existing storage.
+First run `python scripts/verify_runtime.py` in a normal Terminal. If it prints `Storage and certificate checks passed`, skip provisioning below and proceed to the release step, or launch the already selected release. Record that this Mac already has setup state; a new clone alone is not a fresh-Mac test. If verification fails, follow [existing or interrupted setup](../docs/operator-guide.md#existing-or-interrupted-setup) before deciding to provision. Failure does not prove that no workspace exists.
 
-After the administrator completes the logging setup, run each step separately. Inspect the certificate fingerprint and expiry before trusting it. Stop at a failed check or unexpected trust warning.
+For a genuinely new installation, follow [the operator guide](../docs/operator-guide.md#first-setup-after-operator-approval). Run `python scripts/setup_macos.py` and `python scripts/setup_macos.py audit-instructions`. Review the generated append-only audit setup with the administrator. Do not run Python as root. Stop if the paths or ownership are unexpected. Never overwrite existing storage.
+
+After the administrator completes the logging setup, run each step separately. Inspect the certificate fingerprint and expiry before trusting it. Stop at a failed check or unexpected trust warning. If `create` or `issue` prints the generic setup error, use the guide’s [error explanation](../docs/operator-guide.md#generic-setup-error); do not repeat the entire sequence.
 
 ~~~bash
 python scripts/check_audit.py --append-test

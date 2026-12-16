@@ -1,5 +1,13 @@
 # Build and Test results
 
+## Map workspace redesign continuation
+
+The requested map-based frontend redesign is implemented and staged as `candidate-map-workspace-20261216-final`, with its manifest verified. TypeScript and the production build passed; 36 frontend tests passed. Backend regression checks passed 103 tests with two optional live checks skipped, one existing TestClient deprecation warning and 93.59% domain coverage. The socket check required execution outside the sandbox. There is no separate lint command; targeted Prettier and diff checks passed.
+
+Chrome verified 1440, 1280, 1024, 768 and 390 pixel widths without page overflow. Actual FastAPI/SQLite requests through an isolated synthetic TestClient bridge generated, confirmed, saved and reopened the same four D.C. stops. Markers, card selection, clusters, map controls, area search, bookmarks, undo, copy summary, collapse/resize and mobile dragging passed. axe-core found no WCAG A/AA violations in the three tested tab views. Real Ithaca discovery returned two source-labeled museum results. New geometry/partition property tests use seed 5940 and 100 examples each.
+
+See [screenshots, detailed checks, release instructions, extension applicability and API limitations](../u01/code/map-workspace-verification.md). No backend contracts, database or business logic changed. The older real app was not stopped or switched; no personal saved plans were used in browser testing. Native TLS trust, VoiceOver, optional live model/feed checks, fresh-device acceptance and the outstanding performance benchmark are not established by this run. No new team approval, commit, push or Operations work is implied. Earlier results below remain historical.
+
 See [Section A corrections](#section-a-corrections) for the automated results on 8e538f8 and the [corrected Chrome walkthrough](#corrected-chrome-walkthrough) for the later public and browser checks. The following entries preserve the original results in chronological order.
 
 ## Initial baseline

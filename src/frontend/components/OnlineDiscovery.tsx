@@ -70,7 +70,7 @@ export function DestinationSearch({ t, set }: Edit) {
   </div>;
 }
 
-export function OnlineDiscovery({ t, set, localNames = {}, api }: Edit & { localNames?: Record<string, string>; api?: Api }) {
+export function OnlineDiscovery({ t, set, localNames = {}, api, hideMap = false }: Edit & { localNames?: Record<string, string>; api?: Api; hideMap?: boolean }) {
   const [checkedAvailability, setCheckedAvailability] = useState<Record<string, string>>({});
   const [placeQuery, setPlaceQuery] = useState("");
   const [results, setResults] = useState<Place[]>([]);
@@ -151,6 +151,6 @@ export function OnlineDiscovery({ t, set, localNames = {}, api }: Edit & { local
     {results.length > 0 && cards(results)}
     {recommended.length > 0 && <><h3>Recommended places</h3>{cards(recommended)}</>}
     {places.map((p) => <div key={p.id}><strong>{p.name}</strong> · estimated {p.duration} min <p>Reported hours: {p.opening_hours_info || "Unknown"} · Reported admission: {p.admission_info || "Unknown"}. OpenStreetMap information may be incomplete; verify with the venue.</p> <button type="button" onClick={() => { const confirmed = { ...t.confirmed }; delete confirmed[p.id]; const requested_meal_days = { ...t.requested_meal_days }; delete requested_meal_days[p.id]; set({ requested_meal_days, places: places.filter((x) => x.id !== p.id), must: t.must.filter((id) => id !== p.id), confirmed }); }}>Remove</button><label>Confirm date and opening window to schedule<input type="date" value={t.confirmed[p.id]?.[0] || t.start} onChange={(e) => set({ confirmed: { ...t.confirmed, [p.id]: [e.target.value, t.confirmed[p.id]?.[1] || "", t.confirmed[p.id]?.[2] || ""] } })} /><input aria-label={`Opening time for ${p.name}`} type="time" value={t.confirmed[p.id]?.[1] || ""} onChange={(e) => set({ confirmed: { ...t.confirmed, [p.id]: [t.confirmed[p.id]?.[0] || t.start, e.target.value, t.confirmed[p.id]?.[2] || ""] } })} /><input aria-label={`Closing time for ${p.name}`} type="time" value={t.confirmed[p.id]?.[2] || ""} onChange={(e) => set({ confirmed: { ...t.confirmed, [p.id]: [t.confirmed[p.id]?.[0] || t.start, t.confirmed[p.id]?.[1] || "", e.target.value] } })} /></label></div>)}
-    <PlacesMap places={[...places, ...t.must.flatMap((id) => { const point = (coords as Record<string, {lat: number; lon: number}>)[id]; return point ? [{ id, name: localNames[id] || id, ...point, category: "", duration: 60, checked: "" }] : []; })]} />{t.must.some((id) => !places.some((place) => place.id === id) && !(id in coords)) && <p>Some selected places do not have map coordinates yet.</p>}<p role="status">{busy ? "Searching…" : message}</p>
+    {!hideMap && <PlacesMap places={[...places, ...t.must.flatMap((id) => { const point = (coords as Record<string, {lat: number; lon: number}>)[id]; return point ? [{ id, name: localNames[id] || id, ...point, category: "", duration: 60, checked: "" }] : []; })]} />}{t.must.some((id) => !places.some((place) => place.id === id) && !(id in coords)) && <p>Some selected places do not have map coordinates yet.</p>}<p role="status">{busy ? "Searching…" : message}</p>
   </section>;
 }
