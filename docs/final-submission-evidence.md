@@ -72,3 +72,7 @@ After generated-code approval, the full Python suite passed 156 tests with two s
 ## Final Construction review
 
 The user approved the revision plan, generated code and final Build and Test record through separate gates, and authorized submission publication. The record retains the original blocked workload, earlier failures, known unverified checks and the historically skipped map-plan gate. The public GitHub repository's reported visibility was confirmed before submission; the actual published commit and required artifacts must be verified after the push. No claim of exhaustive historical reconstruction, a numerical grade, individual team submissions or completed Operations is made.
+
+### Public submission verification
+
+An unauthenticated public clone retrieved submission commit `28d0d4a8ff50e8e7c2bec978f8feed6f297eb13b` and matched its Git tree to the local submission. Sixteen representative required artifacts and 31 AI-DLC rule Markdown files were present; details and limits are in the latest audit. This is repository retrieval evidence, not a separate fresh-Mac setup or proof of human presentation and peer-evaluation submissions.
